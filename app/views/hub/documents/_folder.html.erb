@@ -1,0 +1,21 @@
+<details class="document-folder" id="<%= folder.general? ? "document-folder-general" : "document-folder-#{folder.year}" %>" <%= "open" if open %>>
+  <summary class="document-folder__header">
+    <span class="document-folder__title"><%= folder.general? ? t("hub.documents.index.general_docs") : folder.year %></span>
+    <% if folder.alert? %>
+      <span class="document-folder__alert">
+        <%= image_tag("icons/warning-triangle-outline.svg", alt: "", class: "document-folder__alert-icon") %>
+        <span>
+          <% if folder.needs_review_count.positive? %>
+            <strong><%= t("hub.documents.index.folder_alert.needs_review", count: folder.needs_review_count) %></strong>
+          <% end %>
+          <% if folder.missing_count.positive? %>
+            <%= t("hub.documents.index.folder_alert.missing", count: folder.missing_count) %>
+          <% end %>
+        </span>
+      </span>
+    <% end %>
+  </summary>
+  <% if folder.documents.present? %>
+    <%= render "documents_table", documents: folder.documents %>
+  <% end %>
+</details>

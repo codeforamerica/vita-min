@@ -11,7 +11,12 @@ module Hub
 
     def index
       @client = Hub::ClientsController::HubClientPresenter.new(@client)
-      @documents = sorted_documents.active
+      @documents = sorted_documents.active.includes(:tax_return, :assessments)
+      @document_folders = Hub::DocumentFoldersPresenter.new(
+        client: @client,
+        documents: @documents,
+        include_needs_review: can?(:read, DocAssessment)
+      )
     end
 
     def archived

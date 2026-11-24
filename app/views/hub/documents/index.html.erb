@@ -30,103 +30,24 @@
       <% end %>
     </section>
 
-    <table class="index-table documents-index-table">
-      <thead class="index-table__head">
-      <tr class="index-table__row">
-        <th scope="col" class="index-table__header document-column__tax-return">
-          <%= render "shared/column_sort_link", title: t("general.tax_return"), column_name: "tax_return" %>
-        </th>
-
-        <th scope="col" class="index-table__header document-column__doc-type">
-          <%= render "shared/column_sort_link", title: t("general.document_type"), column_name: "document_type" %>
-        </th>
-
-        <% if can? :read, DocAssessment %>
-          <th scope="col" class="index-table__header document-column__smart-scan">
-            <%= render "shared/column_sort_link", title: t(".smart_scan"), column_name: "smart_scan" %>
-          </th>
+    <% if @show_archived_index %>
+      <%= render "documents_table", documents: @documents %>
+    <% else %>
+      <div class="document-folders">
+        <%= render "folder", folder: @document_folders.general_folder, open: false %>
+        <% @document_folders.year_folders.each_with_index do |folder, index| %>
+          <%= render "folder", folder: folder, open: index.zero? %>
         <% end %>
+      </div>
 
-        <th scope="col" class="index-table__header document-column__edit-action">
-          <!-- no sort link for an action column -->
-          <span class="sr-only"><%= t(".edit_file_info") %></span>
-        </th>
-
-        <th scope="col" class="index-table__header document-column__file-name">
-          <%= render "shared/column_sort_link", title: t(".file_name"), column_name: "display_name" %>
-        </th>
-
-        <th scope="col" class="index-table__header document-column__upload-date">
-          <%= render "shared/column_sort_link", title: t(".upload_date"), column_name: "created_at" %>
-        </th>
-        <th></th>
-      </tr>
-      </thead>
-
-      <tbody>
-      <% if @documents.present? %>
-        <% @documents.each do |document| %>
-          <tr id="document-<%= document.id %>" class="index-table__row">
-
-            <td class="index-table__cell">
-              <%= document.tax_return&.year %>
-            </td>
-
-            <td class="index-table__cell document-column__doc-type">
-              <% id_prefix = "" %>
-              <% id_prefix = "ID - " if DocumentTypes::IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
-              <% id_prefix = "SSN - " if DocumentTypes::SECONDARY_IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
-              <%= id_prefix + document.document_type_label.to_s %>
-            </td>
-
-            <% if can? :read, DocAssessment %>
-              <td class="index-table__cell document-column__smart-scan">
-                <% if document.assessments.count > 0 %>
-                  <% latest_assessment = document.assessments.order(created_at: :desc).first %>
-                  <% case latest_assessment&.smart_scan_status %>
-                  <% when "pass" %>
-                    <span class="label--status" data-status="pass"><%= t(".pass") %></span>
-                  <% when "fail" %>
-                    <span class="label--status" data-status="fail">Warning</span>
-                  <% else %>
-                    <span class="label--status" data-status="attention"><%= t(".needs_review") %></span>
-                  <% end %>
-                <% end %>
-              </td>
-            <% end %>
-
-            <td class="index-table__cell document-column__edit-action">
-              <%= link_to(
-                    t(".edit_file_info"),
-                    edit_hub_client_document_path(client_id: @client.id, id: document.id),
-                    class: "button button--small button--secondary spacing-below-0"
-                  ) %>
-            </td>
-
-            <td class="index-table__cell document-column__file-name">
-              <%= link_to hub_client_document_path(client_id: @client.id, id: document.id), target: "_blank", rel: "noopener noreferrer" do %>
-                <%= document.display_name %> <%= t(".empty_file") if document.upload.blob.byte_size.zero? %>
-              <% end %>
-            </td>
-
-            <td class="index-table__cell document-column__upload-date">
-              <%= timestamp document.created_at %>
-            </td>
-          </tr>
-        <% end %>
+      <% if @client.documents.archived.exists? %>
+        <div class="archived-documents-link-row">
+          <%= link_to archived_hub_client_documents_path do %>
+            <%= t(".archived_documents") %>
+          <% end %>
+        </div>
       <% end %>
-
-      <% if !@show_archived_index && @client.documents.archived.exists? %>
-        <tr class="index-table__row archived-documents-link-row">
-          <td class="index-table__cell archived-documents-cell" colspan="6">
-            <%= link_to archived_hub_client_documents_path do %>
-              <%= t(".archived_documents") %>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-      </tbody>
-    </table>
+    <% end %>
 
   </div>
 

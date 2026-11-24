@@ -1136,6 +1136,14 @@ es:
         edit_file_info: Editar información del archivo
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
+        folder_alert:
+          missing:
+            one: "%{count} documento faltante."
+            other: "%{count} documentos faltantes."
+          needs_review:
+            one: "%{count} documento necesita revisión."
+            other: "%{count} documentos necesitan revisión."
+        general_docs: Documentos generales
         needs_review: Needs Review
         not_needed_docs: documentos no necesario debido al experimento.
         pass: Pass

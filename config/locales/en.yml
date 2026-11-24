@@ -1129,6 +1129,14 @@ en:
         edit_file_info: Edit File Info
         empty_file: "(empty file)"
         file_name: File Name
+        folder_alert:
+          missing:
+            one: "%{count} missing document."
+            other: "%{count} missing documents."
+          needs_review:
+            one: "%{count} document needs review."
+            other: "%{count} documents need review."
+        general_docs: General Docs
         needs_review: Needs Review
         not_needed_docs: documents not needed due to experiment.
         pass: Pass

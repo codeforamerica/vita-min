@@ -7,7 +7,70 @@
     font-weight: $font-weight-bold;
   }
 
+  .document-folders {
+    border: 1px solid $color-grey-medium;
+    margin: 0 2rem 2rem;
+  }
+
+  .document-folder + .document-folder {
+    border-top: 1px solid $color-grey-medium;
+  }
+
+  .document-folder__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1rem 16px;
+    background-color: $color-grey-light;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid $color-black;
+      border-bottom: 2px solid $color-black;
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+  }
+
+  .document-folder[open] > .document-folder__header::before {
+    transform: rotate(45deg);
+  }
+
+  .document-folder__title {
+    font-size: 16px;
+    font-weight: $font-weight-bold;
+  }
+
+  .document-folder__alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 4px 8px;
+    background-color: $color-warning-surface;
+    border: 1px solid $color-warning-border;
+    border-radius: 4px;
+    font-size: 12px;
+    color: $color-black;
+    white-space: nowrap;
+  }
+
+  .document-folder__alert-icon {
+    width: 18px;
+    height: 18px;
+  }
+
   .archived-documents-link-row {
+    margin: 0 2rem 2rem;
+
     a {
       display: flex;
     }
