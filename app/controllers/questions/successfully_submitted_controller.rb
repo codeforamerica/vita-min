@@ -4,7 +4,7 @@ module Questions
 
     before_action do
       intake_transition_to(current_intake, next_intake_state(current_intake),
-                           auto_advanced_flag: true)
+                           auto_advanced: true)
     end
 
     def include_analytics?
