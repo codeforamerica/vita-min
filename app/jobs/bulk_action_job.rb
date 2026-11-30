@@ -95,6 +95,7 @@ class BulkActionJob < ApplicationJob
       unless status_action == BulkTaxReturnUpdate::KEEP
         old_status = tax_return.current_state
         tax_return.transition_to!(@form.status, initiated_by_user_id: user.id)
+        tax_return.auto_advanced_flag = false
         SystemNote::StatusChange.generate!(initiated_by: user, tax_return: tax_return, old_status: old_status, new_status: @form.status)
       end
     end

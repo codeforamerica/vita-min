@@ -27,6 +27,7 @@ module Hub
       @tax_return.assign_attributes(attributes_for(:tax_return))
       @tax_return.save!
       tax_return.transition_to!(current_state, initiated_by_user_id: @current_user.id)
+      tax_return.auto_advanced_flag = false
     end
 
     def self.permitted_params
