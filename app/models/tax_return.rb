@@ -245,7 +245,6 @@ class TaxReturn < ApplicationRecord
   def system_change_status(new_status)
     SystemNote::StatusChange.generate!(tax_return: self, old_status: current_state, new_status: new_status)
     transition_to(new_status)
-    auto_advanced_flag = false
   end
 end
 

@@ -11,7 +11,7 @@
            tax_return&.state_machine&.last_transition.metadata['auto_advanced'] == true &&
            tax_return.current_state.to_sym == :intake_ready) %>
       <div class="notice--success spacing-below-5" style="border-radius: 6px">
-        <img src="<%= image_path("icons/ai_page.svg") %>" alt=""/ style="padding-right: 10px">
+        <img src="<%= image_path("icons/ai_page.svg") %>" alt="" style="padding-right: 10px">
         Smart Scan updated return to ready for review
       </div>
     <% end %>
