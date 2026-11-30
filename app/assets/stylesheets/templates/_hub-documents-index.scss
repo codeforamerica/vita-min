@@ -3,6 +3,16 @@
     color: inherit;
   }
 
+  // Links use the standard Hub link color instead of the index table's inherited black
+  a:not(.button):not(.sortable-column-link) {
+    color: $color-link-default;
+    text-decoration: underline;
+
+    &:visited {
+      color: $color-link-visited;
+    }
+  }
+
   .index-table__cell:first-child {
     font-weight: $font-weight-bold;
   }
@@ -17,6 +27,51 @@
       content: "folder";
       height: 100%;
       margin-right: .5rem;
+    }
+  }
+}
+
+// Table styling from the Hub documents redesign
+.documents-index-table {
+  color: $color-hub-text;
+  font-size: 1.3rem;
+  line-height: 1.95rem;
+
+  .index-table__header {
+    height: 3.6rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: $color-hub-table-header-background;
+    color: $color-hub-table-header-text;
+  }
+
+  .index-table__cell {
+    height: 4.6rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid $color-hub-table-row-border;
+  }
+
+  // White rows divided by borders, instead of the index table's striped rows
+  .index-table__row,
+  .index-table__row td {
+    background-color: $color-white;
+  }
+
+  // Inside a folder the folder's border frames the table, so cells don't need the page-edge padding
+  .hub-folder & {
+    .index-table__header,
+    .index-table__cell {
+      padding-left: 0.9rem;
+      padding-right: 0.9rem;
+    }
+
+    .index-table__head {
+      border-top: 0;
+    }
+
+    .index-table__row:last-child .index-table__cell {
+      border-bottom: 0;
     }
   }
 }

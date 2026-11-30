@@ -1236,6 +1236,10 @@ es:
       success: Se agregó un enlace único %{code} a %{name}.
     ssn_itins:
       displayed: Visualización de la SSN o ITIN
+    status_label:
+      missing: Missing
+      needs_review: Needs review
+      pass: Pass
     status_macros:
       file_accepted: "Buenas noticias, <<Client.PreferredName>> 🎉\n\nSu declaración de impuestos fue aceptada por el IRS.\n\nAsegúrese de descargar ⬇️ una copia ingresando a: https://getyourrefund.org/es/portal/login Recomendamos guardarla por al menos tres años.\n\nPuede revisar el estado de su 💰reembolso con la herramienta del IRS “¿Dónde está mi reembolso?”: https://sa.www4.irs.gov/wmr/es/\nPara reembolsos estatales, visite la página del departamento de impuestos de su estado.\n\nGracias por confiar en GetYourRefund. Si conoce a alguien que necesite ayuda con sus impuestos, ¡comparta esta información!\n<<Preparer.FirstName>> GetYourRefund\n"
       file_efiled: |

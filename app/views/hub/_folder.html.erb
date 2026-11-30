@@ -1,0 +1,19 @@
+<%# Collapsible folder from the Hub documents redesign, e.g. documents grouped by tax year.
+    Render as a layout so the block becomes the folder's contents:
+
+      render layout: "hub/folder", locals: { title: "2026", open: true, header: render("year_alert") } do
+        ...
+      end
+
+    title:  folder name
+    open:   whether the folder starts expanded (optional, defaults to closed)
+    header: extra content shown after the title, such as the year alert (optional) %>
+<%= tag.details(class: "hub-folder", open: local_assigns[:open]) do %>
+  <summary class="hub-folder__header">
+    <span class="hub-folder__title"><%= title %></span>
+    <%= local_assigns[:header] %>
+  </summary>
+  <div class="hub-folder__body">
+    <%= yield %>
+  </div>
+<% end %>

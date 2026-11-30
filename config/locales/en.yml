@@ -1227,6 +1227,10 @@ en:
       success: Added unique link %{code} to %{name}.
     ssn_itins:
       displayed: Displaying SSN or ITIN
+    status_label:
+      missing: Missing
+      needs_review: Needs review
+      pass: Pass
     status_macros:
       file_accepted: "Great news, <<Client.PreferredName>> 🎉\n\nYour tax return has been successfully accepted by the IRS.\n\nBe sure to ⬇️ Download a Copy for Your Records by logging in at:\nhttps://getyourrefund.org/en/portal/login. We recommend keeping a copy for your personal records for at least three years.\n\nYou can check the status of your 💰refund using the IRS “Where’s My Refund?” tool: https://sa.www4.irs.gov/irfof/lang/en/irfofgetstatus.jsp. For state refunds, please visit your state’s department of tax revenue website.\n\nThank you for trusting GetYourRefund to help with your taxes and please tell a friend! <<Preparer.FirstName>> at GetYourRefund\n"
       file_efiled: |
