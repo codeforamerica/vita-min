@@ -22,14 +22,20 @@
 #  index_efile_submissions_on_tax_return_id_and_id  (tax_return_id,id DESC)
 #
 class EfileSubmission < ApplicationRecord
+  # Returned by #generate_verified_address when no USPS lookup is needed.
+  AddressAlreadyVerified = Data.define do
+    def valid? = true
+  end
+
   belongs_to :tax_return, optional: true
   belongs_to :data_source, polymorphic: true, optional: true
   has_one :intake, through: :tax_return
   has_one :client, through: :tax_return
   has_one :fraud_score, class_name: "Fraud::Score", dependent: :destroy
-  has_many :qualifying_dependents, foreign_key: :efile_submission_id, dependent: :destroy, class_name: "EfileSubmissionDependent"
+  has_many :qualifying_dependents, inverse_of: :efile_submission, foreign_key: :efile_submission_id, dependent: :destroy, class_name: "EfileSubmissionDependent"
   has_one :verified_address, as: :record, dependent: :destroy, class_name: "Address"
   has_many :efile_submission_transitions, -> { order(id: :asc) }, class_name: "EfileSubmissionTransition", autosave: false, dependent: :destroy
+  has_many :efile_security_informations, dependent: :destroy
   has_one_attached :submission_bundle
   validates :irs_submission_id, format: { with: /\A[0-9]{6}[0-9]{7}[0-9a-z]{7}\z/ }, presence: true, uniqueness: true, allow_nil: true
 
@@ -152,9 +158,9 @@ class EfileSubmission < ApplicationRecord
 
   def generate_verified_address(i = 0)
     # TODO(state-file)
-    return OpenStruct.new(valid?: true) unless intake
+    return AddressAlreadyVerified.new unless intake
 
-    return OpenStruct.new(valid?: true) if verified_address.present?
+    return AddressAlreadyVerified.new if verified_address.present?
 
     address_service = StandardizeAddressService.new(intake, read_timeout: 1500)
 

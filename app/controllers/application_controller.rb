@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   after_action :track_page_view, :track_form_submission
 
   before_action do
-    if defined?(Rack::MiniProfiler) && current_user&.admin?
+    if defined?(Rack::MiniProfiler) && current_user&.admin? && current_user.role.engineer?
       Rack::MiniProfiler.authorize_request
     end
   end
@@ -304,7 +304,9 @@ class ApplicationController < ActionController::Base
         "INFO"
       end
 
-    current_user_id = current_user&.id rescue nil
+    # Read the session only: current_user runs warden strategies, which can sign a user in from
+    # params after the action has failed (e.g. after an invalid authenticity token).
+    current_user_id = request.env["warden"]&.user(:user)&.id rescue nil
 
     payload[:request_details] = {
       current_user_id: current_user_id,
@@ -349,10 +351,10 @@ class ApplicationController < ActionController::Base
     if app_time <= Rails.configuration.tax_deadline && open_for_gyr_intake?
       # after open intake, before tax_deadline
       :open_intake
-    elsif app_time.between?(Rails.configuration.tax_deadline, Rails.configuration.end_of_intake)
+    elsif app_time.between?(Rails.configuration.tax_deadline, end_of_intake)
       # after tax_deadline, before end_of_intake
       :open_intake_post_tax_deadline
-    elsif app_time.between?(Rails.configuration.end_of_intake, Rails.configuration.end_of_in_progress_intake)
+    elsif app_time.between?(end_of_intake, Rails.configuration.end_of_in_progress_intake)
       # after tax_deadline, before end_of_in_progress_intake
       :in_progress_intake_only
     elsif app_time.between?(Rails.configuration.end_of_in_progress_intake, Rails.configuration.end_of_login)
@@ -369,15 +371,15 @@ class ApplicationController < ActionController::Base
     # has unique link && start_of_unique_links_only_intake < time < end_of_intake
     return true if cookies[:used_unique_link] == "yes" &&
       app_time >= Rails.configuration.start_of_unique_links_only_intake &&
-      app_time <= Rails.configuration.end_of_intake
+      app_time <= end_of_intake
 
     # start_of_open_intake < time < end_of_intake
-    return app_time >= Rails.configuration.start_of_open_intake && app_time <= Rails.configuration.end_of_intake
+    return app_time >= Rails.configuration.start_of_open_intake && app_time <= end_of_intake
   end
   helper_method :open_for_gyr_intake?
 
   def open_for_finishing_in_progress_intakes?
-    app_time >= Rails.configuration.end_of_intake && app_time <= Rails.configuration.end_of_in_progress_intake
+    app_time >= end_of_intake && app_time <= Rails.configuration.end_of_in_progress_intake
   end
   helper_method :open_for_finishing_in_progress_intakes?
 
@@ -441,6 +443,13 @@ class ApplicationController < ActionController::Base
   end
   helper_method :app_time
 
+  def end_of_intake
+    return Rails.configuration.end_of_intake if Rails.env.production?
+
+    SessionToggle.new(session, 'end_of_intake').value || Rails.configuration.end_of_intake
+  end
+  helper_method :end_of_intake
+
   def acts_like_production?
     Rails.env.production?
   end
@@ -503,7 +512,9 @@ class ApplicationController < ActionController::Base
   end
 
   def check_maintenance_mode
-    if ENV['MAINTENANCE_MODE'].present?
+    if ENV['SCHEDULED_MAINTENANCE'].present?
+      return render 'public_pages/scheduled_maintenance', status: 503, layout: 'application'
+    elsif ENV['MAINTENANCE_MODE'].present?
       return render 'public_pages/maintenance', status: 503, layout: 'application'
     elsif ENV['MAINTENANCE_MODE_SCHEDULED'].present?
       flash.now[:warning] = I18n.t("controllers.application_controller.maintenance", time: ENV['MAINTENANCE_MODE_SCHEDULED'])
@@ -586,6 +597,7 @@ class ApplicationController < ActionController::Base
   end
 
   rescue_from 'ActionController::InvalidAuthenticityToken' do
+    request.env["devise.allow_params_authentication"] = false
     reset_session
     DatadogApi.increment("rails.invalid_authenticity_token")
     flash[:alert] = I18n.t('general.authenticity_token_invalid')

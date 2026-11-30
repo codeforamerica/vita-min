@@ -95,45 +95,69 @@ class Seeder
       vita_partner: first_site,
     )
 
+    #Routing cascade test data (prior-year cascade)
+
+    # Zip code routing: Organization
+    zip_org = VitaPartner.find_or_create_by!(name: "Test Zip Org", type: Organization::TYPE)
+    zip_org.update!(capacity_limit: nil)
+    VitaPartnerZipCode.find_or_create_by!(zip_code: "10001", vita_partner: zip_org)
+
+    # Zip code routing: Site (capacity lives on the parent org)
+    zip_site_parent = VitaPartner.find_or_create_by!(name: "Test Zip Site Parent Org", type: Organization::TYPE)
+    zip_site_parent.update!(capacity_limit: nil)
+    zip_site = VitaPartner.find_or_create_by!(name: "Test Zip Site", type: Site::TYPE, parent_organization: zip_site_parent)
+    VitaPartnerZipCode.find_or_create_by!(zip_code: "10002", vita_partner: zip_site)
+
+    # State routing: Organization (100% of traffic in NY)
+    state_org = VitaPartner.find_or_create_by!(name: "Test State Org", type: Organization::TYPE)
+    state_org.update!(capacity_limit: nil)
+    state_org_target = StateRoutingTarget.find_or_create_by!(target: state_org, state_abbreviation: "NY")
+    StateRoutingFraction.find_or_create_by!(vita_partner: state_org, state_routing_target: state_org_target).update!(routing_fraction: 1.0)
+
+    # State routing: Site (100% of traffic in TX, capacity lives on parent org)
+    state_site_parent = VitaPartner.find_or_create_by!(name: "Test State Site Parent Org", type: Organization::TYPE)
+    state_site_parent.update!(capacity_limit: nil)
+    state_site = VitaPartner.find_or_create_by!(name: "Test State Site", type: Site::TYPE, parent_organization: state_site_parent)
+    state_site_target = StateRoutingTarget.find_or_create_by!(target: state_site, state_abbreviation: "TX")
+    StateRoutingFraction.find_or_create_by!(vita_partner: state_site, state_routing_target: state_site_target).update!(routing_fraction: 1.0)
+
     strong_shared_password = "vitavitavitavita"
 
     # organization lead user
     user = User.where(email: "skywalker@example.com").first_or_initialize
-    user.update(
-      name: "Luke Skywalker",
-      password: strong_shared_password)
-    user.update(role: OrganizationLeadRole.create(organization: first_org)) if user.role_type != OrganizationLeadRole::TYPE
+    user.assign_attributes(name: "Luke Skywalker", password: strong_shared_password)
+    user.role = OrganizationLeadRole.create(organization: first_org) if user.new_record? || user.role_type != OrganizationLeadRole::TYPE
+    user.save(validate: false)
 
     # site coordinator user
     user = User.where(email: "cucumber@example.com").first_or_initialize
-    user.update(
-      name: "Cindy Cucumber",
-      password: strong_shared_password)
-    user.update(role: SiteCoordinatorRole.create(sites: [first_site])) if user.role_type != SiteCoordinatorRole::TYPE
+    user.assign_attributes(name: "Cindy Cucumber", password: strong_shared_password)
+    user.role = SiteCoordinatorRole.create(sites: [first_site]) if user.new_record? || user.role_type != SiteCoordinatorRole::TYPE
+    user.save(validate: false)
 
     # site team member user
     user = User.where(email: "melon@example.com").first_or_initialize
-    user.update(
-      name: "Marty Melon",
-      password: strong_shared_password)
-    user.update(role: TeamMemberRole.create(sites: [first_site])) if user.role_type != TeamMemberRole::TYPE
+    user.assign_attributes(name: "Marty Melon", password: strong_shared_password)
+    user.role = TeamMemberRole.create(sites: [first_site]) if user.new_record? || user.role_type != TeamMemberRole::TYPE
+    user.save(validate: false)
 
     # coalition lead user
     user = User.where(email: "lemon@example.com").first_or_initialize
-    user.update(
-      name: "Lola Lemon",
-      password: strong_shared_password)
-    user.update(role: CoalitionLeadRole.create(coalition: koalas)) if user.role_type != CoalitionLeadRole::TYPE
+    user.assign_attributes(name: "Lola Lemon", password: strong_shared_password)
+    user.role = CoalitionLeadRole.create(coalition: koalas) if user.new_record? || user.role_type != CoalitionLeadRole::TYPE
+    user.save(validate: false)
 
     # additional user
     additional_user = User.where(email: "princess@example.com").first_or_initialize
-    additional_user.update(name: "Lea Amidala Organa", password: strong_shared_password)
-    additional_user.update(role: OrganizationLeadRole.create(organization: first_org)) if additional_user.role_type != OrganizationLeadRole::TYPE
+    additional_user.assign_attributes(name: "Lea Amidala Organa", password: strong_shared_password)
+    additional_user.role = OrganizationLeadRole.create(organization: first_org) if additional_user.new_record? || additional_user.role_type != OrganizationLeadRole::TYPE
+    additional_user.save(validate: false)
 
     # nj user
     nj_user = User.where(email: "stew@example.com").first_or_initialize
-    nj_user.update(name: "Stewart Stringbean", password: strong_shared_password)
-    nj_user.update(role: StateFileNjStaffRole.create) if nj_user.role_type != StateFileNjStaffRole::TYPE
+    nj_user.assign_attributes(name: "Stewart Stringbean", password: strong_shared_password)
+    nj_user.role = StateFileNjStaffRole.create if nj_user.new_record? || nj_user.role_type != StateFileNjStaffRole::TYPE
+    nj_user.save(validate: false)
 
     if Rails.configuration.google_login_enabled
       pairs_file_data = YAML.safe_load(File.read(Rails.root.join(".pairs")))
@@ -141,26 +165,21 @@ class Seeder
       admin_emails = pairs_file_data["email_addresses"]
       admin_emails.each do |initials, email_address|
         admin_user = User.where(email: email_address).first_or_initialize
-        admin_user.update(
-          name: admin_names[initials],
-          password: Devise.friendly_token[0, 20])
-        admin_user.update(role: AdminRole.create(engineer: true, state_file: true)) if admin_user.role_type != AdminRole::TYPE
+        admin_user.assign_attributes(name: admin_names[initials], password: Devise.friendly_token[0, 20])
+        admin_user.role = AdminRole.create(engineer: true, state_file: true) if admin_user.new_record? || admin_user.role_type != AdminRole::TYPE
+        admin_user.save(validate: false)
       end
     end
 
     admin_user = User.where(email: "admin@example.com").first_or_initialize
-    admin_user.update(
-      name: "Admin Amdapynurian",
-      password: "theforcevita")
-    admin_user.update(role: AdminRole.create(state_file: true)) if admin_user.role_type != AdminRole::TYPE
+    admin_user.assign_attributes(name: "Admin Amdapynurian", password: "theforcevita")
+    admin_user.role = AdminRole.create(state_file: true) if admin_user.new_record? || admin_user.role_type != AdminRole::TYPE
+    admin_user.save(validate: false)
 
     greeter_user = User.where(email: "greeter@example.com").first_or_initialize
-    greeter_user.update(
-      name: "Greeter Greg (GYR Greeter)",
-      password: strong_shared_password
-    )
-
-    greeter_user.update(role: GreeterRole.create) if greeter_user.role_type != GreeterRole::TYPE
+    greeter_user.assign_attributes(name: "Greeter Greg (GYR Greeter)", password: strong_shared_password)
+    greeter_user.role = GreeterRole.create if greeter_user.new_record? || greeter_user.role_type != GreeterRole::TYPE
+    greeter_user.save(validate: false)
 
     intake = find_or_create_intake_and_client(
       Intake::GyrIntake,
@@ -784,7 +803,14 @@ class Seeder
   def add_fake_doc_assessment(doc, pass: true)
     matches_doc_type_verdict = pass ? "pass" : "fail"
     suggested_document_type = pass ? doc.document_type : nil
-    document_quality_issues = pass ? ["N/A"] : ["other"]
+    document_quality_issues = pass ? [] : ["other"]
+    result_json = {
+      "matches_doc_type_verdict" => matches_doc_type_verdict,
+      "suggested_document_type" => suggested_document_type,
+      "document_quality_issues" => document_quality_issues,
+      "explanation" => "This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}.",
+      "confidence" => 0.95
+    }
 
     DocAssessment.create!(
       document_id: doc.id,
@@ -794,16 +820,10 @@ class Seeder
       status: "complete",
       raw_response_json: { "id" => "msg_bdrk_idxxxxxx", "role" => "assistant", "type" => "message", "model" => "claude-haiku-4-5-20251001",
                            "usage" => { "input_tokens" => 17728, "output_tokens" => 90, "cache_creation" => { "ephemeral_1h_input_tokens" => 0, "ephemeral_5m_input_tokens" => 0 }, "cache_read_input_tokens" => 0, "cache_creation_input_tokens" => 0 },
-                           "content" => [{ "text" => "```json\n{\n  \"matches_doc_type_verdict\": \"#{matches_doc_type_verdict}\",\n  \"suggested_document_type\": #{suggested_document_type.to_json},\n  \"document_quality_issues\": #{document_quality_issues.to_json},\n  \"explanation\": \"This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}.\",\n  \"confidence\": 0.99\n}\n```", "type" => "text" }],
+                           "content" => [{ "text" => result_json.to_json, "type" => "text" }],
                            "stop_reason" => "end_turn",
                            "stop_sequence" => nil },
-      result_json: {
-        "matches_doc_type_verdict" => matches_doc_type_verdict,
-        "suggested_document_type" => suggested_document_type,
-        "document_quality_issues" => document_quality_issues,
-        "confidence" => 0.99,
-        "explanation" => "This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}."
-      }
+      result_json: result_json
     )
   end
 

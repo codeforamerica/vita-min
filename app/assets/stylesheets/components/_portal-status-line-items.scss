@@ -3,6 +3,10 @@
     color: $color-grey-darkest;
     text-decoration: none;
 
+    &--teal {
+      color: #007c7c;
+    }
+
     &__border {
       border-bottom: 1px solid;
     }
@@ -41,8 +45,61 @@
   position: relative;
   top: -.1em;
 
+  &--green {
+    background-color: #99cfa2;
+  }
+
+  &--red {
+    background-color: #e8b5b5;
+  }
+
+  &--yellow {
+    background-color: #ffce66;
+  }
   &--not_filing {
     background-color: #e8c4c0;
+  }
+}
+
+.portal-alert {
+  border: 1px solid;
+  border-radius: 0.4rem;
+  color: #121212;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2.5rem;
+  max-width: 570px;
+  padding: 1.6rem;
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__heading {
+    font-weight: $font-weight-bold;
+    margin-bottom: 0.8rem;
+  }
+
+  &__body {
+    margin-bottom: 0;
+  }
+
+  &--info {
+    background-color: #f4f3fc;
+    border-color: #1b059a;
+
+    .portal-alert__icon {
+      color: #2206c0;
+    }
+  }
+
+  &--warning {
+    background-color: #fffbf1;
+    border-color: #8c6000;
+
+    .portal-alert__icon {
+      color: #8c6000;
+    }
   }
 }
 
