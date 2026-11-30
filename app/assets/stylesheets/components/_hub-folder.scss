@@ -1,0 +1,53 @@
+// Collapsible folder from the Hub documents redesign, e.g. documents grouped by tax year.
+// Rendered by app/views/hub/_folder.html.erb.
+.hub-folder {
+  border: 1px solid $color-hub-text;
+  background-color: $color-white;
+
+  // Stacked folders share a single border between them
+  & + & {
+    margin-top: -1px;
+  }
+
+  &__header {
+    @include outline();
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    min-height: 4.6rem;
+    padding: 0 1.6rem;
+    background-color: $color-grey-light;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Chevron: points right when closed, down when open
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 0.9rem;
+      height: 0.9rem;
+      margin-right: -0.3rem;
+      border-right: 2px solid $color-hub-text;
+      border-bottom: 2px solid $color-hub-text;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &[open] > &__header::before {
+    transform: rotate(45deg);
+  }
+
+  &__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  &__title {
+    color: $color-hub-text;
+    font-size: 1.6rem;
+    font-weight: $font-weight-bold;
+  }
+}

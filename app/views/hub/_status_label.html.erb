@@ -1,0 +1,13 @@
+<%# Document status label from the Hub documents redesign.
+    status: :pass, :needs_review or :missing %>
+<% text = {
+     pass: t("hub.status_label.pass"),
+     needs_review: t("hub.status_label.needs_review"),
+     missing: t("hub.status_label.missing"),
+   }.fetch(status.to_sym) %>
+<%= tag.span(class: "hub-status-label hub-status-label--#{status.to_s.dasherize}") do %>
+  <%= text %>
+  <% unless status.to_sym == :pass %>
+    <%= image_tag("icons/info.svg", alt: "", class: "hub-status-label__icon") %>
+  <% end %>
+<% end %>

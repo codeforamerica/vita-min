@@ -1,0 +1,32 @@
+// Document status labels from the Hub documents redesign (Pass, Needs review, Missing).
+// Rendered by app/views/hub/_status_label.html.erb.
+.hub-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.8rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 3px;
+  color: $color-black;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+
+  &--pass {
+    background-color: $color-hub-status-pass;
+  }
+
+  &--needs-review {
+    background-color: $color-hub-status-needs-review;
+  }
+
+  &--missing {
+    background-color: $color-hub-status-missing;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}

@@ -1,0 +1,24 @@
+// Success notice from the Hub documents redesign, e.g. the auto-advance notice.
+// Rendered by app/views/hub/_notice.html.erb.
+.hub-notice {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid $color-hub-notice-success-border;
+  border-radius: 4px;
+  background-color: $color-hub-notice-success-background;
+  color: $color-black;
+  font-size: 1.3rem;
+  line-height: normal;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.4rem;
+  }
+
+  &__body {
+    margin-bottom: 0;
+  }
+}
