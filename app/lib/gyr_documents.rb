@@ -14,13 +14,11 @@ module GyrDocuments
       if when_current_is
         if tax_return.current_state.to_sym != next_state &&
             (when_current_is.include? tax_return.current_state.to_sym)
-          tax_return.transition_to(next_state) 
-          tax_return.was_auto_advanced = auto_advanced
+          tax_return.transition_to(next_state, {auto_advanced: true})
         end
       else
         if tax_return.current_state.to_sym != next_state
-          tax_return.transition_to(next_state) 
-          tax_return.was_auto_advanced = auto_advanced
+          tax_return.transition_to(next_state, {auto_advanced: true})
         end
       end
     end
