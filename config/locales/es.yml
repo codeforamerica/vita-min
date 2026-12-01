@@ -2304,12 +2304,12 @@ es:
   signups:
     flash_notice: "¡Gracias! Recibirás una notificación cuando abramos."
     new:
-      header: "¡Nos daría mucho gusto trabajar con usted y ayudarle gratuitamente a declarar sus impuestos!"
+      header: "¡Nos daría mucho gusto trabajar contigo y ayudarte gratuitamente a declarar tus impuestos!"
       opt_in_message:
-        01_intro_html: Al hacer clic en Continuar, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
-        03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envíe HELP al 11111 para obtener ayuda. Envíe STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
+        01_intro_html: Al hacer clic en regístrate, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
+        03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envía HELP al 11111 para obtener ayuda. Envía STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
         04_detail_links_html: Favor de consultar nuestras <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Condiciones generales</a> y <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad.</a>
-      subheader: Regístrese aquí para recibir una notificación cuando abramos en enero.
+      subheader: Regístrate aquí para recibir una notificación cuando abramos en enero.
   state_file:
     archived_intakes:
       email_address:
