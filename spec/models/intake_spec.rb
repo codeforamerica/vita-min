@@ -1003,8 +1003,7 @@ describe Intake do
         DocumentTypes::Identity,
         DocumentTypes::SsnItin,
         DocumentTypes::Employment,
-        DocumentTypes::Form1099Div,
-        DocumentTypes::Form1099Int,
+        DocumentTypes::InterestDividendIncome,
         DocumentTypes::Other,
       ]
       expect(intake.relevant_document_types).to match_array doc_types
