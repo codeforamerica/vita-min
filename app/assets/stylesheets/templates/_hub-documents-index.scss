@@ -73,7 +73,8 @@
     vertical-align: middle;
   }
 
-  .document-column__file-name a {
+  // Scoped to body cells so the File name header's sort link matches the other headers.
+  .index-table__cell.document-column__file-name a {
     color: $color-table-link;
     text-decoration: underline;
   }
