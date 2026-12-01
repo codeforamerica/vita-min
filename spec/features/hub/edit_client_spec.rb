@@ -280,15 +280,25 @@ RSpec.describe "a user viewing a client page (testing display characteristics)" 
 
     before {
       login_as user
-      tax_return.transition_to(:intake_ready, {auto_advanced: true})
     }
 
     scenario "when return was auto-advanced to intake_ready, green notice is displayed" do
+      tax_return.transition_to(:intake_ready, {auto_advanced: true})
       visit hub_client_path(id: client.id)
 
       within '.tax-return-list' do
         expect(page).to have_text 'Smart Scan updated return to ready for review'
       end
     end
+
+    scenario "when return was auto-advanced to, e.g., intake_greeter_info_requested, green notice is *not* displayed" do
+      tax_return.transition_to(:intake_greeter_info_requested, {auto_advanced: true})
+      visit hub_client_path(id: client.id)
+
+      within '.tax-return-list' do
+        expect(page).not_to have_text 'Smart Scan updated return to ready for review'
+      end
+    end
+
   end
 end
