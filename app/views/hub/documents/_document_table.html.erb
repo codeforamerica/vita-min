@@ -3,13 +3,13 @@
   <tr class="index-table__row">
     <th scope="col" class="index-table__header document-column__doc-type sortable-column" data-sort-column="document_type">
       <span><%= t("general.document_type") %></span>
-      <span class="material-icons sort-arrow-icon">unfold_more</span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
 
     <% if can? :read, DocAssessment %>
       <th scope="col" class="index-table__header document-column__smart-scan sortable-column" data-sort-column="smart_scan">
         <span><%= t("hub.documents.index.smart_scan") %></span>
-        <span class="material-icons sort-arrow-icon">unfold_more</span>
+        <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
       </th>
     <% end %>
 
@@ -19,12 +19,12 @@
 
     <th scope="col" class="index-table__header document-column__file-name sortable-column" data-sort-column="display_name">
       <span><%= t("hub.documents.index.file_name") %></span>
-      <span class="material-icons sort-arrow-icon">unfold_more</span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
 
     <th scope="col" class="index-table__header document-column__upload-date sortable-column" data-sort-column="created_at">
       <span><%= t("hub.documents.index.upload_date") %></span>
-      <span class="material-icons sort-arrow-icon">unfold_more</span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
 
     <th scope="col" class="index-table__header">

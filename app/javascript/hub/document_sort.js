@@ -12,13 +12,16 @@ export default function documentSort() {
 
         folder.querySelectorAll('th[data-sort-column]').forEach(function(th) {
           th.removeAttribute('data-sort-order');
-          var arrow = th.querySelector('.sort-arrow-icon');
-          if (arrow) arrow.textContent = 'unfold_more';
+          var arrow = th.querySelector('.sort-arrow');
+          if (arrow) arrow.src = arrow.src.replace(/arrow_(up|down)\.svg/, 'arrow_stacked.svg');
         });
 
         header.setAttribute('data-sort-order', newOrder);
-        var arrow = header.querySelector('.sort-arrow-icon');
-        if (arrow) arrow.textContent = newOrder === 'asc' ? 'arrow_upward' : 'arrow_downward';
+        var arrow = header.querySelector('.sort-arrow');
+        if (arrow) {
+          var replacement = newOrder === 'asc' ? 'arrow_up.svg' : 'arrow_down.svg';
+          arrow.src = arrow.src.replace('arrow_stacked.svg', replacement);
+        }
 
         var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
         rows.sort(function(a, b) {
