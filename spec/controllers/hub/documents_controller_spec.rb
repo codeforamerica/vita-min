@@ -80,7 +80,7 @@ RSpec.describe Hub::DocumentsController, type: :controller do
 
           html = Nokogiri::HTML.parse(response.body)
           headers = html.css("thead th").map { |th| th.text.squish }
-          expect(headers).to eq ["Document type", "Edit File Info", "File Name", "Upload Date", "Uploaded By"]
+          expect(headers).to eq ["Document type", "Edit", "File Name", "Upload Date", "Uploaded By"]
         end
 
         it "excludes archived documents but has a link for them in last row of the table" do

@@ -1132,10 +1132,10 @@ es:
       index:
         add_doc: Agregar documento
         archived_documents: Documentos archivados
-        edit_file_info: Editar información del archivo
+        edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
-        needs_review: Needs Review
+        needs_review: Needs review
         not_needed_docs: documentos no necesario debido al experimento.
         pass: Pass
         smart_scan: Smart Scan
