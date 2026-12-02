@@ -15,4 +15,9 @@
     background-color: $color-review-yellow;
     border-color: $color-review-yellow;
   }
+
+  &[data-status="missing"] {
+    background-color: $color-missing-blue;
+    border-color: $color-missing-blue;
+  }
 }

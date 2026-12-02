@@ -35,10 +35,11 @@
                  title: t(".general_docs"),
                  documents: @grouped_documents[:general] %>
 
-      <% @grouped_documents[:years].each do |year, docs| %>
+      <% @grouped_documents[:years].each do |year, folder| %>
         <%= render "hub/documents/document_folder",
                    title: year.to_s,
-                   documents: docs %>
+                   documents: folder[:documents],
+                   tax_return: folder[:tax_return] %>
       <% end %>
 
       <% if @client.documents.archived.exists? %>

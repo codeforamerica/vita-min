@@ -146,6 +146,43 @@ RSpec.describe Hub::DocumentsController, type: :controller do
           end
         end
       end
+
+      context "with the new_document_tab flag enabled" do
+        render_views
+        before { Flipper.enable(:new_document_tab) }
+
+        let(:organization) { create :organization, show_smartscan_ui: true }
+        let(:client) { create :client, vita_partner: organization, intake: build(:intake, :filled_out, vita_partner_id: organization.id, had_wages: "yes") }
+        let!(:tax_return) { create :tax_return, client: client, year: 2026 }
+        let!(:document) { create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Other.key }
+
+        it "shows a Missing row for a required type with no upload for that year" do
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::Employment.label)
+          expect(html.css(".index-table__row--missing")).to have_text("Missing")
+        end
+
+        it "no longer shows the Missing row once that type is uploaded for the year" do
+          create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Employment.key
+
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html.css(".index-table__row--missing")).to be_empty
+        end
+
+        it "still shows the year folder and Missing row when the tax return has zero uploads" do
+          document.destroy!
+
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html).to have_text("2026")
+          expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::Employment.label)
+        end
+      end
     end
   end
 

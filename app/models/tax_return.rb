@@ -180,6 +180,14 @@ class TaxReturn < ApplicationRecord
     documents.active.where(document_type: DocumentTypes::FinalTaxDocument.key)
   end
 
+  # Identity/SsnItin are excluded: they're person-level requirements shown in
+  # the General Docs section, not tied to a specific tax return's year.
+  def missing_required_document_types
+    return [] if intake.blank?
+
+    DocumentChecklist.new(intake, documents: documents).missing_required.map(&:document_type) - [DocumentTypes::Identity, DocumentTypes::SsnItin]
+  end
+
   def sign!(primary_or_spouse, ip)
     prefix = case primary_or_spouse.to_s
     when "primary", "spouse"

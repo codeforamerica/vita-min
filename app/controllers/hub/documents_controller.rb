@@ -131,19 +131,24 @@ module Hub
 
     def group_documents_into_folders(documents)
       general_docs = []
-      year_folders = {}
+      docs_by_tax_return_id = Hash.new { |hash, key| hash[key] = [] }
 
       documents.includes(:tax_return).each do |doc|
         if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
           general_docs << doc
         else
-          year = doc.tax_return.year
-          year_folders[year] ||= []
-          year_folders[year] << doc
+          docs_by_tax_return_id[doc.tax_return_id] << doc
         end
       end
 
-      { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
+      # Every tax return gets a year folder, even with zero uploads, so a
+      # fully-missing year still shows its Missing rows. A year with no
+      # associated tax return never gets a folder.
+      year_folders = @client.tax_returns.order(year: :desc).map do |tax_return|
+        [tax_return.year, { tax_return: tax_return, documents: docs_by_tax_return_id[tax_return.id] }]
+      end
+
+      { general: general_docs, years: year_folders }
     end
   end
 end
