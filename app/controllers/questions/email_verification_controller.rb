@@ -1,6 +1,7 @@
 module Questions
   class EmailVerificationController < QuestionsController
     include AnonymousIntakeConcern
+    include VerificationCodeRateLimitConcern
     before_action :send_verification_code, only: [:edit]
 
     layout "intake"
@@ -15,6 +16,10 @@ module Questions
 
     private
 
+    def verification_contact_info
+      current_intake.email_address
+    end
+
     def send_verification_code
       return redirect_to Questions::EmailAddressController.to_path_helper if current_intake.email_address.blank?
 
@@ -25,10 +30,6 @@ module Questions
         visitor_id: current_intake.visitor_id,
         service_type: :gyr
       )
-    end
-
-    def illustration_path
-      "contact-preference.svg"
     end
   end
 end
