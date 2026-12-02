@@ -426,7 +426,7 @@ class Seeder
       document_type: DocumentTypes::Form1099G.key,
       client: client,
       intake: intake,
-      tax_return: client.tax_returns[0]
+      tax_return: client.tax_returns.order(:year)[0]
     )
     attach_upload_to_document(isa_2024_doc, fixture_filename: 'irs-form-1099-g-blank.pdf')
     isa_2025_doc = Document.find_or_initialize_by(
@@ -434,7 +434,7 @@ class Seeder
       document_type: DocumentTypes::Form1098T.key,
       client: client,
       intake: intake,
-      tax_return: client.tax_returns[1])
+      tax_return: client.tax_returns.order(:year)[1])
     attach_upload_to_document(isa_2025_doc, fixture_filename: 'irs-form-1098-t-blank.pdf')
 
     recently_contacted_intake = find_or_create_intake_and_client(
