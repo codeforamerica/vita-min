@@ -389,10 +389,11 @@ class Seeder
       intake: intake)
     attach_upload_to_document(courtney_doc_needs_review, pass_screener: false, fixture_filename: 'irs-w-7-blank.pdf',
       assessment_explanation: 'This appears to be a W-7 form as opposed to a photo ID.')
-    intake.had_social_security_income = 'yes' # Require SSA-1099
+    intake.update!(had_gambling_income: 'yes') # Recommend W-2G
+    intake.update!(had_retirement_income: 'yes') # Require 1099-R
     # Regarding Missing doc: assumption is that work done
     # under GYR1-1370 will cause a Missing Document placeholder
-    # row to appear in the Documents tab for SSA-1099.
+    # row to appear in the Documents tab for 1099-R
 
     ## ISABELLA RUTABAGA
     ## a multi-year client
