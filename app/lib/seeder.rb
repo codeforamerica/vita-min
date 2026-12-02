@@ -394,6 +394,48 @@ class Seeder
     # under GYR1-1370 will cause a Missing Document placeholder
     # row to appear in the Documents tab for SSA-1099.
 
+    ## ISABELLA RUTABAGA
+    ## a multi-year client
+    intake = find_or_create_intake_and_client(
+      Intake::GyrIntake,
+      primary_first_name: "Isabella Rutabaga",
+      primary_last_name: "Rutabaga",
+      sms_phone_number: "+14155551212",
+      email_address: "isabella_rutabaga@example.test",
+      state_of_residence: "Guam",
+      primary_last_four_ssn: "3333",
+      primary_consented_to_service: "yes",
+      sms_notification_opt_in: :yes,
+      email_notification_opt_in: :yes,
+      bank_name: "Self-help United",
+      bank_routing_number: "011234567",
+      bank_account_number: "87654321",
+      bank_account_type: "checking",
+      client_attributes: {
+        vita_partner: first_org
+      },
+      tax_return_attributes: [
+        { year: 2024, assigned_user: user, current_state: "intake_ready" },
+        { year: 2025, assigned_user: user, current_state: "intake_ready" }
+      ]
+    )
+    client = intake.client
+    isa_2024_doc = Document.find_or_initialize_by(
+      display_name: "Grant money (1099-G)",
+      document_type: DocumentTypes::Form1099G.key,
+      client: client,
+      intake: intake,
+      tax_return: client.tax_returns[0]
+    )
+    attach_upload_to_document(isa_2024_doc, fixture_filename: 'irs-form-1099-g-blank.pdf')
+    isa_2025_doc = Document.find_or_initialize_by(
+      display_name: "Grad school tuition (1098-T)",
+      document_type: DocumentTypes::Form1098T.key,
+      client: client,
+      intake: intake,
+      tax_return: client.tax_returns[1])
+    attach_upload_to_document(isa_2025_doc, fixture_filename: 'irs-form-1098-t-blank.pdf')
+
     recently_contacted_intake = find_or_create_intake_and_client(
       Intake::GyrIntake,
       primary_first_name: "RecentlyContacted",
