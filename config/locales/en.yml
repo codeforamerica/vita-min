@@ -1126,12 +1126,12 @@ en:
         add_doc: Add document
         archived_documents: Archived documents
         client_doc: Client
-        edit_file_info: Edit File Info
+        edit_file_info: Edit
         empty_file: "(empty file)"
         file_name: File Name
         general_docs: General Docs
         missing: Missing
-        needs_review: Needs Review
+        needs_review: Needs review
         not_needed_docs: documents not needed due to experiment.
         pass: Pass
         request: Request
