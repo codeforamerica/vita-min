@@ -319,6 +319,45 @@ class Seeder
       ]
     )
 
+    ## TAMMY TOMATO
+    ## a single-year client auto-advanced to Ready for review
+    intake = find_or_create_intake_and_client(
+      Intake::GyrIntake,
+      primary_first_name: "Tammy",
+      primary_last_name: "Tomato",
+      state_of_residence: "American Samoa",
+      sms_phone_number: "+14155551212",
+      email_address: "tammy_tomato@example.test",
+      primary_last_four_ssn: "3333",
+      primary_consented_to_service: "yes",
+      sms_notification_opt_in: :yes,
+      email_notification_opt_in: :yes,
+      bank_name: "Breadloaf Credit Union",
+      bank_routing_number: "011234567",
+      bank_account_number: "87654321",
+      bank_account_type: "checking",
+      client_attributes: {
+        vita_partner: first_org
+      },
+      tax_return_attributes: [
+        { year: 2025, assigned_user: user, current_state: "intake_ready",
+          auto_advanced: true }
+      ]
+    )
+    client = intake.client
+    tammy_photo_id = Document.find_or_initialize_by(
+      display_name: "Tammy's driver's license",
+      document_type: DocumentTypes::Identity.key,
+      client: client,
+      intake: intake)
+    attach_upload_to_document(tammy_photo_id, fixture_filename: 'picture_id.jpg')
+    tammy_ssn = Document.find_or_initialize_by(
+      display_name: "Tammy's SSN card",
+      document_type: DocumentTypes::SsnItin.key,
+      client: client,
+      intake: intake)
+    attach_upload_to_document(tammy_ssn, fixture_filename: 'social-security-card-example.gif')
+
     recently_contacted_intake = find_or_create_intake_and_client(
       Intake::GyrIntake,
       primary_first_name: "RecentlyContacted",
@@ -767,8 +806,9 @@ class Seeder
     unless intake.tax_returns.present?
       tax_return_attributes.each do |tax_year_attributes|
         status = tax_year_attributes.delete(:current_state) || "intake_ready"
+        auto_advanced = tax_year_attributes.delete(:auto_advanced) || false
         tax_return = intake.client.tax_returns.create(tax_year_attributes)
-        tax_return.transition_to!(status)
+        tax_return.transition_to!(status, {auto_advanced: auto_advanced})
       end
     end
 
@@ -789,10 +829,10 @@ class Seeder
     intake
   end
 
-  def attach_upload_to_document(document, pass_screener: true)
+  def attach_upload_to_document(document, pass_screener: true, fixture_filename: 'document_bundle.pdf')
     document.upload.attach(
-      io: File.open(Rails.root.join("spec", "fixtures", "files", "document_bundle.pdf")),
-      filename: "document_bundle.pdf"
+      io: File.open(Rails.root.join("spec", "fixtures", "files", fixture_filename)),
+      filename: fixture_filename
     ) unless document.upload.present?
     document.save
 
