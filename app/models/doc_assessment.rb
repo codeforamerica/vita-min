@@ -40,6 +40,25 @@ class DocAssessment < ApplicationRecord
     "attention"
   end
 
+  # Smart Scan has finished with this document: it either produced a result or could not analyze it.
+  # status: "pending" and "processing" assessments have not been scanned yet.
+  SCANNED_STATUSES = %w[complete failed].freeze
+
+  def scanned?
+    SCANNED_STATUSES.include?(status)
+  end
+
+  # Status of documents list(based on new figma design):
+  #   :pass         - Smart Scan agrees with the client, or a volunteer confirmed it
+  #   :needs_review - Smart Scan disagrees ("fail") or could not analyze the doc ("attention")
+  #   nil           - not scanned yet, so no label
+  def smart_scan_label
+    return :pass if smart_scan_status == "pass"
+    return nil unless scanned?
+
+    :needs_review
+  end
+
   def explanation
     result_json&.dig("explanation")
   end

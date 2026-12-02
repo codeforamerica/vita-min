@@ -55,14 +55,10 @@ RSpec.feature "View and edit documents for a client" do
 
       # Smart Scan column should be hidden for non-admin users.
       expect(page).to_not have_text('Smart Scan')
-      within "#document-#{document_1.id}" do
-        expect(page).not_to have_selector('[data-status="pass"]')
-      end
-      within "#document-#{document_2.id}" do
-        expect(page).not_to have_selector('[data-status="fail"]')
-      end
-      within "#document-#{document_3.id}" do
-        expect(page).not_to have_selector('[data-status="attention"]')
+      [document_1, document_2, document_3].each do |document|
+        within "#document-#{document.id}" do
+          expect(page).not_to have_selector(".label--status")
+        end
       end
     end
 
@@ -223,6 +219,33 @@ RSpec.feature "View and edit documents for a client" do
 
       within "#document-#{document_1.id}" do
         expect(page).to have_selector('[data-status="pass"]')
+      end
+    end
+
+    scenario "Smart Scan labels: Pass, Needs review, or blank when not scanned yet" do
+      document_fail = create :document, client: client, intake: client.intake, tax_return: tax_return_1
+      document_attention = create :document, client: client, intake: client.intake, tax_return: tax_return_1
+      document_pending = create :document, client: client, intake: client.intake, tax_return: tax_return_1
+      document_unscanned = create :document, client: client, intake: client.intake, tax_return: tax_return_1
+      create(:doc_assessment, :pass, document: document_1)
+      create(:doc_assessment, :fail, document: document_fail)
+      create(:doc_assessment, :attention, document: document_attention)
+      create(:doc_assessment, document: document_pending)
+
+      visit hub_client_documents_path(client_id: client.id)
+
+      within "#document-#{document_1.id} .document-column__smart-scan" do
+        expect(page).to have_selector('[data-status="pass"]', text: "Pass")
+      end
+      [document_fail, document_attention].each do |document|
+        within "#document-#{document.id} .document-column__smart-scan" do
+          expect(page).to have_selector('[data-status="needs-review"]', text: "Needs review")
+        end
+      end
+      [document_pending, document_unscanned].each do |document|
+        within "#document-#{document.id} .document-column__smart-scan" do
+          expect(page).not_to have_selector(".label--status")
+        end
       end
     end
 
