@@ -87,9 +87,9 @@ class DocumentRequirements
     DocumentRequirement.new(DocumentTypes::DirectDepositInformation, required: false) do |intake|
       intake.refund_direct_deposit_yes?
     end,
-    #DocumentRequirement.new(DocumentTypes::PersonalLedger, required: false) do |intake|
-    #  intake.had_tips_yes?
-    #end,
+    DocumentRequirement.new(DocumentTypes::PersonalLedger, required: false) do |intake|
+      intake.had_tips_yes?
+    end,
   ].freeze
 
   def self.for_document_type(document_type)
