@@ -59,6 +59,33 @@
       margin-bottom: 0;
       border-top: 1px solid $color-grey-light;
     }
+
+    .documents-index-table--folder {
+      .index-table__row:nth-child(odd),
+      .index-table__row:nth-child(even) {
+        background-color: white;
+
+        td {
+          background-color: white;
+        }
+      }
+    }
+
+    .sortable-column {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: darken(white, 3%);
+      }
+
+      .sort-arrow-icon {
+        font-size: 1rem;
+        vertical-align: middle;
+        margin-left: 0.25rem;
+      }
+    }
   }
 
   &__archived-link {

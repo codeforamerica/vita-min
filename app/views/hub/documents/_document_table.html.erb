@@ -1,13 +1,15 @@
-<table class="index-table documents-index-table">
+<table class="index-table documents-index-table documents-index-table--folder">
   <thead class="index-table__head">
   <tr class="index-table__row">
-    <th scope="col" class="index-table__header document-column__doc-type">
-      <%= render "shared/column_sort_link", title: t("general.document_type"), column_name: "document_type" %>
+    <th scope="col" class="index-table__header document-column__doc-type sortable-column" data-sort-column="document_type">
+      <span><%= t("general.document_type") %></span>
+      <span class="material-icons sort-arrow-icon">unfold_more</span>
     </th>
 
     <% if can? :read, DocAssessment %>
-      <th scope="col" class="index-table__header document-column__smart-scan">
-        <%= render "shared/column_sort_link", title: t("hub.documents.index.smart_scan"), column_name: "smart_scan" %>
+      <th scope="col" class="index-table__header document-column__smart-scan sortable-column" data-sort-column="smart_scan">
+        <span><%= t("hub.documents.index.smart_scan") %></span>
+        <span class="material-icons sort-arrow-icon">unfold_more</span>
       </th>
     <% end %>
 
@@ -15,12 +17,14 @@
       <span class="sr-only"><%= t("hub.documents.index.edit_file_info") %></span>
     </th>
 
-    <th scope="col" class="index-table__header document-column__file-name">
-      <%= render "shared/column_sort_link", title: t("hub.documents.index.file_name"), column_name: "display_name" %>
+    <th scope="col" class="index-table__header document-column__file-name sortable-column" data-sort-column="display_name">
+      <span><%= t("hub.documents.index.file_name") %></span>
+      <span class="material-icons sort-arrow-icon">unfold_more</span>
     </th>
 
-    <th scope="col" class="index-table__header document-column__upload-date">
-      <%= render "shared/column_sort_link", title: t("hub.documents.index.upload_date"), column_name: "created_at" %>
+    <th scope="col" class="index-table__header document-column__upload-date sortable-column" data-sort-column="created_at">
+      <span><%= t("hub.documents.index.upload_date") %></span>
+      <span class="material-icons sort-arrow-icon">unfold_more</span>
     </th>
 
     <th scope="col" class="index-table__header">
@@ -32,7 +36,7 @@
   <tbody>
   <% documents.each do |document| %>
     <tr id="document-<%= document.id %>" class="index-table__row">
-      <td class="index-table__cell document-column__doc-type">
+      <td class="index-table__cell document-column__doc-type" data-sort-column="document_type">
         <% id_prefix = "" %>
         <% id_prefix = "ID - " if DocumentTypes::IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
         <% id_prefix = "SSN - " if DocumentTypes::SECONDARY_IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
@@ -40,7 +44,7 @@
       </td>
 
       <% if can? :read, DocAssessment %>
-        <td class="index-table__cell document-column__smart-scan">
+        <td class="index-table__cell document-column__smart-scan" data-sort-column="smart_scan">
           <% if document.assessments.count > 0 %>
             <% latest_assessment = document.assessments.order(created_at: :desc).first %>
             <% case latest_assessment&.smart_scan_status %>
@@ -63,13 +67,13 @@
             ) %>
       </td>
 
-      <td class="index-table__cell document-column__file-name">
+      <td class="index-table__cell document-column__file-name" data-sort-column="display_name">
         <%= link_to hub_client_document_path(client_id: @client.id, id: document.id), target: "_blank", rel: "noopener noreferrer" do %>
           <%= document.display_name %> <%= t("hub.documents.index.empty_file") if document.upload.blob.byte_size.zero? %>
         <% end %>
       </td>
 
-      <td class="index-table__cell document-column__upload-date">
+      <td class="index-table__cell document-column__upload-date" data-sort-column="created_at" data-sort-value="<%= document.created_at.iso8601 %>">
         <%= timestamp document.created_at %>
       </td>
 
