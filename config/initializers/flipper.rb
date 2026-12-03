@@ -17,6 +17,7 @@ begin
   Flipper.disable :show_retirement_ui unless Flipper.exist?(:show_retirement_ui)
   Flipper.disable :sms_notifications unless Flipper.exist?(:sms_notifications)
   Flipper.disable :use_pundit unless Flipper.exist?(:use_pundit)
+  Flipper.disable :new_document_tab unless Flipper.exist?(:new_document_tab)
   Flipper.disable :use_env_secrets unless Flipper.exist?(:use_env_secrets)
   if Rails.env.heroku? || Rails.env.demo?
     Flipper.disable :prevent_duplicate_accepted_statefile_submissions unless Flipper.exist?(:prevent_duplicate_accepted_statefile_submissions)
