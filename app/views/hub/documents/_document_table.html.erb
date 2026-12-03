@@ -1,4 +1,7 @@
-<table class="index-table documents-index-table documents-index-table--folder">
+<table class="index-table documents-index-table documents-index-table--folder"
+       data-arrow-stacked="<%= image_path("icons/arrow_stacked.svg") %>"
+       data-arrow-asc="<%= image_path("icons/arrow_up.svg") %>"
+       data-arrow-desc="<%= image_path("icons/arrow_down.svg") %>">
   <thead class="index-table__head">
   <tr class="index-table__row">
     <th scope="col" class="index-table__header document-column__doc-type sortable-column" data-sort-column="document_type">
@@ -27,8 +30,9 @@
       <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
 
-    <th scope="col" class="index-table__header">
-      <%= t("hub.documents.index.uploaded_by") %>
+    <th scope="col" class="index-table__header document-column__uploaded-by sortable-column" data-sort-column="uploaded_by">
+      <span><%= t("hub.documents.index.uploaded_by") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
   </tr>
   </thead>
@@ -72,7 +76,7 @@
         <%= timestamp document.created_at %>
       </td>
 
-      <td class="index-table__cell">
+      <td class="index-table__cell document-column__uploaded-by" data-sort-column="uploaded_by">
         <%= document.uploaded_by_name_label %>
       </td>
     </tr>
