@@ -290,6 +290,9 @@ workflows:
       - check_fnox_doppler:
           context: tax-bot
       - run_annotate
+      # TEMPORARILY DISABLED (GYR1-1339): automatic deploys to demo are paused for the code freeze
+      # so demo stays stable. Merging to main does NOT deploy to demo while this is commented out.
+      # TODO: Tomorrow(12/04/2026) comment out the below 5 lines and re-enable on or after 2026-12-10 by uncommenting the five lines below.
       - deploy_to_aptible--demo:
           requires: [run_js_tests, run_ruby_tests]
           filters:
