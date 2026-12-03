@@ -15,7 +15,8 @@ gem "json", "< 3"
 # any one of them leaves a harness that looks installed and silently resolves the
 # next boot against the current versions; that was the state of this file for a long
 # time. See docs/2026-09-01-rails-8-upgrade-plan.md, Phase 1.
-plugin 'bootboot', '~> 0.2.2'
+#plugin 'bootboot', '~> 0.2.2'
+#gem 'bootboot', '~> 0.2.2'
 
 # `plugin` above only declares/installs bootboot; it has to be loaded here for its
 # Bundler::Dsl patch (which defines `enable_dual_booting`) to exist while this Gemfile
@@ -122,10 +123,12 @@ gem 'awesome_print'
 gem 'holidays'
 gem "net-imap", ">= 0.6.4"
 gem 'redis'
+gem "solid_cache", "~> 1.0"
 gem "observer", "~> 0.1.2"
 gem "csv", "~> 3.3"
-# Bundled (not default) gem from Ruby 4.0. Only reached us transitively via axe-core
-# in :test, so production boots without it. Drop once app/ stops using OpenStruct.
+# Bundled (not default) gem from Ruby 4.0. Our code no longer uses OpenStruct (see
+# spec/lib/no_open_struct_spec.rb), but cfa-styleguide's CfaFormBuilder#cfa_date_select
+# does, without declaring the dependency. Drop once honeycrisp-gem stops using it.
 gem "ostruct", "~> 0.6.3"
 gem "rexml", ">= 3.4.2"
 gem 'useragent'

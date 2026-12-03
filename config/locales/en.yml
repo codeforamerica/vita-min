@@ -474,10 +474,12 @@ en:
       1095-a: Health Insurance
       1099-r: Retirement Income
       care_provider_statement: Care Provider Statement
+      direct_deposit_information: Direct Deposit Information
       email_attachment: Email attachment
       employment: Employment Docs
       id: Photo ID
       ira_statement: IRA Statement
+      irs_ip_pin_letter: IRS IP PIN Letter
       original_13614-C: Original 13614-C
       other: Other Docs
       primary_identification:
@@ -1123,16 +1125,17 @@ en:
       index:
         add_doc: Add document
         archived_documents: Archived documents
-        client_doc: Client
-        edit_file_info: Edit File Info
+        edit_file_info: Edit
         empty_file: "(empty file)"
         file_name: File Name
-        needs_review: Needs Review
+        general_docs: General Docs
+        needs_review: Needs review
         not_needed_docs: documents not needed due to experiment.
         pass: Pass
         smart_scan: Smart Scan
         system_generated_doc: Auto-generated
         upload_date: Upload Date
+        uploaded_by: Uploaded By
       smart_scan_card:
         is_accurate: "%{document_type} is accurate"
         is_inaccurate: 'Suggested document type: %{document_type}.'
@@ -2015,6 +2018,7 @@ en:
         errors:
           bad_input: Incorrect client ID or last 4 of SSN/ITIN. After 3 failed attempts, accounts are locked.
           bad_verification_code: Incorrect verification code. After 3 failed attempts, accounts are locked.
+          too_many_requests: You’ve reached the limit for code requests. You can try again in 1 hour.
       new:
         created_an_account_last_year: What if I created an account last year?
         each_tax_year: Each tax year requires a new account even if you’ve filed with us before.
@@ -2125,6 +2129,9 @@ en:
         decline_to_sign_help: If you don't sign your return, your tax team will reach out to discuss.
         document_link:
           download_final_tax_papers: Download final tax papers
+        download_deadline_banner:
+          body: To protect your information, we remove final tax returns from your account after this date.
+          header: Download your return by %{date}
         help_text:
           file_accepted_intro: The IRS accepted your %{year} return.
           file_accepted_payments_html: To pay taxes if you still owe the IRS, visit %{link}
@@ -2317,10 +2324,7 @@ en:
     new:
       header: We'd love to work with you next year to help you file your taxes for free!
       opt_in_message:
-        01_intro: 'Note: Providing your phone number means you have opted in to the following in order to use the GetYourRefund service:'
-        02_list:
-        - Receiving a GetYourRefund Verification Code
-        - Tax return notifications
+        01_intro_html: By clicking continue, you agree to receive tax return updates, service information, and occasional surveys. We will not share your information with any outside parties. See our <a href="%{terms_url}">SMS Terms and Conditions</a> and <a href="%{privacy_url}">Privacy Policy</a>.
         03_message_freq: Message frequency will vary. Standard message rates apply. Text HELP to 11111 for help. Text STOP to 11111 to cancel. Carriers (e.g. AT&T, Verizon, etc.) are not responsible or liable for undelivered or delayed messages.
         04_detail_links_html: See our <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Privacy Policy.</a>
       subheader: Please sign up here to receive a notification when we open in January.
@@ -2447,6 +2451,7 @@ en:
       form:
         errors:
           bad_input: Incorrect SSN/ITIN. After 3 failed attempts, accounts are locked.
+          too_many_requests: You’ve reached the limit for code requests. You can try again in 1 hour.
       new:
         email_address:
           label: Your email address
@@ -6000,6 +6005,7 @@ en:
         body: 'A message with your code has been sent to:'
         error_message: Incorrect verification code.
         title: Let's verify that contact info with a code!
+        too_many_requests: You’ve reached the limit for code requests. You can try again in 1 hour.
         verification_code_label: Enter 6 digit code
         verify: Verify
       widowed:
