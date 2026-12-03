@@ -2124,25 +2124,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rails/actioncable@npm:8.1.400":
-  version: 8.1.400
-  resolution: "@rails/actioncable@npm:8.1.400"
-  checksum: 10c0/69dd0c3ef4e72bfe281e0f22b18aea9766057ce6725a47832fd714db889948e439c5918279fcffcf644ed86c16c6abb55bf32fd6d8aad160d4d7ef8773bd9980
+"@rails/actioncable@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/actioncable@npm:8.1.401"
+  checksum: 10c0/d15bd660c2013e1214e8785237ce81f2bfed8f6e0342525e05073300825761b8483b421aece7b04cb415d779fab0b9169719b7541481369a82eaf13a34c86d84
   languageName: node
   linkType: hard
 
-"@rails/actiontext@npm:8.1.400":
-  version: 8.1.400
-  resolution: "@rails/actiontext@npm:8.1.400"
+"@rails/actiontext@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/actiontext@npm:8.1.401"
   dependencies:
     "@rails/activestorage": "npm:>= 8.1.0-alpha"
   peerDependencies:
     trix: ^2.0.0
-  checksum: 10c0/cc165d5582e5064d15488beaf79ad9a50a97978e6256a99e61be7f05ba11751cd4d14aaf905bf6dd1e74a6a04eface6a5f17c80ad512ec194e806eb260d13235
+  checksum: 10c0/4d2b50048969588c5015cb87b3b631e6fe304e83d4aa1cca30258b7de61d41ce8d6b45bf56467da300f454a98a1d2fcc503249328b84bc2636e8882df1ee51c9
   languageName: node
   linkType: hard
 
-"@rails/activestorage@npm:8.1.400, @rails/activestorage@npm:>= 8.1.0-alpha":
+"@rails/activestorage@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/activestorage@npm:8.1.401"
+  dependencies:
+    spark-md5: "npm:^3.0.1"
+  checksum: 10c0/24562233ad03a80bf825cf432e9ac747627e6dcb1d0edf0af40137c5be9f1a07ca7b01439ba515c70115acf82bea79a1218efea6843518d76a550fd976be414b
+  languageName: node
+  linkType: hard
+
+"@rails/activestorage@npm:>= 8.1.0-alpha":
   version: 8.1.400
   resolution: "@rails/activestorage@npm:8.1.400"
   dependencies:
@@ -2801,9 +2810,9 @@ __metadata:
     "@babel/plugin-transform-runtime": "npm:^7"
     "@babel/preset-env": "npm:^7"
     "@babel/runtime": "npm:^8"
-    "@rails/actioncable": "npm:8.1.400"
-    "@rails/actiontext": "npm:8.1.400"
-    "@rails/activestorage": "npm:8.1.400"
+    "@rails/actioncable": "npm:8.1.401"
+    "@rails/actiontext": "npm:8.1.401"
+    "@rails/activestorage": "npm:8.1.401"
     "@rails/ujs": "npm:7.1.600"
     "@yaireo/tagify": "npm:4.9.8"
     babel-loader: "npm:^10"
@@ -2818,7 +2827,7 @@ __metadata:
     jest: "npm:^29.7.0"
     jest-environment-jsdom: "npm:^29.7.0"
     jest-junit: "npm:^17.0.0"
-    jquery: "npm:^3.5.1"
+    jquery: "npm:^3.8.0"
     jquery-mask-plugin: "npm:^1.14.16"
     jquery-ui: "npm:^1.13.2"
     mini-css-extract-plugin: "npm:^2.7.6"
@@ -5450,10 +5459,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jquery@npm:^3.5.1":
-  version: 3.7.1
-  resolution: "jquery@npm:3.7.1"
-  checksum: 10c0/808cfbfb758438560224bf26e17fcd5afc7419170230c810dd11f5c1792e2263e2970cca8d659eb84fcd9acc301edb6d310096e450277d54be4f57071b0c82d9
+"jquery@npm:^3.8.0":
+  version: 3.8.0
+  resolution: "jquery@npm:3.8.0"
+  checksum: 10c0/e9e8b764042dd19adcfadb311b01d4d77a8c0094b70fd54c9310ed692d6aad0b5ffd1ad3759a8b453117c57327f33a15829b66dbff37c9ed446d8c06e1169cb0
   languageName: node
   linkType: hard
 
