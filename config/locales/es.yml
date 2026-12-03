@@ -2306,12 +2306,12 @@ es:
   signups:
     flash_notice: "¡Gracias! Recibirás una notificación cuando abramos."
     new:
-      header: "¡Nos daría mucho gusto trabajar con usted y ayudarle gratuitamente a declarar sus impuestos!"
+      header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
-        01_intro_html: Al hacer clic en Continuar, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
-        03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envíe HELP al 11111 para obtener ayuda. Envíe STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
-        04_detail_links_html: Favor de consultar nuestras <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Condiciones generales</a> y <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad.</a>
-      subheader: Regístrese aquí para recibir una notificación cuando abramos en enero.
+        01_intro_html: Al hacer clic en regístrate, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
+        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
+        04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
+      subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
   state_file:
     archived_intakes:
       email_address:
