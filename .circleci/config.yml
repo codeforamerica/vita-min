@@ -231,8 +231,14 @@ jobs:
           name: Deploy to Aptible demo
           command: |
             set -o pipefail
-            git push git@beta.aptible.com:vita-min-demo/vita-min-demo.git $CIRCLE_SHA1:master 2>&1 \
+            git push --force git@beta.aptible.com:vita-min-demo/vita-min-demo.git $CIRCLE_SHA1:master 2>&1 \
               | { grep -v '^[[:space:]]*\.\{0,1\}/\{0,1\}\.aptible\.env:' || true; }
+      - slack/notify:
+          event: pass
+          template: basic_success_1
+      - slack/notify:
+          event: fail
+          template: basic_fail_1
     parallelism: 1
   deploy_to_aptible--staging:
     executor: ruby_executor
@@ -291,10 +297,11 @@ workflows:
           context: tax-bot
       - run_annotate
       - deploy_to_aptible--demo:
+          context: tax-bot
           requires: [run_js_tests, run_ruby_tests]
           filters:
             branches:
-              only: main
+              only: demo
       - deploy_to_aptible--staging:
           context: tax-bot
           requires: [run_js_tests, run_ruby_tests]
