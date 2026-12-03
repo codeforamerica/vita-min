@@ -1,0 +1,25 @@
+<tr class="index-table__row index-table__row--missing">
+  <td class="index-table__cell document-column__doc-type">
+    <%= label %>
+  </td>
+
+  <% if can? :read, DocAssessment %>
+    <td class="index-table__cell document-column__smart-scan">
+      <span class="label--status" data-status="missing"><%= t("hub.documents.index.missing") %></span>
+    </td>
+  <% end %>
+
+  <td class="index-table__cell document-column__edit-action">
+    <%= link_to(
+          t("hub.documents.index.request"),
+          request_path,
+          class: "button button--small button--secondary spacing-below-0"
+        ) %>
+  </td>
+
+  <td class="index-table__cell document-column__file-name"></td>
+
+  <td class="index-table__cell document-column__upload-date"></td>
+
+  <td class="index-table__cell"></td>
+</tr>

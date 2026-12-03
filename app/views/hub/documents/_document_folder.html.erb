@@ -6,8 +6,6 @@
     <% end %>
   </summary>
   <div class="document-folder__content">
-    <% if documents.present? || defined?(tax_return) && tax_return.present? %>
-      <%= render "hub/documents/document_table", documents: documents, tax_return: (defined?(tax_return) ? tax_return : nil) %>
-    <% end %>
+    <%= render "hub/documents/document_table", documents: documents, tax_return: (defined?(tax_return) ? tax_return : nil) %>
   </div>
 </details>
