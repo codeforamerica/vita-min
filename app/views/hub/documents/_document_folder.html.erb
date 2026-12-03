@@ -1,0 +1,13 @@
+<details class="document-folder" open>
+  <summary class="document-folder__header">
+    <span class="document-folder__title"><%= title %></span>
+    <% if defined?(alert_text) && alert_text.present? %>
+      <span class="document-folder__alert"><%= alert_text %></span>
+    <% end %>
+  </summary>
+  <div class="document-folder__content">
+    <% if documents.present? %>
+      <%= render "hub/documents/document_table", documents: documents %>
+    <% end %>
+  </div>
+</details>
