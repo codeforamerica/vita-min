@@ -1115,7 +1115,7 @@ es:
           no_team_assignments: No hay asignaciones de equipo para mostrar en este momento
           pager: Mostrando %{start_range} - %{end_range} de %{total}
           role: Role
-          title: Asignación de equipo
+          title: Asignaciónes de equipo activo
         title: Panel
         total_number_of_returns: Número total de devoluciones
         total_returns_in_html: Rentabilidad total en [<strong>%{stage}</strong>]
