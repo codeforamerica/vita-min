@@ -1136,12 +1136,14 @@ es:
         edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
+        general_docs: Documentos Generales
         needs_review: Needs review
         not_needed_docs: documentos no necesario debido al experimento.
         pass: Pass
         smart_scan: Smart Scan
         system_generated_doc: Auto-generado
         upload_date: Fecha de carga
+        uploaded_by: Subido por
       smart_scan_card:
         is_accurate: "%{document_type} is accurate"
         is_inaccurate: 'Suggested document type: %{document_type}.'

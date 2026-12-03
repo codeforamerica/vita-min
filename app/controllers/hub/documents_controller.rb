@@ -12,6 +12,10 @@ module Hub
     def index
       @client = Hub::ClientsController::HubClientPresenter.new(@client)
       @documents = sorted_documents.active
+      @use_folders = Flipper.enabled?(:new_document_tab)
+      if @use_folders
+        @grouped_documents = group_documents_into_folders(@documents)
+      end
     end
 
     def archived
@@ -121,6 +125,25 @@ module Hub
 
     def sort_order
       %w[asc desc].include?(params[:order]) ? params[:order] : "asc"
+    end
+
+    GENERAL_DOC_TYPES = (DocumentTypes::IDENTITY_TYPES + DocumentTypes::SECONDARY_IDENTITY_TYPES).map(&:key).to_set.freeze
+
+    def group_documents_into_folders(documents)
+      general_docs = []
+      year_folders = {}
+
+      documents.includes(:tax_return).each do |doc|
+        if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
+          general_docs << doc
+        else
+          year = doc.tax_return.year
+          year_folders[year] ||= []
+          year_folders[year] << doc
+        end
+      end
+
+      { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
     end
   end
 end
