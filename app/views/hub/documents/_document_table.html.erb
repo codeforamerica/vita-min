@@ -1,4 +1,7 @@
-<table class="index-table documents-index-table documents-index-table--folder">
+<table class="index-table documents-index-table documents-index-table--folder"
+       data-arrow-stacked="<%= image_path("icons/arrow_stacked.svg") %>"
+       data-arrow-asc="<%= image_path("icons/arrow_up.svg") %>"
+       data-arrow-desc="<%= image_path("icons/arrow_down.svg") %>">
   <thead class="index-table__head">
   <tr class="index-table__row">
     <th scope="col" class="index-table__header document-column__doc-type sortable-column" data-sort-column="document_type">
@@ -27,8 +30,9 @@
       <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
 
-    <th scope="col" class="index-table__header">
-      <%= t("hub.documents.index.uploaded_by") %>
+    <th scope="col" class="index-table__header document-column__uploaded-by sortable-column" data-sort-column="uploaded_by">
+      <span><%= t("hub.documents.index.uploaded_by") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
     </th>
   </tr>
   </thead>
@@ -45,16 +49,11 @@
 
       <% if can? :read, DocAssessment %>
         <td class="index-table__cell document-column__smart-scan" data-sort-column="smart_scan">
-          <% if document.assessments.count > 0 %>
-            <% latest_assessment = document.assessments.order(created_at: :desc).first %>
-            <% case latest_assessment&.smart_scan_status %>
-            <% when "pass" %>
-              <span class="label--status" data-status="pass"><%= t("hub.documents.index.pass") %></span>
-            <% when "fail" %>
-              <span class="label--status" data-status="fail">Warning</span>
-            <% else %>
-              <span class="label--status" data-status="attention"><%= t("hub.documents.index.needs_review") %></span>
-            <% end %>
+              <% case document.latest_assessment&.smart_scan_label %>
+          <% when :pass %>
+            <span class="label--status" data-status="pass"><%= t("hub.documents.index.pass") %></span>
+          <% when :needs_review %>
+            <span class="label--status" data-status="needs-review"><%= t("hub.documents.index.needs_review") %></span>
           <% end %>
         </td>
       <% end %>
@@ -77,7 +76,7 @@
         <%= timestamp document.created_at %>
       </td>
 
-      <td class="index-table__cell">
+      <td class="index-table__cell document-column__uploaded-by" data-sort-column="uploaded_by">
         <%= document.uploaded_by_name_label %>
       </td>
     </tr>

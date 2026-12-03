@@ -10,18 +10,19 @@ export default function documentSort() {
         var currentOrder = header.getAttribute('data-sort-order');
         var newOrder = currentOrder === 'asc' ? 'desc' : 'asc';
 
+        // Asset URLs come from the table's data attributes because Rails fingerprints
+        // filenames (e.g. arrow_stacked-<digest>.svg), so string-replacing src never matches.
+        var icons = folder.querySelector('table').dataset;
+
         folder.querySelectorAll('th[data-sort-column]').forEach(function(th) {
           th.removeAttribute('data-sort-order');
           var arrow = th.querySelector('.sort-arrow');
-          if (arrow) arrow.src = arrow.src.replace(/arrow_(up|down)\.svg/, 'arrow_stacked.svg');
+          if (arrow) arrow.src = icons.arrowStacked;
         });
 
         header.setAttribute('data-sort-order', newOrder);
         var arrow = header.querySelector('.sort-arrow');
-        if (arrow) {
-          var replacement = newOrder === 'asc' ? 'arrow_up.svg' : 'arrow_down.svg';
-          arrow.src = arrow.src.replace('arrow_stacked.svg', replacement);
-        }
+        if (arrow) arrow.src = newOrder === 'asc' ? icons.arrowAsc : icons.arrowDesc;
 
         var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
         rows.sort(function(a, b) {
