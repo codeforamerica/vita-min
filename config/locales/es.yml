@@ -1132,7 +1132,6 @@ es:
       index:
         add_doc: Agregar documento
         archived_documents: Documentos archivados
-        client_doc: Cliente
         edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
