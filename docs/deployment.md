@@ -12,8 +12,8 @@ Details about the environments:
 
 - Development - developer workstations.
 - Staging - an experimental environment. It is deployed manually as engineers choose.
-- Demo - an acceptance testing and demonstration environment. It remains up to date with `main` thanks to continuous deployment.
-  Unlike Staging, it is rarely used for experimentation.
+- Demo - an acceptance testing and demonstration environment. It is the deploy target of the `demo` branch and is
+  deployed manually (it is **not** updated when code is merged to `main`). Unlike Staging, it is rarely used for experimentation.
 - Production - the public, visible environment. The Production environment
   is the deploy target of the `release` branch. 
   
@@ -27,9 +27,8 @@ Links to the environments:
 ## Branches
 
 - `main` - this is the central trunk of `vita-min` development. This branch
-  contains the most up-to-date code, merged in from various work branches. The
-  `main` branch is deployed to the Demo and Staging environments
-  automatically.
+  contains the most up-to-date code, merged in from various work branches. Merging
+  to `main` runs CI but does not deploy to any environment.
 - `release` - this branch represents the code currently in the Production
   environment. It tends to lag behind `main` by a few commits. The `release`
   branch is deployed to the Production environment automatically.
@@ -41,7 +40,11 @@ Links to the environments:
 
 ## To the Staging and Demo Environments
 
-To deploy to Demo, commit/merge to `main` and push to Github. This will trigger a CI/CD build and deploy to the Demo environment. Deploying to staging is done manually by merging changes to the `staging` branch.
+### Deploying to Demo Directly
+1. `git fetch origin`
+2. `git checkout demo`
+3. `git reset --hard origin/branch-im-working-on`
+4. `git push origin staging --force`
 
 ### Deploying to Staging Directly
 
