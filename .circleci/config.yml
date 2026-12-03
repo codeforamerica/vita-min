@@ -231,14 +231,8 @@ jobs:
           name: Deploy to Aptible demo
           command: |
             set -o pipefail
-            git push --force git@beta.aptible.com:vita-min-demo/vita-min-demo.git $CIRCLE_SHA1:master 2>&1 \
+            git push git@beta.aptible.com:vita-min-demo/vita-min-demo.git $CIRCLE_SHA1:master 2>&1 \
               | { grep -v '^[[:space:]]*\.\{0,1\}/\{0,1\}\.aptible\.env:' || true; }
-      - slack/notify:
-          event: pass
-          template: basic_success_1
-      - slack/notify:
-          event: fail
-          template: basic_fail_1
     parallelism: 1
   deploy_to_aptible--staging:
     executor: ruby_executor
@@ -296,12 +290,14 @@ workflows:
       - check_fnox_doppler:
           context: tax-bot
       - run_annotate
-      - deploy_to_aptible--demo:
-          context: tax-bot
-          requires: [run_js_tests, run_ruby_tests]
-          filters:
-            branches:
-              only: demo
+      # TEMPORARILY DISABLED (GYR1-1339): automatic deploys to demo are paused for the code freeze
+      # so demo stays stable. Merging to main does NOT deploy to demo while this is commented out.
+      # TODO: re-enable on or after 2026-12-10 by uncommenting the five lines below.
+      # - deploy_to_aptible--demo:
+      #     requires: [run_js_tests, run_ruby_tests]
+      #     filters:
+      #       branches:
+      #         only: main
       - deploy_to_aptible--staging:
           context: tax-bot
           requires: [run_js_tests, run_ruby_tests]
