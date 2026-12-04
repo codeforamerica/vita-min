@@ -22,7 +22,8 @@ RSpec.describe Documents::AdditionalDocumentsController do
         create(
           :intake,
           had_local_tax_refund: "yes",
-          had_unemployment_income: "yes",
+          paid_post_secondary_educational_expenses: "yes",
+          paid_student_loan_interest: "yes",
           had_gambling_income: "yes"
         )
       end
@@ -30,9 +31,10 @@ RSpec.describe Documents::AdditionalDocumentsController do
       it "lists the relevant documents" do
         get :edit
 
-        expect(response.body).to include "W-2G"
-        expect(response.body).to include "1099-G"
+        expect(response.body).to include "1098-T"
+        expect(response.body).to include "1098-E"
         expect(response.body).to include "Prior Year Tax Return"
+        expect(response.body).not_to include "W-2G"
       end
     end
 
@@ -97,8 +99,8 @@ RSpec.describe Documents::AdditionalDocumentsController do
         create(
           :intake,
           had_local_tax_refund: "yes",
-          had_unemployment_income: "yes",
-          had_gambling_income: "yes"
+          paid_post_secondary_educational_expenses: "yes",
+          paid_student_loan_interest: "yes"
         )
       end
 
@@ -106,8 +108,8 @@ RSpec.describe Documents::AdditionalDocumentsController do
         post :update, params: invalid_params
 
         expect(response).to render_template(:edit)
-        expect(response.body).to include "W-2G"
-        expect(response.body).to include "1099-G"
+        expect(response.body).to include "1098-T"
+        expect(response.body).to include "1098-E"
         expect(response.body).to include "Prior Year Tax Return"
       end
     end
