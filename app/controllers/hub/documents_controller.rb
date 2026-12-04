@@ -14,7 +14,14 @@ module Hub
       @documents = sorted_documents.active
       @use_folders = Flipper.enabled?(:new_document_tab)
       if @use_folders
-        @grouped_documents = group_documents_into_folders(@documents)
+        @folder_alerts = Hub::DocumentFolderAlertsPresenter.new(
+          client: @client,
+          include_needs_review: can?(:read, DocAssessment)
+        )
+        @grouped_documents = group_documents_into_folders(
+          @documents.includes(:latest_assessment),
+          extra_years: [@folder_alerts.missing_documents_year].compact
+        )
       end
     end
 
@@ -146,9 +153,9 @@ module Hub
 
     GENERAL_DOC_TYPES = (DocumentTypes::IDENTITY_TYPES + DocumentTypes::SECONDARY_IDENTITY_TYPES).map(&:key).to_set.freeze
 
-    def group_documents_into_folders(documents)
+    def group_documents_into_folders(documents, extra_years: [])
       general_docs = []
-      year_folders = {}
+      year_folders = extra_years.index_with { [] }
 
       documents.includes(:tax_return).each do |doc|
         if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
