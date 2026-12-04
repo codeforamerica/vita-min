@@ -477,11 +477,13 @@ es:
       direct_deposit_information: Información de depósito directo
       email_attachment: Adjunto de correo electrónico
       employment: Documentos de empleo
+      estimated_tax_receipts: Recibos de pagos de impuestos estimados
       id: Identificación
       ira_statement: Declaración de plan de pensión (IRA)
       irs_ip_pin_letter: Carta del PIN de Protección de Identidad (IP PIN) del IRS
       original_13614-C: Original 13614-C
       other: Otros documentos
+      personal_ledger: Registro personal
       primary_identification:
         drivers_license: Licencia de conducción (EE. UU.)
         employer_id: Identificación del empleador
@@ -1135,6 +1137,13 @@ es:
         edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
+        folder_alert:
+          missing:
+            one: "%{count} documento faltante."
+            other: "%{count} documentos faltantes."
+          needs_review:
+            one: "%{count} documento necesita revisión."
+            other: "%{count} documentos necesitan revisión."
         general_docs: Documentos Generales
         missing: Falta
         missing_tooltip_label: Último mensaje enviado al cliente

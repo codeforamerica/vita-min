@@ -14,7 +14,14 @@ module Hub
       @documents = sorted_documents.active
       @use_folders = Flipper.enabled?(:new_document_tab)
       if @use_folders
-        @grouped_documents = group_documents_into_folders(@documents)
+        @folder_alerts = Hub::DocumentFolderAlertsPresenter.new(
+          client: @client,
+          include_needs_review: can?(:read, DocAssessment)
+        )
+        @grouped_documents = group_documents_into_folders(
+          @documents.includes(:latest_assessment),
+          extra_years: [@folder_alerts.missing_documents_year].compact
+        )
         @last_outgoing_message_summary = RecentMessageSummaryService.outgoing_messages([@client.id])[@client.id]
       end
     end
@@ -147,7 +154,7 @@ module Hub
 
     GENERAL_DOC_TYPES = (DocumentTypes::IDENTITY_TYPES + DocumentTypes::SECONDARY_IDENTITY_TYPES).map(&:key).to_set.freeze
 
-    def group_documents_into_folders(documents)
+    def group_documents_into_folders(documents, extra_years: [])
       general_docs = []
       docs_by_tax_return_id = Hash.new { |hash, key| hash[key] = [] }
 
@@ -159,11 +166,12 @@ module Hub
         end
       end
 
-      year_folders = @client.tax_returns.order(year: :desc).map do |tax_return|
+      year_folders = @client.tax_returns.to_h do |tax_return|
         [tax_return.year, { tax_return: tax_return, documents: docs_by_tax_return_id[tax_return.id] }]
       end
+      extra_years.each { |year| year_folders[year] ||= { tax_return: nil, documents: [] } }
 
-      { general: general_docs, years: year_folders }
+      { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
     end
   end
 end
