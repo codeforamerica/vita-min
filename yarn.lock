@@ -1377,15 +1377,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/fs-minipass@npm:^4.0.0":
-  version: 4.0.1
-  resolution: "@isaacs/fs-minipass@npm:4.0.1"
-  dependencies:
-    minipass: "npm:^7.0.4"
-  checksum: 10c0/c25b6dc1598790d5b55c0947a9b7d111cfa92594db5296c3b907e2f533c033666f692a3939eadac17b1c7c40d362d0b0635dc874cbfe3e70db7c2b07cc97a5d2
-  languageName: node
-  linkType: hard
-
 "@istanbuljs/load-nyc-config@npm:^1.0.0":
   version: 1.1.0
   resolution: "@istanbuljs/load-nyc-config@npm:1.1.0"
@@ -2133,25 +2124,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rails/actioncable@npm:8.1.400":
-  version: 8.1.400
-  resolution: "@rails/actioncable@npm:8.1.400"
-  checksum: 10c0/69dd0c3ef4e72bfe281e0f22b18aea9766057ce6725a47832fd714db889948e439c5918279fcffcf644ed86c16c6abb55bf32fd6d8aad160d4d7ef8773bd9980
+"@rails/actioncable@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/actioncable@npm:8.1.401"
+  checksum: 10c0/d15bd660c2013e1214e8785237ce81f2bfed8f6e0342525e05073300825761b8483b421aece7b04cb415d779fab0b9169719b7541481369a82eaf13a34c86d84
   languageName: node
   linkType: hard
 
-"@rails/actiontext@npm:8.1.400":
-  version: 8.1.400
-  resolution: "@rails/actiontext@npm:8.1.400"
+"@rails/actiontext@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/actiontext@npm:8.1.401"
   dependencies:
     "@rails/activestorage": "npm:>= 8.1.0-alpha"
   peerDependencies:
     trix: ^2.0.0
-  checksum: 10c0/cc165d5582e5064d15488beaf79ad9a50a97978e6256a99e61be7f05ba11751cd4d14aaf905bf6dd1e74a6a04eface6a5f17c80ad512ec194e806eb260d13235
+  checksum: 10c0/4d2b50048969588c5015cb87b3b631e6fe304e83d4aa1cca30258b7de61d41ce8d6b45bf56467da300f454a98a1d2fcc503249328b84bc2636e8882df1ee51c9
   languageName: node
   linkType: hard
 
-"@rails/activestorage@npm:8.1.400, @rails/activestorage@npm:>= 8.1.0-alpha":
+"@rails/activestorage@npm:8.1.401":
+  version: 8.1.401
+  resolution: "@rails/activestorage@npm:8.1.401"
+  dependencies:
+    spark-md5: "npm:^3.0.1"
+  checksum: 10c0/24562233ad03a80bf825cf432e9ac747627e6dcb1d0edf0af40137c5be9f1a07ca7b01439ba515c70115acf82bea79a1218efea6843518d76a550fd976be414b
+  languageName: node
+  linkType: hard
+
+"@rails/activestorage@npm:>= 8.1.0-alpha":
   version: 8.1.400
   resolution: "@rails/activestorage@npm:8.1.400"
   dependencies:
@@ -2810,9 +2810,9 @@ __metadata:
     "@babel/plugin-transform-runtime": "npm:^7"
     "@babel/preset-env": "npm:^7"
     "@babel/runtime": "npm:^8"
-    "@rails/actioncable": "npm:8.1.400"
-    "@rails/actiontext": "npm:8.1.400"
-    "@rails/activestorage": "npm:8.1.400"
+    "@rails/actioncable": "npm:8.1.401"
+    "@rails/actiontext": "npm:8.1.401"
+    "@rails/activestorage": "npm:8.1.401"
     "@rails/ujs": "npm:7.1.600"
     "@yaireo/tagify": "npm:4.9.8"
     babel-loader: "npm:^10"
@@ -2827,7 +2827,7 @@ __metadata:
     jest: "npm:^29.7.0"
     jest-environment-jsdom: "npm:^29.7.0"
     jest-junit: "npm:^17.0.0"
-    jquery: "npm:^3.5.1"
+    jquery: "npm:^3.8.0"
     jquery-mask-plugin: "npm:^1.14.16"
     jquery-ui: "npm:^1.13.2"
     mini-css-extract-plugin: "npm:^2.7.6"
@@ -3253,13 +3253,6 @@ __metadata:
   dependencies:
     readdirp: "npm:^5.0.0"
   checksum: 10c0/42fc907cb2a7ff5c9e220f84dae75380a77997f851c2a5e7865a2cf9ae45dd407a23557208cdcdbf3ac8c93341135a1748e4c48c31855f3bfa095e5159b6bdec
-  languageName: node
-  linkType: hard
-
-"chownr@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "chownr@npm:3.0.0"
-  checksum: 10c0/43925b87700f7e3893296c8e9c56cc58f926411cce3a6e5898136daaf08f08b9a8eb76d37d3267e707d0dcc17aed2e2ebdf5848c0c3ce95cf910a919935c1b10
   languageName: node
   linkType: hard
 
@@ -5466,10 +5459,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jquery@npm:^3.5.1":
-  version: 3.7.1
-  resolution: "jquery@npm:3.7.1"
-  checksum: 10c0/808cfbfb758438560224bf26e17fcd5afc7419170230c810dd11f5c1792e2263e2970cca8d659eb84fcd9acc301edb6d310096e450277d54be4f57071b0c82d9
+"jquery@npm:^3.8.0":
+  version: 3.8.0
+  resolution: "jquery@npm:3.8.0"
+  checksum: 10c0/e9e8b764042dd19adcfadb311b01d4d77a8c0094b70fd54c9310ed692d6aad0b5ffd1ad3759a8b453117c57327f33a15829b66dbff37c9ed446d8c06e1169cb0
   languageName: node
   linkType: hard
 
@@ -5874,22 +5867,6 @@ __metadata:
     uglify-js:
       optional: true
   checksum: 10c0/6f3c5ca87649285bbb4a8faa7f82aa91386c8c7716c93a973f568236c5845af47f2e003ea8f757c97cfdec1b18bf4c0dcb269cf07ea4ac2c7d5f7f767f354fc7
-  languageName: node
-  linkType: hard
-
-"minipass@npm:^7.0.4, minipass@npm:^7.1.2":
-  version: 7.1.3
-  resolution: "minipass@npm:7.1.3"
-  checksum: 10c0/539da88daca16533211ea5a9ee98dc62ff5742f531f54640dd34429e621955e91cc280a91a776026264b7f9f6735947629f920944e9c1558369e8bf22eb33fbb
-  languageName: node
-  linkType: hard
-
-"minizlib@npm:^3.1.0":
-  version: 3.1.0
-  resolution: "minizlib@npm:3.1.0"
-  dependencies:
-    minipass: "npm:^7.1.2"
-  checksum: 10c0/5aad75ab0090b8266069c9aabe582c021ae53eb33c6c691054a13a45db3b4f91a7fb1bd79151e6b4e9e9a86727b522527c0a06ec7d45206b745d54cd3097bcec
   languageName: node
   linkType: hard
 
@@ -7553,16 +7530,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:^7.5.24":
-  version: 7.5.24
-  resolution: "tar@npm:7.5.24"
-  dependencies:
-    "@isaacs/fs-minipass": "npm:^4.0.0"
-    chownr: "npm:^3.0.0"
-    minipass: "npm:^7.1.2"
-    minizlib: "npm:^3.1.0"
-    yallist: "npm:^5.0.0"
-  checksum: 10c0/6e9b955e6af05fdabf0400cd166f45795c7595657906a9afb1a86fe94a491936e1a7c1d068ec9ab8145db0fea66f0294db0a23f2e0183124d110df450f154275
+"tar@npm:^8.0.2":
+  version: 8.0.4
+  resolution: "tar@npm:8.0.4"
+  checksum: 10c0/dad19b521ad5bcf749dd6b20e686aa47d67bc8b43ddcce7f7732818d36da733170d8be5611374e96e39b1ed6f4ac82ed4592ff420d69a1e56a19c111740290db
   languageName: node
   linkType: hard
 
@@ -8251,13 +8222,6 @@ __metadata:
   version: 3.1.1
   resolution: "yallist@npm:3.1.1"
   checksum: 10c0/c66a5c46bc89af1625476f7f0f2ec3653c1a1791d2f9407cfb4c2ba812a1e1c9941416d71ba9719876530e3340a99925f697142989371b72d93b9ee628afd8c1
-  languageName: node
-  linkType: hard
-
-"yallist@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "yallist@npm:5.0.0"
-  checksum: 10c0/a499c81ce6d4a1d260d4ea0f6d49ab4da09681e32c3f0472dee16667ed69d01dae63a3b81745a24bd78476ec4fcf856114cb4896ace738e01da34b2c42235416
   languageName: node
   linkType: hard
 
