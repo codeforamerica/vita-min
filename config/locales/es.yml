@@ -2308,7 +2308,7 @@ es:
     new:
       header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
-        01_intro_html: Al hacer clic en regístrate, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
+        01_intro_html: Al registrarte, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de privacidad</a>.”
         03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
         04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
       subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
