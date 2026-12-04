@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_28_193552) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_06_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -849,6 +849,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_28_193552) do
     t.datetime "updated_at", null: false
     t.string "visitor_id"
     t.string "zip_code"
+    t.string "hashed_email"
+    t.index ["hashed_email"], name: "index_diy_intakes_on_hashed_email"
   end
 
   create_table "doc_assessment_feedbacks", force: :cascade do |t|
@@ -1633,11 +1635,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_28_193552) do
     t.boolean "with_vita_approved_photo_id", default: false
     t.boolean "with_vita_approved_taxpayer_id", default: false
     t.string "zip_code"
+    t.string "hashed_email"
     t.index ["canonical_email_address"], name: "index_intakes_on_canonical_email_address"
     t.index ["client_id"], name: "index_intakes_on_client_id"
     t.index ["completed_at"], name: "index_intakes_on_completed_at", where: "(completed_at IS NOT NULL)"
     t.index ["email_address"], name: "index_intakes_on_email_address"
     t.index ["email_domain"], name: "index_intakes_on_email_domain"
+    t.index ["hashed_email"], name: "index_intakes_on_hashed_email"
     t.index ["hashed_primary_ssn"], name: "index_intakes_on_hashed_primary_ssn"
     t.index ["locale"], name: "index_intakes_on_locale"
     t.index ["matching_previous_year_intake_id"], name: "index_intakes_on_matching_previous_year_intake_id"
@@ -1816,6 +1820,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_28_193552) do
     t.bigint "vita_partner_id", null: false
     t.index ["site_coordinator_role_id"], name: "index_scr_vita_partners_on_scr_id"
     t.index ["vita_partner_id"], name: "index_site_coordinator_roles_vita_partners_on_vita_partner_id"
+  end
+
+  create_table "solid_cache_entries", force: :cascade do |t|
+    t.integer "byte_size", null: false
+    t.datetime "created_at", null: false
+    t.binary "key", null: false
+    t.bigint "key_hash", null: false
+    t.binary "value", null: false
+    t.index ["byte_size"], name: "index_solid_cache_entries_on_byte_size"
+    t.index ["key_hash", "byte_size"], name: "index_solid_cache_entries_on_key_hash_and_byte_size"
+    t.index ["key_hash"], name: "index_solid_cache_entries_on_key_hash", unique: true
   end
 
   create_table "source_parameters", force: :cascade do |t|

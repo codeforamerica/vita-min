@@ -1,0 +1,106 @@
+.document-folder {
+  border: 1px solid $color-grey-light;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    background-color: $color-grey-light;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      font-family: "Material Icons";
+      font-size: 1.4rem;
+      margin-right: 0.5rem;
+      content: "chevron_right";
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background-color: darken($color-grey-light, 3%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-venice-blue;
+      outline-offset: -2px;
+    }
+  }
+
+  &[open] > &__header::before {
+    transform: rotate(90deg);
+  }
+
+  &__title {
+    font-weight: $font-weight-bold;
+    font-size: 2rem;
+  }
+
+  &__alert {
+    margin-left: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    background-color: $color-yellow;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: $font-weight-normal;
+  }
+
+  &__content {
+    padding: 0;
+
+    .documents-index-table {
+      margin-bottom: 0;
+      border-top: 1px solid $color-grey-light;
+    }
+
+    .documents-index-table--folder {
+      border: 1px solid black;
+
+      .index-table__row:nth-child(odd),
+      .index-table__row:nth-child(even) {
+        background-color: white;
+
+        td {
+          background-color: white;
+        }
+      }
+
+      tbody .index-table__row + .index-table__row {
+        border-top: 1px solid $color-grey-light;
+      }
+    }
+
+    .sortable-column {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: darken(white, 3%);
+      }
+    }
+  }
+
+  &__archived-link {
+    margin-top: 0.5rem;
+
+    a {
+      display: flex;
+      align-items: center;
+    }
+
+    a::before {
+      font-family: "Material Icons";
+      font-size: 1.8rem;
+      content: "folder";
+      margin-right: 0.5rem;
+    }
+  }
+}

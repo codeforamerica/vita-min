@@ -193,30 +193,47 @@ RSpec.feature 'client in the portal' do
     end
 
     scenario 'with return status :file_mailed' do
-      client.tax_returns.last.transition_to!(:file_mailed)
+      tax_return = client.tax_returns.last
+      tax_return.transition_to!(:file_mailed)
+      document = create :document,
+                         document_type: DocumentTypes::FinalTaxDocument.key,
+                         tax_return: tax_return,
+                         client: client,
+                         upload_path: Rails.root.join("spec", "fixtures", "files", "test-pdf.pdf")
       visit '/portal/portal2'
 
-      expect(page).to have_text 'Almost done'
-      expect(page).to have_text 'Your return is signed and on its way to the IRS.'
-      expect(page).to have_link 'Message tax team', href: new_portal_message_path
+      expect(page).to have_text 'Filing by mail'
+      expect(page).to have_text 'To finish processing your return, print and mail it to the correct address.'
+      expect(page).to have_link 'filing by mail', href: 'https://www.irs.gov/filing/where-to-file-paper-tax-returns-with-or-without-a-payment'
+      expect(page).to have_link 'Download 2019 tax return', href: portal_document_path(id: document.id)
+      expect(page).to have_link 'Find your IRS mailing address', href: 'https://www.irs.gov/filing/where-to-file-paper-tax-returns-with-or-without-a-payment'
     end
 
     scenario 'with return status :file_rejected' do
       client.tax_returns.last.transition_to!(:file_rejected)
       visit '/portal/portal2'
 
-      expect(page).to have_text 'Almost done'
-      expect(page).to have_text 'Your return is signed and on its way to the IRS.'
+      expect(page).to have_text 'Rejected'
+      expect(page).to have_text 'The IRS rejected your 2019 return.'
+      expect(page).to have_text 'Your tax team will contact you with the reason and next steps.'
       expect(page).to have_link 'Message tax team', href: new_portal_message_path
     end
 
     scenario 'with return status :file_accepted' do
-      client.tax_returns.last.transition_to!(:file_accepted)
+      tax_return = client.tax_returns.last
+      tax_return.transition_to!(:file_accepted)
+      document = create :document,
+                         document_type: DocumentTypes::FinalTaxDocument.key,
+                         tax_return: tax_return,
+                         client: client,
+                         upload_path: Rails.root.join("spec", "fixtures", "files", "test-pdf.pdf")
       visit '/portal/portal2'
 
-      expect(page).to have_text 'Almost done'
-      expect(page).to have_text 'Your return is signed and on its way to the IRS.'
-      expect(page).to have_link 'Message tax team', href: new_portal_message_path
+      expect(page).to have_text 'Accepted'
+      expect(page).to have_text 'The IRS accepted your 2019 return.'
+      expect(page).to have_link "\"Where's My Refund?\"", href: 'https://www.irs.gov/refunds'
+      expect(page).to have_link 'Payments', href: 'https://www.irs.gov/payments'
+      expect(page).to have_link 'Download 2019 tax return', href: portal_document_path(id: document.id)
     end
 
     scenario 'with return status :file_not_filing' do
@@ -247,6 +264,58 @@ RSpec.feature 'client in the portal' do
       expect(page).to have_text 'Almost done'
       expect(page).to have_text 'Your return is signed and on its way to the IRS.'
       expect(page).to have_link 'Message tax team', href: new_portal_message_path
+    end
+
+    context "download deadline banner" do
+      around do |example|
+        Timecop.freeze(current_time) do
+          example.run
+        end
+      end
+
+      before do
+        allow(Rails.configuration).to receive(:end_of_intake).and_return(DateTime.new(2026, 10, 1))
+        allow(Rails.configuration).to receive(:end_of_in_progress_intake).and_return(DateTime.new(2026, 10, 15))
+        allow(Rails.configuration).to receive(:end_of_login).and_return(DateTime.new(2026, 10, 23))
+      end
+
+      context "within the end_of_intake to end_of_in_progress_intake window" do
+        let(:current_time) { DateTime.new(2026, 10, 10) }
+
+        scenario "shows for an accepted return" do
+          client.tax_returns.last.transition_to!(:file_accepted)
+          visit '/portal/portal2'
+
+          expect(page).to have_text "Download your return by Oct 24"
+          expect(page).to have_text "To protect your information, we remove final tax returns from your account after this date."
+          expect(page).not_to have_css(".dismissible-banner__close")
+        end
+
+        scenario "shows for a return filed by mail" do
+          client.tax_returns.last.transition_to!(:file_mailed)
+          visit '/portal/portal2'
+
+          expect(page).to have_text "Download your return by Oct 24"
+        end
+
+        scenario "does not show for other statuses" do
+          client.tax_returns.last.transition_to!(:file_rejected)
+          visit '/portal/portal2'
+
+          expect(page).not_to have_text "Download your return by"
+        end
+      end
+
+      context "outside the end_of_intake to end_of_in_progress_intake window" do
+        let(:current_time) { DateTime.new(2026, 9, 1) }
+
+        scenario "does not show even for an accepted return" do
+          client.tax_returns.last.transition_to!(:file_accepted)
+          visit '/portal/portal2'
+
+          expect(page).not_to have_text "Download your return by"
+        end
+      end
     end
   end
 end

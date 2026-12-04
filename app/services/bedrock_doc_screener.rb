@@ -10,9 +10,38 @@ module BedrockDocScreener
   SUPPORTED_MEDIA_TYPES = %w[
     image/png
     image/jpeg
+    image/gif
+    image/bmp
+    image/tiff
     application/pdf
   ].freeze
+  # image formats Bedrock accepts as it is, anything else gets converted to jpeg
+  BEDROCK_IMAGE_TYPES = %w[
+    image/png
+    image/jpeg
+    image/gif
+    image/webp
+  ].freeze
   MAX_RAW_IMAGE_SIZE = 3.7.megabytes
+  # Bedrock rejects images over 8000px on any side, so we resize them
+  MAX_IMAGE_DIMENSION = 8000
+  # Haiku 4.5 downscales anything over 1568px itself, so shrinking to this loses nothing
+  RESIZED_IMAGE_DIMENSION = 2000
+
+  MAX_TOKENS = 1024
+  DOCUMENT_QUALITY_ISSUES = %w[unreadable expired potentially_fake other].freeze
+  CONFIDENCE_LEVELS = [0.95, 0.8, 0.5, 0.2].freeze
+
+  class UnsupportedMediaTypeError < StandardError; end
+
+  class InvalidResponseError < StandardError
+    attr_reader :raw_response_json
+
+    def initialize(message = nil, raw_response_json: nil)
+      super(message)
+      @raw_response_json = raw_response_json
+    end
+  end
 
   PROMPT_VERSION = "v1".freeze
 
@@ -24,7 +53,7 @@ module BedrockDocScreener
          2) If the document does not fit any of the doc types in the available-doc-types list,
             then set suggested_document_type=null and set matches_doc_type_verdict="fail".
             If the document seems to be a valid document, readable and the selected document type matches,
-            then set document_quality_issues=["N/A"] and matches_doc_type_verdict="pass".
+            then set document_quality_issues=[] and matches_doc_type_verdict="pass".
          3) If it does not appear to match the stated doc type (in this case #{document_type}) 
             but does match another type in the available-doc-types list, then set matches_doc_type_verdict="fail" 
             and set suggested_document_type to the key of the doc-type that matches.
@@ -36,7 +65,7 @@ module BedrockDocScreener
          6) matches_doc_type_verdict should ONLY be determined by whether the document type matches, 
             not by document_quality_issues such as being expired, potentially fake, or unreadable.
             A document can pass the type match even if it has quality issues.
-         7) If there is another reason that the document is not valid, then set document_quality_issues="other"
+         7) If there is another reason that the document is not valid, then add "other" to document_quality_issues array.
          8) Do not include any keys other than "matches_doc_type_verdict", "suggested_document_type", "document_quality_issues", "explanation" and "confidence"
          9) matches_doc_type_verdict should only be "pass" or "fail"
          10) Always set suggested_document_type to the key of the doc type that best matches the document.
@@ -63,10 +92,29 @@ module BedrockDocScreener
         "matches_doc_type_verdict": "pass" | "fail",
         "suggested_document_type": "key from available-doc-types" | null,
         "document_quality_issues": ["unreadable" | "expired" | "potentially_fake" | "other"],
-        "explanation": [Brief 1-2 sentence explanation of reason. Explain why invalid if so. The briefer the better, please do not be redundant.],
-        "confidence": number between 0.0-1.0,
+        "explanation": "Brief 1-2 sentence explanation of reason. Explain why invalid if so. The briefer the better, please do not be redundant.",
+        "confidence": 0.95 | 0.8 | 0.5 | 0.2
       }
     PROMPT
+  end
+
+  # Bedrock constrains the response to this schema, so it always comes back as parseable JSON
+  # with exactly these keys. 
+  # Numerical constraints (minimum/maximum) aren't supported, so
+  # confidence is limited to the discrete values the prompt asks for instead.
+  def self.output_schema
+    {
+      type: "object",
+      properties: {
+        matches_doc_type_verdict: { type: "string", enum: %w[pass fail] },
+        suggested_document_type: { anyOf: [{ type: "string", enum: available_doc_types.map { |d| d[:key] } }, { type: "null" }] },
+        document_quality_issues: { type: "array", items: { type: "string", enum: DOCUMENT_QUALITY_ISSUES } },
+        explanation: { type: "string" },
+        confidence: { type: "number", enum: CONFIDENCE_LEVELS }
+      },
+      required: %w[matches_doc_type_verdict suggested_document_type document_quality_issues explanation confidence],
+      additionalProperties: false
+    }
   end
 
   def self.available_doc_types
@@ -84,20 +132,12 @@ module BedrockDocScreener
     raise "Document has no upload attached" unless document.upload.attached?
 
     media_type = document.upload.content_type
-    raise "Unsupported media type: #{media_type}" unless SUPPORTED_MEDIA_TYPES.include?(media_type)
+    raise UnsupportedMediaTypeError, "Unsupported media type: #{media_type}" unless SUPPORTED_MEDIA_TYPES.include?(media_type)
 
     input = if media_type == "application/pdf"
               pdf_to_png_base64(document.upload)
             else
-              raw_data = document.upload.download
-              if raw_data.bytesize > MAX_RAW_IMAGE_SIZE
-                raw_data = ensure_safe_image_size(raw_data)
-              end
-
-              [{
-                 media_type: media_type,
-                 base64_data: Base64.strict_encode64(raw_data)
-               }]
+              [prepare_image(document.upload.download)]
             end
 
     body_hash = construct_bedrock_payload(
@@ -108,17 +148,63 @@ module BedrockDocScreener
     response = invoke_bedrock_model(body_hash.to_json)
 
     raw_response_json = JSON.parse(response.body.read)
+
+    # in both cases the output may not match the schema
+    case raw_response_json["stop_reason"]
+    when "max_tokens"
+      raise InvalidResponseError.new(
+        "Bedrock response was cut off after #{MAX_TOKENS} tokens",
+        raw_response_json: raw_response_json
+      )
+    when "refusal"
+      raise InvalidResponseError.new(
+        "Bedrock declined to screen the document",
+        raw_response_json: raw_response_json
+      )
+    end
+
     generated_text = extract_text_from_response(raw_response_json)
 
-    result_json = parse_strict_json!(generated_text)
+    result_json = begin
+      parse_strict_json!(generated_text)
+    rescue InvalidResponseError => e
+      raise InvalidResponseError.new(e.message, raw_response_json: raw_response_json)
+    end
 
     [result_json, raw_response_json]
   end
 
+  # The stored content_type can disagree with the actual bytes (e.g. a png named .jpg
+  # attached with identify: false), and Bedrock rejects the request when they don't match.
+  # So we detect the type from the bytes and convert anything Bedrock can't take.
+  def self.prepare_image(raw_data)
+    media_type = Marcel::MimeType.for(StringIO.new(raw_data))
+
+    unless BEDROCK_IMAGE_TYPES.include?(media_type) && within_bedrock_limits?(raw_data)
+      raw_data = ensure_safe_image_size(raw_data)
+      media_type = "image/jpeg"
+    end
+
+    {
+      media_type: media_type,
+      base64_data: Base64.strict_encode64(raw_data)
+    }
+  end
+
+  def self.within_bedrock_limits?(binary_data)
+    return false if binary_data.bytesize > MAX_RAW_IMAGE_SIZE
+
+    image = MiniMagick::Image.read(binary_data)
+    image.width <= MAX_IMAGE_DIMENSION && image.height <= MAX_IMAGE_DIMENSION
+  end
+
+  # Converts to jpeg and shrinks to fit within Bedrock's limits
   def self.ensure_safe_image_size(binary_data)
     image = MiniMagick::Image.read(binary_data)
+    image.format "jpeg"
     image.combine_options do |c|
-      c.resize "2000x2000>"
+      c.colorspace "sRGB"
+      c.resize "#{RESIZED_IMAGE_DIMENSION}x#{RESIZED_IMAGE_DIMENSION}>"
       c.quality "85"
     end
 
@@ -135,7 +221,7 @@ module BedrockDocScreener
   def self.construct_bedrock_payload(images:, user_prompt:)
     {
       anthropic_version: "bedrock-2023-05-31",
-      max_tokens: 250,
+      max_tokens: MAX_TOKENS,
       messages: [{
                    role: "user",
                    content: [
@@ -144,7 +230,12 @@ module BedrockDocScreener
                      end,
                      { type: "text", text: user_prompt }
                    ]
-                 }]
+                 }],
+      # replaces the old "{" assistant prefill, which newer Claude models reject and which can't be
+      # combined with structured outputs
+      output_config: {
+        format: { type: "json_schema", schema: output_schema }
+      }
     }
   end
 
@@ -166,20 +257,12 @@ module BedrockDocScreener
       .join("\n")
   end
 
+  # Structured outputs guarantee the text is the JSON object on its own (no markdown fence or
+  # surrounding note), so anything that doesn't parse is a real failure
   def self.parse_strict_json!(text)
-    s = text.to_s
-
-    blocks = s.scan(/```(?:json)?\s*(\{.*?\})\s*```/m)
-    if blocks.any?
-      json_str = blocks.last.first
-      return JSON.parse(json_str)
-    end
-
-    cleaned = s.strip
-    cleaned = cleaned.sub(/\A```(?:json)?\s*/i, "").sub(/\s*```\z/, "").strip
-    JSON.parse(cleaned)
+    JSON.parse(text.to_s)
   rescue JSON::ParserError => e
-    raise "Bedrock did not return valid JSON. \n Error: #{e.message} \n Output: #{text.inspect}"
+    raise InvalidResponseError, "Bedrock did not return valid JSON. \n Error: #{e.message} \n Output: #{text.inspect}"
   end
 
   def self.pdf_to_png_base64(upload)
@@ -204,16 +287,7 @@ module BedrockDocScreener
 
         # Bedrock has a 20 image limit per request
         png_files.take(20).each do |png_path|
-          data = File.binread(png_path)
-
-          if data.bytesize > MAX_RAW_IMAGE_SIZE
-            data = ensure_safe_image_size(data)
-          end
-
-          images << {
-            media_type: "image/png",
-            base64_data: Base64.strict_encode64(data)
-          }
+          images << prepare_image(File.binread(png_path))
         end
       end
     end

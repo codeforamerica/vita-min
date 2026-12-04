@@ -93,6 +93,9 @@ es:
   controllers:
     application_controller:
       maintenance: GetYourRefund.org estará inactivo para mantenimiento programado durante aproximadamente 1 hora a partir de %{time}.
+      maintenance_page:
+        body: Actualmente estamos realizando mantenimiento programado para mejorar nuestros sistemas. Volveremos en breve. Gracias por su paciencia.
+        title: Estamos realizando mantenimiento programado
       redirect: Usted ha perdidio su tiquete. En producción,  lo redireccionaremos al inicio.
     dependents_controller:
       removed_dependent: Eliminó %{full_name}.
@@ -120,6 +123,7 @@ es:
     formats:
       default: "%-m/%-d/%Y"
       long: "%-d de %B de %Y"
+      month_day: "%-d de %B"
   devise:
     failure:
       invalid: Correo o contraseña incorrectos. Después de 5 intentos de inicio de sesión, las cuentas se bloquean.
@@ -470,12 +474,16 @@ es:
       1095-a: Seguro de salud
       1099-r: Ingreso de jubilación
       care_provider_statement: Declaración del Proveedor de Cuidados
+      direct_deposit_information: Información de depósito directo
       email_attachment: Adjunto de correo electrónico
       employment: Documentos de empleo
+      estimated_tax_receipts: Recibos de pagos de impuestos estimados
       id: Identificación
       ira_statement: Declaración de plan de pensión (IRA)
+      irs_ip_pin_letter: Carta del PIN de Protección de Identidad (IP PIN) del IRS
       original_13614-C: Original 13614-C
       other: Otros documentos
+      personal_ledger: Registro personal
       primary_identification:
         drivers_license: Licencia de conducción (EE. UU.)
         employer_id: Identificación del empleador
@@ -1126,16 +1134,17 @@ es:
       index:
         add_doc: Agregar documento
         archived_documents: Documentos archivados
-        client_doc: Cliente
-        edit_file_info: Editar información del archivo
+        edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
-        needs_review: Needs Review
+        general_docs: Documentos Generales
+        needs_review: Needs review
         not_needed_docs: documentos no necesario debido al experimento.
         pass: Pass
         smart_scan: Smart Scan
         system_generated_doc: Auto-generado
         upload_date: Fecha de carga
+        uploaded_by: Subido por
       smart_scan_card:
         is_accurate: "%{document_type} is accurate"
         is_inaccurate: 'Suggested document type: %{document_type}.'
@@ -1995,6 +2004,7 @@ es:
         errors:
           bad_input: ID de cliente o los 4 últimos de SSN/ITIN incorrectos. Después de 3 intentos fallidos, las cuentas se bloquean.
           bad_verification_code: Código incorrecto. Después de 3 intentos fallidos, las cuentas se bloquean.
+          too_many_requests: Ha alcanzado el límite de solicitud de códigos. Puede intentar de nuevo en una hora.
       new:
         created_an_account_last_year: "¿Necesita ver su declaración del año pasado?"
         each_tax_year: Cada año fiscal requiere una cuenta nueva, aunque haya presentado sus impuestos con nosotros antes.
@@ -2064,17 +2074,23 @@ es:
     portal2:
       home:
         badge:
+          accepted: Aceptada
           almost_done: Casi lista
+          filing_by_mail: Envío por correo
           final_check: En revisión final
           in_progress: En proceso
           not_filing: No presentada
           on_hold: En pausa
+          rejected: Rechazada
+          status_label: 'Estado: %{status}'
           tax_prep: En preparación
         button:
           add_documents: Agregar documentos
           chat_with_us: Enviar mensaje
           complete_tax_questions: Preguntas completas sobre impuestos
           decline_to_sign: No quiero firmar
+          download_tax_return: Descargar declaración del %{year}
+          find_mailing_address: Buscar la dirección de envío
           message_tax_team: Enviar mensaje
           sign_your_return: Firmar su declaración
           view_documents: Ver sus documentos cargados
@@ -2089,10 +2105,32 @@ es:
           review_info_requested_title: Tiene un mensaje
           signature_requested: Descargue sus papeles de impuestos para revisarlos y luego firme electrónicamente.
           signature_requested_title: Se necesita su firma
+        deadline_alert:
+          info_label: 'Información:'
+          sign_by: Necesitamos su firma para presentar su declaración de impuestos.
+          sign_by_title: Firme antes del %{date}
+          tax_season_ends: Esté pendiente de las novedades del equipo de impuestos.
+          tax_season_ends_title: Esta temporada de impuestos termina el %{date}
+          warning_label: 'Advertencia:'
         decline_to_sign_help: Si no firma su declaración, el equipo de impuestos se comunicará con usted para ver sus opciones.
         document_link:
           download_final_tax_papers: Descargar papeles de impuestos
+        download_deadline_banner:
+          body: Para proteger su información, las declaraciones de impuestos solo están en su cuenta hasta esa fecha.
+          header: Descargue su declaración hasta el %{date}
         help_text:
+          file_accepted_intro: El IRS aceptó su declaración de impuestos del %{year}.
+          file_accepted_payments_html: Para pagar impuestos si todavía le debe al IRS, %{link}
+          file_accepted_payments_link_text: realice un pago online
+          file_accepted_payments_url: https://www.irs.gov/es/payments
+          file_accepted_refund_status_html: Para consultar el estado de su reembolso, use la herramienta del IRS %{link}
+          file_accepted_refund_status_url: https://www.irs.gov/es/refunds
+          file_accepted_wheres_my_refund_link_text: "“¿Dónde está mi reembolso?”"
+          file_mailed_instructions_html: Para terminar de procesar su declaración de impuestos, imprímala y envíela por correo a la dirección correcta. Cuando se %{link} el reembolso toma de 4 a 6 semanas en llegar.
+          file_mailed_link_text: envía por correo,
+          file_mailed_link_url: https://www.irs.gov/es/filing/where-to-file-paper-tax-returns-with-or-without-a-payment
+          file_mailed_no_action_needed: Si ya envió su declaración por correo, no necesita hacer nada más.
+          file_rejected_html: El IRS rechazó su declaración de impuestos del %{year}.<br><br>El equipo de impuestos se comunicará con usted para explicarle el motivo y los próximos pasos.
           final_steps: Su declaración de impuestos está en camino al IRS. Le informaremos cuando sea procesada.
           info_requested: Necesitamos más documentos para terminar su declaración de impuestos.
           intake_incomplete: Aún debe finalizar su formulario de impuestos.
@@ -2171,7 +2209,7 @@ es:
       decline_signature:
         confirmation: Gracias por avisarnos. Su equipo de impuestos se comunicará con usted para conversar sobre su declaración.
       index:
-        final_return_not_started: Retorno final no iniciado
+        final_return_not_started: Aún no está disponible
         final_tax_return: Declaración de impuestos final de %{year}
         title: Declaraciones de impuestos
       show:
@@ -2187,7 +2225,7 @@ es:
         title: Agregar un documento
       error: Hubo un error al cargar su documento. Intentar otra vez.
       index:
-        final_return_not_started: Retorno final no iniciado
+        final_return_not_started: Aún no está disponible
         final_tax_return: última declaración de impuestos
         message_my_tax_team: Mensaje a mi equipo de impuestos
         please_add_document: Por favor agregue documento.
@@ -2272,10 +2310,7 @@ es:
     new:
       header: "¡Nos daría mucho gusto trabajar con usted y ayudarle gratuitamente a declarar sus impuestos!"
       opt_in_message:
-        01_intro: 'Aviso: Proporcionar su número de teléfono significa que usted ha optado por lo siguiente para usar el servicio GetYourRefund:'
-        02_list:
-        - Recibir un código de verificación de GetYourRefund
-        - Notificaciones sobre la declaración de impuestos
+        01_intro_html: Al hacer clic en Continuar, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
         03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envíe HELP al 11111 para obtener ayuda. Envíe STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
         04_detail_links_html: Favor de consultar nuestras <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Condiciones generales</a> y <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad.</a>
       subheader: Regístrese aquí para recibir una notificación cuando abramos en enero.
@@ -2402,6 +2437,7 @@ es:
       form:
         errors:
           bad_input: Número completo de Seguro Social (SSN)/Número de Identificación del Contribuyente (ITIN) incorrecto. Después de 3 intentos fallidos, las cuentas se bloquean.
+          too_many_requests: Has alcanzado el límite de solicitud de códigos. Puedes intentar de nuevo en una hora.
       new:
         email_address:
           label: Tu dirección de correo electrónico
@@ -4951,6 +4987,7 @@ es:
     ein: 'El EIN, o en español: Número de Identificación del Empleador, debe ser un número de 9 dígitos.'
     file_type: Por favor sube un tipo de documento válido. Los tipos aceptados incluyen %{valid_types}
     file_zero_length: Sube un archivo válido. El archivo que cargó parece estar vacío.
+    filename_too_long: El nombre del archivo es demasiado largo. Cambie el nombre del archivo a %{max_length} caracteres o menos y vuelva a subirlo.
     ip_pin: El IP PIN debe ser un número de 6 dígitos.
     irs_business_name: Solo se aceptan números del 0 al 9, letras A-Z y a-z, hash, guión, paréntesis, el signo &, apóstrofe y espacios simples.
     irs_city: Solo se aceptan letras A-Z, a-z y espacio.
@@ -5262,7 +5299,7 @@ es:
           body: De acuerdo con las normas nacionales del IRS, toda la información de identificación personal (PII, por sus siglas en inglés) que los contribuyentes proporcionan debe estar protegida. Mantenemos tu información segura y protegida.
           header: Nos comprometemos a mantener la seguridad de tu información
         subheader: Reclama miles de dólares a través de los créditos tributarios que te corresponden. Te ayudamos a obtener tu mayor reembolso.
-        subheader_offseason: "¡Regístrese para la próxima temporada de impuestos ahora! Le notificaremos tan pronto que nuestro servicio vuelva a abrir a finales de enero."
+        subheader_offseason: "¡Regístrate ahora para la próxima temporada de impuestos! Te avisaremos en cuanto comience nuestro servicio, a finales de enero."
         subheader_warning: Envía tu solicitud antes del %{tax_day} para evitar penalizaciones.
         title: Ayuda gratuita para declarar sus impuestos ofrecida por voluntarios certificados por el IRS.
       maybe_ineligible:
@@ -6007,6 +6044,7 @@ es:
         body: 'Se le ha enviado un mensaje con su código a:'
         error_message: El código de verificación es incorrecto
         title: "¡Verifiquemos esa información de contacto con un código!"
+        too_many_requests: Ha alcanzado el límite de solicitud de códigos. Puede intentar de nuevo en una hora.
         verification_code_label: Ingrese el código de 6 dígitos
         verify: Verifique
       widowed:
