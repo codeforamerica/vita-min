@@ -190,8 +190,6 @@ RSpec.describe Hub::DocumentsController, type: :controller do
         let(:client) { create :client, vita_partner: organization, intake: build(:intake, :filled_out, vita_partner_id: organization.id, had_wages: "yes") }
         let!(:tax_return) { create :tax_return, client: client, year: 2026 }
         let!(:document) { create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Other.key }
-        # Satisfy the general (person-level) requirements so these per-year examples
-        # only exercise the year-folder Missing row behavior.
         let!(:identity_document) { create :document, client: client, document_type: DocumentTypes::Identity.key }
         let!(:ssn_document) { create :document, client: client, document_type: DocumentTypes::SsnItin.key }
 

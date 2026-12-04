@@ -180,8 +180,6 @@ class TaxReturn < ApplicationRecord
     documents.active.where(document_type: DocumentTypes::FinalTaxDocument.key)
   end
 
-  # Identity/SsnItin are excluded: they're person-level requirements shown in
-  # the General Docs section, not tied to a specific tax return's year.
   def missing_required_document_types
     return [] if intake.blank?
 

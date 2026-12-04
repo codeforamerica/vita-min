@@ -159,9 +159,6 @@ module Hub
         end
       end
 
-      # Every tax return gets a year folder, even with zero uploads, so a
-      # fully-missing year still shows its Missing rows. A year with no
-      # associated tax return never gets a folder.
       year_folders = @client.tax_returns.order(year: :desc).map do |tax_return|
         [tax_return.year, { tax_return: tax_return, documents: docs_by_tax_return_id[tax_return.id] }]
       end
