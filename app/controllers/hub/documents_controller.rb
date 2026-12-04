@@ -15,6 +15,7 @@ module Hub
       @use_folders = Flipper.enabled?(:new_document_tab)
       if @use_folders
         @grouped_documents = group_documents_into_folders(@documents)
+        @last_outgoing_message_summary = RecentMessageSummaryService.outgoing_messages([@client.id])[@client.id]
       end
     end
 

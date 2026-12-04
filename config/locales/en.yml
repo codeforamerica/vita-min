@@ -1130,7 +1130,10 @@ en:
         file_name: File Name
         general_docs: General Docs
         missing: Missing
+        missing_tooltip_label: Last message sent to client
         needs_review: Needs review
+        needs_review_tooltip_label: Why this needs review
+        no_message_sent: No messages sent
         not_needed_docs: documents not needed due to experiment.
         pass: Pass
         request: Request

@@ -104,5 +104,26 @@
     font-weight: $font-weight-normal;
     text-transform: none;
     letter-spacing: normal;
+
+    > .tooltip {
+      margin-left: 0.4rem;
+    }
+
+    .tooltip__trigger {
+      display: inline-flex;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      line-height: 0;
+    }
+
+    .tooltip__body {
+      width: 24rem;
+      white-space: pre-wrap;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      text-align: left;
+    }
   }
 }
