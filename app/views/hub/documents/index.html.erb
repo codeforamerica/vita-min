@@ -41,9 +41,9 @@
         <%= render "hub/documents/document_folder",
                    title: year.to_s,
                    documents: folder[:documents],
-                   tax_return: folder[:tax_return] %>
+                   tax_return: folder[:tax_return],
                    folder_id: "document-folder-#{year}",
-                   alert: @folder_alerts.for_year(year, docs) %>
+                   alert: @folder_alerts.for_year(year, folder[:documents]) %>
       <% end %>
 
       <% if @client.documents.archived.exists? %>
