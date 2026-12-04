@@ -44,12 +44,23 @@
   }
 
   &__alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-left: 0.75rem;
-    padding: 0.15rem 0.5rem;
-    background-color: $color-yellow;
-    border-radius: 3px;
-    font-size: 0.85rem;
+    padding: 4px 8px;
+    background-color: $color-warning-surface;
+    border: 1px solid $color-warning-border;
+    border-radius: 4px;
+    font-size: 12px;
     font-weight: $font-weight-normal;
+    color: $color-black;
+    white-space: nowrap;
+  }
+
+  &__alert-icon {
+    width: 18px;
+    height: 18px;
   }
 
   &__content {

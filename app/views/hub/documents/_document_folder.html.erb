@@ -1,8 +1,19 @@
-<details class="document-folder" open>
+<%= tag.details class: "document-folder", id: local_assigns[:folder_id], open: true do %>
   <summary class="document-folder__header">
     <span class="document-folder__title"><%= title %></span>
-    <% if defined?(alert_text) && alert_text.present? %>
-      <span class="document-folder__alert"><%= alert_text %></span>
+    <% alert = local_assigns[:alert] %>
+    <% if alert&.present? %>
+      <span class="document-folder__alert">
+        <%= image_tag("icons/warning-triangle-outline.svg", alt: "", class: "document-folder__alert-icon") %>
+        <span>
+          <% if alert.needs_review_count.positive? %>
+            <%= t("hub.documents.index.folder_alert.needs_review", count: alert.needs_review_count) %>
+          <% end %>
+          <% if alert.missing_count.positive? %>
+            <%= t("hub.documents.index.folder_alert.missing", count: alert.missing_count) %>
+          <% end %>
+        </span>
+      </span>
     <% end %>
   </summary>
   <div class="document-folder__content">
@@ -10,4 +21,4 @@
       <%= render "hub/documents/document_table", documents: documents %>
     <% end %>
   </div>
-</details>
+<% end %>
