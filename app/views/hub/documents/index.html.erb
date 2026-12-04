@@ -37,12 +37,13 @@
                  folder_id: "document-folder-general",
                  alert: @folder_alerts.for_general(@grouped_documents[:general]) %>
 
-      <% @grouped_documents[:years].each do |year, docs| %>
+      <% @grouped_documents[:years].each do |year, folder| %>
         <%= render "hub/documents/document_folder",
                    title: year.to_s,
-                   documents: docs,
+                   documents: folder[:documents],
+                   tax_return: folder[:tax_return],
                    folder_id: "document-folder-#{year}",
-                   alert: @folder_alerts.for_year(year, docs) %>
+                   alert: @folder_alerts.for_year(year, folder[:documents]) %>
       <% end %>
 
       <% if @client.documents.archived.exists? %>
@@ -97,12 +98,7 @@
 
               <% if can? :read, DocAssessment %>
                 <td class="index-table__cell document-column__smart-scan">
-                  <% case document.latest_assessment&.smart_scan_label %>
-                  <% when :pass %>
-                    <span class="label--status" data-status="pass"><%= t(".pass") %></span>
-                  <% when :needs_review %>
-                    <span class="label--status" data-status="needs-review"><%= t(".needs_review") %></span>
-                  <% end %>
+                  <%= render "hub/documents/smart_scan_label", document: document %>
                 </td>
               <% end %>
 

@@ -1,21 +1,29 @@
 class RecentMessageSummaryService
   def self.messages(client_ids)
-    summaries = {}
     incoming_emails = summarize_incoming_emails(client_ids)
     incoming_text_messages = summarize_incoming_text_messages(client_ids)
     outgoing_emails = summarize_outgoing_emails(client_ids)
     outgoing_text_messages = summarize_outgoing_text_messages(client_ids)
     incoming_portal_messages = summarize_incoming_portal_messages(client_ids)
+    latest_summaries(client_ids, [outgoing_emails, outgoing_text_messages, incoming_emails, incoming_text_messages, incoming_portal_messages])
+  end
+
+  def self.outgoing_messages(client_ids)
+    latest_summaries(client_ids, [summarize_outgoing_emails(client_ids), summarize_outgoing_text_messages(client_ids)])
+  end
+
+  private
+
+  def self.latest_summaries(client_ids, summaries_by_source)
+    summaries = {}
     client_ids.each do |client_id|
-      message = ([outgoing_emails[client_id]] + [outgoing_text_messages[client_id]] + [incoming_emails[client_id]] + [incoming_text_messages[client_id]] + [incoming_portal_messages[client_id]]).compact.sort_by(&:created_at).last
+      message = summaries_by_source.map { |source| source[client_id] }.compact.max_by(&:created_at)
 
       summaries[client_id] = { author: message.author, body: message.body || "", date: message.created_at } unless message.nil?
     end
 
     summaries
   end
-
-  private
 
   SummarizedMessage = Struct.new(:created_at, :body, :author, :client_id)
 

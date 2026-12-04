@@ -22,6 +22,7 @@ module Hub
           @documents.includes(:latest_assessment),
           extra_years: [@folder_alerts.missing_documents_year].compact
         )
+        @last_outgoing_message_summary = RecentMessageSummaryService.outgoing_messages([@client.id])[@client.id]
       end
     end
 
@@ -155,17 +156,20 @@ module Hub
 
     def group_documents_into_folders(documents, extra_years: [])
       general_docs = []
-      year_folders = extra_years.index_with { [] }
+      docs_by_tax_return_id = Hash.new { |hash, key| hash[key] = [] }
 
       documents.includes(:tax_return).each do |doc|
         if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
           general_docs << doc
         else
-          year = doc.tax_return.year
-          year_folders[year] ||= []
-          year_folders[year] << doc
+          docs_by_tax_return_id[doc.tax_return_id] << doc
         end
       end
+
+      year_folders = @client.tax_returns.to_h do |tax_return|
+        [tax_return.year, { tax_return: tax_return, documents: docs_by_tax_return_id[tax_return.id] }]
+      end
+      extra_years.each { |year| year_folders[year] ||= { tax_return: nil, documents: [] } }
 
       { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
     end
