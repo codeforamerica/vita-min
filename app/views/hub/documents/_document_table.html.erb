@@ -81,5 +81,19 @@
       </td>
     </tr>
   <% end %>
+
+  <% if (defined?(tax_return) && tax_return.present?) %>
+    <% tax_return.missing_required_document_types.each do |missing_document_type| %>
+      <%= render "hub/documents/missing_document_row",
+                 label: missing_document_type.label,
+                 request_path: edit_take_action_hub_client_path(id: @client.id, tax_return: { id: tax_return.id }) %>
+    <% end %>
+  <% else %>
+    <% @client.intake&.missing_required_general_document_types&.each do |missing_document_type| %>
+      <%= render "hub/documents/missing_document_row",
+                 label: (missing_document_type == DocumentTypes::Identity ? "ID - " : "SSN - ") + missing_document_type.label,
+                 request_path: edit_take_action_hub_client_path(id: @client.id) %>
+    <% end %>
+  <% end %>
   </tbody>
 </table>

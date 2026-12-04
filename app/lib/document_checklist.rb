@@ -1,9 +1,10 @@
 class DocumentChecklist
   attr_reader :requirements
 
-  def initialize(intake, requirements: DocumentRequirements.new(intake))
+  def initialize(intake, requirements: DocumentRequirements.new(intake), documents: intake&.client&.documents)
     @intake = intake
     @requirements = requirements
+    @documents = documents
   end
 
   def provided_count(requirement)
@@ -30,15 +31,14 @@ class DocumentChecklist
 
   def uploaded_document_type_keys
     @uploaded_document_type_keys ||= begin
-      documents = @intake.client&.documents
-      if documents.nil?
+      if @documents.nil?
         []
-      elsif documents.loaded?
+      elsif @documents.loaded?
         # Hub list pages preload documents (Client.with_eager_loaded_associations);
         # filter in memory so each row doesn't issue its own query.
-        documents.reject(&:archived?).map(&:document_type)
+        @documents.reject(&:archived?).map(&:document_type)
       else
-        documents.active.pluck(:document_type)
+        @documents.active.pluck(:document_type)
       end
     end
   end

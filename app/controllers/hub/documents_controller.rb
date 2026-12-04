@@ -153,21 +153,31 @@ module Hub
 
     GENERAL_DOC_TYPES = (DocumentTypes::IDENTITY_TYPES + DocumentTypes::SECONDARY_IDENTITY_TYPES).map(&:key).to_set.freeze
 
-    def group_documents_into_folders(documents, extra_years: [])
-      general_docs = []
-      year_folders = extra_years.index_with { [] }
+def group_documents_into_folders(documents, extra_years: [])
+  general_docs = []
+  docs_by_tax_return_id = Hash.new { |hash, key| hash[key] = [] }
 
-      documents.includes(:tax_return).each do |doc|
-        if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
-          general_docs << doc
-        else
-          year = doc.tax_return.year
-          year_folders[year] ||= []
-          year_folders[year] << doc
-        end
-      end
-
-      { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
+  documents.includes(:tax_return).each do |doc|
+    if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
+      general_docs << doc
+    else
+      docs_by_tax_return_id[doc.tax_return_id] << doc
     end
+  end
+
+  # Every tax return gets a year folder, even with zero uploads, so a
+  # fully-missing year still shows its Missing rows. extra_years covers a
+  # year inferred from intake answers before any TaxReturn record exists
+  # (e.g. a brand-new client) — it gets a folder with tax_return: nil.
+  tax_returns_by_year = @client.tax_returns.index_by(&:year)
+  years = (tax_returns_by_year.keys + extra_years).uniq.sort.reverse
+
+  year_folders = years.map do |year|
+    tax_return = tax_returns_by_year[year]
+    [year, { tax_return: tax_return, documents: tax_return ? docs_by_tax_return_id[tax_return.id] : [] }]
+  end
+
+  { general: general_docs, years: year_folders }
+end
   end
 end
