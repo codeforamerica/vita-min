@@ -1,0 +1,3 @@
+# Vulnerability findings route to the first team on the last matching rule.
+# Keep the owning team first; individual owners do not route.
+* @codeforamerica/tax-benefits
