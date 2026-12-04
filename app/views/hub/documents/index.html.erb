@@ -33,12 +33,16 @@
     <% if @use_folders && !@show_archived_index %>
       <%= render "hub/documents/document_folder",
                  title: t(".general_docs"),
-                 documents: @grouped_documents[:general] %>
+                 documents: @grouped_documents[:general],
+                 folder_id: "document-folder-general",
+                 alert: @folder_alerts.for_general(@grouped_documents[:general]) %>
 
       <% @grouped_documents[:years].each do |year, docs| %>
         <%= render "hub/documents/document_folder",
                    title: year.to_s,
-                   documents: docs %>
+                   documents: docs,
+                   folder_id: "document-folder-#{year}",
+                   alert: @folder_alerts.for_year(year, docs) %>
       <% end %>
 
       <% if @client.documents.archived.exists? %>
