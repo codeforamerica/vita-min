@@ -260,3 +260,45 @@ RSpec.describe "a user editing a clients intake fields" do
     end
   end
 end
+
+RSpec.describe "a user viewing a client page (testing display characteristics)" do
+  context "as a partner" do
+    let(:coalition) { create :coalition }
+    let(:organization) { create :organization, coalition: coalition }
+    let(:site) { create :site, parent_organization: organization }
+    let!(:organization_lead) { create :organization_lead_user, organization: organization }
+    let!(:site_coordinator) { create :site_coordinator_user, sites: [site], name: "Barbara" }
+    let!(:team_member) { create :team_member_user, sites: [site], name: "Aaron" }
+    let!(:unauthorized_team_member) { create :team_member_user }
+    let(:currently_assigned_coalition_lead) { create :coalition_lead_user, coalition: coalition }
+    let(:user) { currently_assigned_coalition_lead }
+    let(:client_assigned_group) { organization }
+    let(:client) { create :client, intake: build(:intake, preferred_name: "Lucille"),
+                   vita_partner: client_assigned_group }
+    let!(:tax_return) { create :tax_return, client: client, year: 2025,
+                        assigned_user: currently_assigned_coalition_lead }
+
+    before {
+      login_as user
+    }
+
+    scenario "when return was auto-advanced to intake_ready, green notice is displayed" do
+      tax_return.transition_to(:intake_ready, {auto_advanced: true})
+      visit hub_client_path(id: client.id)
+
+      within '.tax-return-list' do
+        expect(page).to have_text 'Smart Scan updated return to ready for review'
+      end
+    end
+
+    scenario "when return was auto-advanced to, e.g., intake_greeter_info_requested, green notice is *not* displayed" do
+      tax_return.transition_to(:intake_greeter_info_requested, {auto_advanced: true})
+      visit hub_client_path(id: client.id)
+
+      within '.tax-return-list' do
+        expect(page).not_to have_text 'Smart Scan updated return to ready for review'
+      end
+    end
+
+  end
+end

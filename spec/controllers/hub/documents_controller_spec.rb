@@ -92,6 +92,84 @@ RSpec.describe Hub::DocumentsController, type: :controller do
         end
       end
 
+      context "with year folders" do
+        render_views
+        let!(:tax_return) { create :tax_return, client: client, year: 2026 }
+        let!(:document) { create :document, client: client, tax_return: tax_return }
+
+        before do
+          Flipper.enable(:new_document_tab)
+          allow_any_instance_of(Client).to receive(:required_document_counts).and_return(
+            { "Form1098" => { required_count: 1, provided_count: 0, clamped_provided_count: 0 } }
+          )
+          allow_any_instance_of(Intake::GyrIntake).to receive(:most_recent_filing_year).and_return(2026)
+          create :doc_assessment, :attention, document: document
+        end
+
+        context "as an admin who can see Smart Scan results" do
+          let(:user) { create :admin_user }
+
+          it "shows a summary alert in the folder header" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            summary = html.at_css("#document-folder-2026 > summary")
+            expect(summary).to have_text "2026"
+            expect(summary.at_css(".document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+          end
+
+          context "with ID documents that need review or are missing" do
+            let!(:id_document) { create :document, client: client, tax_return: nil, document_type: DocumentTypes::Identity.key }
+
+            before do
+              allow_any_instance_of(Client).to receive(:required_document_counts).and_return(
+                {
+                  "Form1098" => { required_count: 1, provided_count: 0, clamped_provided_count: 0 },
+                  DocumentTypes::SsnItin.key => { required_count: 1, provided_count: 0, clamped_provided_count: 0 }
+                }
+              )
+              create :doc_assessment, :fail, document: id_document
+            end
+
+            it "shows a summary alert in the General Docs header" do
+              get :index, params: params
+
+              html = Nokogiri::HTML.parse(response.body)
+              summary = html.at_css("#document-folder-general > summary")
+              expect(summary).to have_text "General Docs"
+              expect(summary.at_css(".document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+              expect(html.at_css("#document-folder-2026 > summary .document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+            end
+          end
+        end
+
+        context "as a user who cannot see Smart Scan results" do
+          it "only counts missing documents" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            alert = html.at_css("#document-folder-2026 > summary .document-folder__alert")
+            expect(alert).to have_text "1 missing document."
+            expect(alert).not_to have_text "needs review"
+          end
+        end
+
+        context "when nothing needs review and nothing is missing" do
+          before do
+            allow_any_instance_of(Client).to receive(:required_document_counts).and_return({})
+            DocAssessment.update_all(result_json: { "matches_doc_type_verdict" => "pass" })
+          end
+
+          it "does not show an alert" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.at_css("#document-folder-2026 > summary")).to have_text "2026"
+            expect(html.at_css(".document-folder__alert")).to be_nil
+          end
+        end
+      end
+
       context "sorting and ordering" do
         context "with a sort param" do
           let(:params) { { client_id: client.id, column: "created_at", order: "desc" } }
