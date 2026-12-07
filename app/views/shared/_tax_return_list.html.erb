@@ -5,7 +5,7 @@
 <ul class="tax-return-list">
   <% client.tax_returns.sort_by(&:year).each do |tax_return| %>
     <!-- rounded border around each tax return row/bar -->
-    <div style="border: solid 1px #cccccc; padding: 10px; border-radius: 6px; margin-bottom: 5px">
+    <div style="display: table; border: solid 1px #cccccc; padding: 10px; border-radius: 6px; margin-bottom: 5px">
 
     <% if (tax_return&.state_machine&.last_transition.present? &&
            tax_return&.state_machine&.last_transition.metadata['auto_advanced'] == true &&
