@@ -652,7 +652,6 @@ class Intake < ApplicationRecord
 
   GENERAL_REQUIRED_DOCUMENT_TYPES = [DocumentTypes::Identity, DocumentTypes::SsnItin].freeze
 
-  # Supports General required document types in Hub
   def missing_required_general_document_types
     return [] if client.blank?
 

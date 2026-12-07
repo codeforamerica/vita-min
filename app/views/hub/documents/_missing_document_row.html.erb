@@ -5,7 +5,11 @@
 
   <% if can? :read, DocAssessment %>
     <td class="index-table__cell document-column__smart-scan">
-      <span class="label--status" data-status="missing"><%= t("hub.documents.index.missing") %></span>
+      <%= render "hub/documents/status_label",
+                 status: "missing",
+                 text: t("hub.documents.index.missing"),
+                 tooltip: @last_outgoing_message_summary ? render("shared/message_summary", message_summary: @last_outgoing_message_summary) : t("hub.documents.index.no_message_sent"),
+                 tooltip_label: t("hub.documents.index.missing_tooltip_label") %>
     </td>
   <% end %>
 

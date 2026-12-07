@@ -268,8 +268,6 @@ RSpec.describe Hub::DocumentsController, type: :controller do
         let(:client) { create :client, vita_partner: organization, intake: build(:intake, :filled_out, vita_partner_id: organization.id, had_wages: "yes") }
         let!(:tax_return) { create :tax_return, client: client, year: 2026 }
         let!(:document) { create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Other.key }
-        # Satisfy the general (person-level) requirements so these per-year examples
-        # only exercise the year-folder Missing row behavior.
         let!(:identity_document) { create :document, client: client, document_type: DocumentTypes::Identity.key }
         let!(:ssn_document) { create :document, client: client, document_type: DocumentTypes::SsnItin.key }
 
@@ -332,6 +330,56 @@ RSpec.describe Hub::DocumentsController, type: :controller do
             missing_row = html.css(".index-table__row--missing").find { |row| row.text.include?(DocumentTypes::Identity.label) }
             request_link = missing_row.css("a").first
             expect(request_link["href"]).to eq(edit_take_action_hub_client_path(id: client.id))
+          end
+        end
+
+        context "Missing status tooltip" do
+          let(:sender) { create :user, name: "Colleen Smallfield" }
+
+          it "shows the last outgoing message, sender, and timestamp" do
+            create :outgoing_text_message, client: client, user: sender, body: "In order to continue filing your taxes we need your W-2 from your employer and a copy of your photo ID", created_at: DateTime.new(2026, 9, 26, 15, 0, 0)
+            create :incoming_text_message, client: client, body: "Got it, thanks", created_at: DateTime.new(2026, 9, 27, 15, 0, 0)
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css(".index-table__row--missing [data-status='missing'] button.tooltip")
+            expect(trigger["aria-label"]).to eq("Last message sent to client")
+            expect(trigger["title"]).to include("\"In order to continue filing your taxes we need your W-2 from your employer...\"")
+            expect(trigger["title"]).not_to include("photo ID")
+            expect(trigger["title"]).to include("Colleen Smallfield")
+            expect(trigger["title"]).not_to include("Got it, thanks")
+          end
+
+          it "says no messages have been sent when there are none" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css(".index-table__row--missing [data-status='missing'] button.tooltip")
+            expect(trigger["title"]).to eq("No messages sent")
+          end
+        end
+
+        context "Needs review status tooltip" do
+          it "shows the Smart Scan explanation" do
+            create :doc_assessment, document: document, status: "complete", result_json: { "matches_doc_type_verdict" => "fail", "explanation" => "No actual document content is visible or readable." }
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css("#document-#{document.id} [data-status='needs-review'] button.tooltip")
+            expect(trigger["aria-label"]).to eq("Why this needs review")
+            expect(trigger["title"]).to eq("No actual document content is visible or readable.")
+          end
+
+          it "omits the tooltip when Smart Scan gave no explanation" do
+            create :doc_assessment, :fail, document: document
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.at_css("#document-#{document.id} [data-status='needs-review']")).to be_present
+            expect(html.at_css("#document-#{document.id} [data-status='needs-review'] button.tooltip")).to be_nil
           end
         end
       end

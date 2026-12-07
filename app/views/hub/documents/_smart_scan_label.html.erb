@@ -1,0 +1,11 @@
+<% assessment = document.latest_assessment %>
+<% case assessment&.smart_scan_label %>
+<% when :pass %>
+  <%= render "hub/documents/status_label", status: "pass", text: t("hub.documents.index.pass") %>
+<% when :needs_review %>
+  <%= render "hub/documents/status_label",
+             status: "needs-review",
+             text: t("hub.documents.index.needs_review"),
+             tooltip: assessment.explanation,
+             tooltip_label: t("hub.documents.index.needs_review_tooltip_label") %>
+<% end %>

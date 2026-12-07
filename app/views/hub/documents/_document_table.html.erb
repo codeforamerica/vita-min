@@ -49,12 +49,7 @@
 
       <% if can? :read, DocAssessment %>
         <td class="index-table__cell document-column__smart-scan" data-sort-column="smart_scan">
-              <% case document.latest_assessment&.smart_scan_label %>
-          <% when :pass %>
-            <span class="label--status" data-status="pass"><%= t("hub.documents.index.pass") %></span>
-          <% when :needs_review %>
-            <span class="label--status" data-status="needs-review"><%= t("hub.documents.index.needs_review") %></span>
-          <% end %>
+          <%= render "hub/documents/smart_scan_label", document: document %>
         </td>
       <% end %>
 
