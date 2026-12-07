@@ -90,7 +90,7 @@ gem 'http_accept_language'
 gem 'rails-i18n'
 gem 'thor'
 gem 'websocket-extensions', '>= 0.1.5'
-gem "twilio-ruby", "7.13.1"
+gem "twilio-ruby", "7.14.0"
 gem 'mailgun-ruby'
 gem 'devise_invitable'
 gem 'cancancan'
@@ -201,7 +201,7 @@ gem "pundit", "~> 2.5"
 
 gem "openssl", ">= 3.3.1"
 
-gem "aws-sdk-core", "3.272.0"
+gem "aws-sdk-core", "3.273.0"
 
 gem "aws-sdk-bedrockruntime", "~> 1.98"
 
