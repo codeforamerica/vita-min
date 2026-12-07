@@ -56,7 +56,7 @@ gem 'nokogiri', '>= 1.19.3'
 gem 'airrecord'
 
 # Use ActiveStorage variant
-gem 'image_processing', '>= 2.0.3'
+gem 'image_processing', '2.3.0'
 gem "mini_magick", "~> 5.4" # Used by image_processing
 
 # Reduces boot times through caching; required in config/boot.rb
