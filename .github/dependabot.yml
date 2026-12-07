@@ -39,9 +39,6 @@ updates:
       - dependency-name: "@babel/preset-env"
         update-types:
           - "version-update:semver-major"
-      - dependency-name: "shakapacker"
-        update-types:
-          - "version-update:semver-major"
       - dependency-name: "jquery"
         update-types:
           - "version-update:semver-major"
