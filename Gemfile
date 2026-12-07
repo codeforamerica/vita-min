@@ -94,7 +94,7 @@ gem "twilio-ruby", "7.13.1"
 gem 'mailgun-ruby'
 gem 'devise_invitable'
 gem 'cancancan'
-gem 'shakapacker', '9.7.0'
+gem 'shakapacker', '10.3.2'
 gem 'combine_pdf'
 gem 'pdf-reader', '~> 2.16.0'
 gem 'rails_autolink'
