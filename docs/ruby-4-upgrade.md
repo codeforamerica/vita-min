@@ -175,6 +175,10 @@ Rollback: revert the PR and redeploy. A Ruby bump has no migrations.
   forms (dependents, bank details, state ID). Fix it upstream, bump the `ref`, then drop
   the gem.
 - RuboCop bump. 1.53 can't target Ruby above 3.3, and it isn't run in CI.
-- Optional: bump Bundler from 2.3.5. https://codeforamerica.atlassian.net/browse/GYR1-1271
+- ~~Optional: bump Bundler from 2.3.5~~. Done in GYR1-1271. #6485 moved `BUNDLED WITH`
+  to 4.0.16 as a side effect; GYR1-1271 pinned it to 4.0.20, the default Bundler that
+  ships with Ruby 4.0.10, and made CircleCI install the lockfile's version instead of
+  a hard-coded one. When bumping Ruby, bump Bundler to that Ruby's default in the same
+  PR. https://codeforamerica.atlassian.net/browse/GYR1-1271
 - Remove bin/check_production_boot file after we fix the OpenStruct gem issue. https://codeforamerica.atlassian.net/browse/GYR1-1270
 

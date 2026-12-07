@@ -1138,9 +1138,14 @@ en:
             one: "%{count} document needs review."
             other: "%{count} documents need review."
         general_docs: General Docs
+        missing: Missing
+        missing_tooltip_label: Last message sent to client
         needs_review: Needs review
+        needs_review_tooltip_label: Why this needs review
+        no_message_sent: No messages sent
         not_needed_docs: documents not needed due to experiment.
         pass: Pass
+        request: Request
         smart_scan: Smart Scan
         system_generated_doc: Auto-generated
         upload_date: Upload Date

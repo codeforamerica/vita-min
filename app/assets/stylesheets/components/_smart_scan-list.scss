@@ -11,4 +11,9 @@
     background-color: $color-smart-scan-needs-review;
     border-color: $color-smart-scan-needs-review;
   }
+
+  &[data-status="missing"] {
+    background-color: $color-missing-blue;
+    border-color: $color-missing-blue;
+  }
 }

@@ -64,7 +64,7 @@ commands:
       - run:
           name: install bundler & ruby dependencies
           command: |
-            gem install bundler:2.5.18 --no-document
+            gem install bundler:$(tail -1 Gemfile.lock | tr -d " ") --conservative --no-document
             bundle config set --local path 'vendor/bundle'
             bundle install --jobs=4 --retry=3
       - save_cache:
