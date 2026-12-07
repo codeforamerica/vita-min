@@ -1023,6 +1023,10 @@ RSpec.describe PdfFiller::F13614cPdf do
           end
 
           context "when there are 4 or more dependents" do
+            before do
+              allow_any_instance_of(MultiTenantService).to receive(:current_tax_year).and_return(2026)
+            end
+
             let!(:polly) do
               create(
                 :dependent,
@@ -1073,9 +1077,9 @@ RSpec.describe PdfFiller::F13614cPdf do
                 if there is another gnome living in my garden but only i have an income, does that make me head of household?
 
                 Additional Dependents:
-                Polly Pony // 8/27/2018 // Baby // Months lived in home in 2024: 5 // Single or married in 2024: S // US citizen: N // Resident of US/Canada/Mexico: Y // FT student: N // Disabled: Y // Issued IPPIN: Y // Qualifying child or relative of any other person: N/A // Provided more than 50% of their own support: Y // Had less than $5,050 income: N // Taxpayer(s) provided more than 50% of support: N/A // Taxpayer(s) paid more than half the cost of maintaining home for this person: Y
+                Polly Pony // 8/27/2018 // Baby // Months lived in home in 2026: 5 // Single or married as of 12/31/2026: S // US citizen: N // Resident of US/Canada/Mexico: Y // FT student: N // Disabled: Y // Issued IPPIN: Y // Qualifying child or relative of any other person: N/A // Provided more than 50% of their own support: Y // Had less than $5,300 income: N // Taxpayer(s) provided more than 50% of support: N/A // Taxpayer(s) paid more than half the cost of maintaining home for this person: Y
 
-                Patrick Pony // 3/11/2019 // Son // Months lived in home in 2024: 8 // Single or married in 2024: S // US citizen: N // Resident of US/Canada/Mexico: Y // FT student: N // Disabled: N // Issued IPPIN: N // Qualifying child or relative of any other person: Y // Provided more than 50% of their own support: N // Had less than $5,050 income: N/A // Taxpayer(s) provided more than 50% of support: Y // Taxpayer(s) paid more than half the cost of maintaining home for this person: N\n
+                Patrick Pony // 3/11/2019 // Son // Months lived in home in 2026: 8 // Single or married as of 12/31/2026: S // US citizen: N // Resident of US/Canada/Mexico: Y // FT student: N // Disabled: N // Issued IPPIN: N // Qualifying child or relative of any other person: Y // Provided more than 50% of their own support: N // Had less than $5,300 income: N/A // Taxpayer(s) provided more than 50% of support: Y // Taxpayer(s) paid more than half the cost of maintaining home for this person: N\n
               COMMENT
             end
           end
