@@ -84,7 +84,8 @@
     "dompurify": "^3.4.18",
     "brace-expansion": "1.1.21",
     "follow-redirects": "1.15.11",
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^7.1.2",
+    "jsdom@npm:^26.1.0": "patch:jsdom@npm%3A26.1.0#~/yarnpatches/jsdom-npm-26.1.0-3857255f02.patch"
   },
   "packageManager": "yarn@4.14.1"
 }
