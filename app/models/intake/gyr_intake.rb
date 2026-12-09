@@ -573,6 +573,7 @@ class Intake::GyrIntake < Intake
 
   # 14c p2 volunteer fields for ty2024
   enum :cv_w2s_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_w2s_cb
+  enum :cv_qualified_overtime_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_qualified_overtime_cb
 
   enum :cv_had_tips_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_had_tips_cb
 
