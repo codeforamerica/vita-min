@@ -13,8 +13,11 @@ export const callback = {
   },
 
   received(data) {
-    let newContent = data[0];
-
-    document.querySelector("ul[data-js='messages-pub-sub']").innerHTML += newContent;
+    const newContent = data[0];
+    const messagesList = document.querySelector("ul[data-js='messages-pub-sub']");
+    const template = document.createElement("template");
+    template.innerHTML = newContent;
+    template.content.querySelectorAll("script").forEach(s => s.remove());
+    messagesList.append(template.content);
   }
 };
