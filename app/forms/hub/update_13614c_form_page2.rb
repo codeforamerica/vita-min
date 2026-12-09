@@ -40,6 +40,9 @@ module Hub
                        :cv_w2s_cb,
                        :cv_w2s_count,
 
+                       :cv_qualified_overtime_cb,
+                       :cv_qualified_overtime_count,
+
                        :cv_had_tips_cb,
 
                        :cv_1099r_cb,
@@ -114,6 +117,7 @@ module Hub
     def attributes_for(model)
       skip = [:job_count,
               :cv_w2s_count,
+              :cv_qualified_overtime_count,
               :cv_1099r_count,
               :cv_1099r_charitable_dist_amt,
               :cv_disability_benefits_1099r_or_w2_count,
