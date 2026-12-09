@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_06_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -1636,6 +1636,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_000000) do
     t.boolean "with_vita_approved_taxpayer_id", default: false
     t.string "zip_code"
     t.string "hashed_email"
+    t.integer "cv_qualified_overtime_cb", default: 0, null: false
+    t.integer "cv_qualified_overtime_count"
     t.index ["canonical_email_address"], name: "index_intakes_on_canonical_email_address"
     t.index ["client_id"], name: "index_intakes_on_client_id"
     t.index ["completed_at"], name: "index_intakes_on_completed_at", where: "(completed_at IS NOT NULL)"
