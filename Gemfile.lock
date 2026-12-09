@@ -485,7 +485,7 @@ GEM
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
-    phony (2.20.10)
+    phony (3.0.9)
     platform-api (3.9.1)
       heroics (~> 0.1.1)
       moneta (~> 1.0.0)
