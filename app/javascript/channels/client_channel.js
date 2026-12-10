@@ -13,6 +13,8 @@ export const callback = {
   },
 
   received(data) {
-    document.querySelector("ul[data-js='messages-pub-sub']").insertAdjacentHTML("beforeend", data[0]);
+    const messageItem = document.createElement("li");
+    messageItem.textContent = data[0];
+    document.querySelector("ul[data-js='messages-pub-sub']").appendChild(messageItem);
   }
 };
