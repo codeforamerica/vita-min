@@ -15,7 +15,8 @@ gem "json", "< 3"
 # any one of them leaves a harness that looks installed and silently resolves the
 # next boot against the current versions; that was the state of this file for a long
 # time. See docs/2026-09-01-rails-8-upgrade-plan.md, Phase 1.
-plugin 'bootboot', '~> 0.2.2'
+#plugin 'bootboot', '~> 0.2.2'
+#gem 'bootboot', '~> 0.2.2'
 
 # `plugin` above only declares/installs bootboot; it has to be loaded here for its
 # Bundler::Dsl patch (which defines `enable_dual_booting`) to exist while this Gemfile
@@ -55,7 +56,7 @@ gem 'nokogiri', '>= 1.19.3'
 gem 'airrecord'
 
 # Use ActiveStorage variant
-gem 'image_processing', '>= 2.0.3'
+gem 'image_processing', '2.3.0'
 gem "mini_magick", "~> 5.4" # Used by image_processing
 
 # Reduces boot times through caching; required in config/boot.rb
@@ -83,23 +84,23 @@ gem 'delayed_job'
 gem 'lograge'
 gem 'valid_email2', '~> 4.0.6' # test failures on 5.x, try again if you're bold
 gem 'auto_strip_attributes'
-gem 'datadog', '~> 2.48.0', require: 'datadog/auto_instrument'
+gem 'datadog', '~> 2.49.0', require: 'datadog/auto_instrument'
 gem 'dogapi'
 gem 'http_accept_language'
 gem 'rails-i18n'
 gem 'thor'
 gem 'websocket-extensions', '>= 0.1.5'
-gem "twilio-ruby", "7.12.0"
+gem "twilio-ruby", "7.13.1"
 gem 'mailgun-ruby'
 gem 'devise_invitable'
 gem 'cancancan'
-gem 'shakapacker', '9.7.0'
+gem 'shakapacker', '10.3.2'
 gem 'combine_pdf'
 gem 'pdf-reader', '~> 2.16.0'
 gem 'rails_autolink'
 gem 'ice_nine'
 gem 'business_time'
-gem 'rubyzip', '3.7.0'
+gem 'rubyzip', '3.7.1'
 gem 'caxlsx', '4.5.0'
 gem 'intercom', '4.2.3' # potential issue with 4.2.0
 gem 'statesman'
@@ -122,10 +123,12 @@ gem 'awesome_print'
 gem 'holidays'
 gem "net-imap", ">= 0.6.4"
 gem 'redis'
+gem "solid_cache", "~> 1.0"
 gem "observer", "~> 0.1.2"
 gem "csv", "~> 3.3"
-# Bundled (not default) gem from Ruby 4.0. Only reached us transitively via axe-core
-# in :test, so production boots without it. Drop once app/ stops using OpenStruct.
+# Bundled (not default) gem from Ruby 4.0. Our code no longer uses OpenStruct (see
+# spec/lib/no_open_struct_spec.rb), but cfa-styleguide's CfaFormBuilder#cfa_date_select
+# does, without declaring the dependency. Drop once honeycrisp-gem stops using it.
 gem "ostruct", "~> 0.6.3"
 gem "rexml", ">= 3.4.2"
 gem 'useragent'
@@ -151,14 +154,14 @@ group :development, :test do
   gem 'axe-core-capybara'
   # Adds support for Capybara system testing and selenium driver
   gem 'capybara', '>= 2.15'
-  gem 'selenium-webdriver', '4.52.0'
+  gem 'selenium-webdriver', '4.54.0'
   gem 'rspec-rails'
   gem 'rails-controller-testing'
   gem 'pry-byebug'
   gem 'guard-rspec', require: false
-  gem 'rubocop', '~> 1.92.2', require: false
+  gem 'rubocop', '~> 1.93.0', require: false
   gem 'rubocop-performance', '~> 1.27.0', require: false
-  gem 'rubocop-rspec', '~> 3.10.2', require: false
+  gem 'rubocop-rspec', '~> 3.11.0', require: false
   gem 'i18n-tasks', require: false
   gem 'easy_translate'
   gem 'bundle-audit'
@@ -198,8 +201,8 @@ gem "pundit", "~> 2.5"
 
 gem "openssl", ">= 3.3.1"
 
-gem "aws-sdk-core", "3.264.0"
+gem "aws-sdk-core", "3.272.0"
 
-gem "aws-sdk-bedrockruntime", "~> 1.91"
+gem "aws-sdk-bedrockruntime", "~> 1.98"
 
 gem 'oauth2', '>= 2.0.22'

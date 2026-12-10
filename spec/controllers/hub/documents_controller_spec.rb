@@ -75,12 +75,98 @@ RSpec.describe Hub::DocumentsController, type: :controller do
           expect(fourth_doc_element).to have_text("zero-bytes.jpg (empty file)")
         end
 
+        it "renders columns in the expected order without a tax return column" do
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          headers = html.css("thead th").map { |th| th.text.squish }
+          expect(headers).to eq ["Document type", "Edit", "File Name", "Upload Date", "Uploaded By"]
+        end
+
         it "excludes archived documents but has a link for them in last row of the table" do
           get :index, params: params
 
           expect(assigns(:documents)).not_to include archived_document
           html = Nokogiri::HTML.parse(response.body)
           expect(html.at_css("tbody tr:last-child a")).to have_text "Archived documents"
+        end
+      end
+
+      context "with year folders" do
+        render_views
+        let!(:tax_return) { create :tax_return, client: client, year: 2026 }
+        let!(:document) { create :document, client: client, tax_return: tax_return }
+
+        before do
+          Flipper.enable(:new_document_tab)
+          allow_any_instance_of(Client).to receive(:required_document_counts).and_return(
+            { "Form1098" => { required_count: 1, provided_count: 0, clamped_provided_count: 0 } }
+          )
+          allow_any_instance_of(Intake::GyrIntake).to receive(:most_recent_filing_year).and_return(2026)
+          create :doc_assessment, :attention, document: document
+        end
+
+        context "as an admin who can see Smart Scan results" do
+          let(:user) { create :admin_user }
+
+          it "shows a summary alert in the folder header" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            summary = html.at_css("#document-folder-2026 > summary")
+            expect(summary).to have_text "2026"
+            expect(summary.at_css(".document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+          end
+
+          context "with ID documents that need review or are missing" do
+            let!(:id_document) { create :document, client: client, tax_return: nil, document_type: DocumentTypes::Identity.key }
+
+            before do
+              allow_any_instance_of(Client).to receive(:required_document_counts).and_return(
+                {
+                  "Form1098" => { required_count: 1, provided_count: 0, clamped_provided_count: 0 },
+                  DocumentTypes::SsnItin.key => { required_count: 1, provided_count: 0, clamped_provided_count: 0 }
+                }
+              )
+              create :doc_assessment, :fail, document: id_document
+            end
+
+            it "shows a summary alert in the General Docs header" do
+              get :index, params: params
+
+              html = Nokogiri::HTML.parse(response.body)
+              summary = html.at_css("#document-folder-general > summary")
+              expect(summary).to have_text "General Docs"
+              expect(summary.at_css(".document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+              expect(html.at_css("#document-folder-2026 > summary .document-folder__alert").text.squish).to eq "1 document needs review. 1 missing document."
+            end
+          end
+        end
+
+        context "as a user who cannot see Smart Scan results" do
+          it "only counts missing documents" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            alert = html.at_css("#document-folder-2026 > summary .document-folder__alert")
+            expect(alert).to have_text "1 missing document."
+            expect(alert).not_to have_text "needs review"
+          end
+        end
+
+        context "when nothing needs review and nothing is missing" do
+          before do
+            allow_any_instance_of(Client).to receive(:required_document_counts).and_return({})
+            DocAssessment.update_all(result_json: { "matches_doc_type_verdict" => "pass" })
+          end
+
+          it "does not show an alert" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.at_css("#document-folder-2026 > summary")).to have_text "2026"
+            expect(html.at_css(".document-folder__alert")).to be_nil
+          end
         end
       end
 
@@ -99,23 +185,50 @@ RSpec.describe Hub::DocumentsController, type: :controller do
           end
         end
 
-        context "with sort param of tax_return - sorts by tax_return year" do
-          let!(:tax_return_1) { create :tax_return, client: client, year: 2024 }
-          let!(:tax_return_2) { create :tax_return, client: client, year: 2019 }
-          let!(:tax_return_3) { create :tax_return, client: client, year: 2023 }
-          let(:params) { { client_id: client.id, column: "tax_return", order: "asc" } }
-          let!(:document_2024) { create :document, created_at: 1.day.ago, display_name: "Zebra doc", client: client, tax_return: tax_return_1 }
-          let!(:document_2019) { create :document, created_at: 1.hour.ago, display_name: "Alligator doc", client: client, tax_return: tax_return_2 }
-          let!(:document_2023) { create :document, created_at: 1.minute.ago, display_name: "Giraffe doc", client: client, tax_return: tax_return_3 }
+        context "with sort param of uploaded_by - sorts by uploader name" do
+          let(:zed_volunteer) { create :user, name: "Zed Volunteer" }
+          let(:bob_volunteer) { create :user, name: "bob Volunteer" }
+          let!(:zed_document) { create :document, created_at: 3.days.ago, client: client, uploaded_by: zed_volunteer }
+          let!(:client_document) { create :document, created_at: 2.days.ago, client: client, uploaded_by: client }
+          let!(:system_document) { create :document, created_at: 1.day.ago, client: client, uploaded_by: nil }
+          let!(:bob_document) { create :document, created_at: 1.hour.ago, client: client, uploaded_by: bob_volunteer }
 
-          it "orders documents by that column" do
+          before { client.intake.update!(preferred_name: "Marge Client") }
+
+          context "ascending" do
+            let(:params) { { client_id: client.id, column: "uploaded_by", order: "asc" } }
+
+            it "orders documents case-insensitively by the uploader's displayed name" do
+              get :index, params: params
+
+              expect(assigns[:sort_column]).to eq("uploaded_by")
+              expect(assigns[:sort_order]).to eq("asc")
+              # Auto-generated, bob Volunteer, Marge Client, Zed Volunteer
+              expect(assigns(:documents)).to eq [system_document, bob_document, client_document, zed_document]
+            end
+          end
+
+          context "descending" do
+            let(:params) { { client_id: client.id, column: "uploaded_by", order: "desc" } }
+
+            it "reverses the order" do
+              get :index, params: params
+
+              expect(assigns(:documents)).to eq [zed_document, client_document, bob_document, system_document]
+            end
+          end
+        end
+
+        context "with the removed tax_return sort param" do
+          let!(:identity_document) { create :document, client: client, document_type: DocumentTypes::Identity.key }
+          let!(:employment_document) { create :document, client: client, document_type: DocumentTypes::Employment.key }
+          let(:params) { { client_id: client.id, column: "tax_return", order: "asc" } }
+
+          it "falls back to sorting by document_type" do
             get :index, params: params
 
-            expect(assigns[:sort_column]).to eq("tax_return")
-            expect(assigns[:sort_order]).to eq("asc")
-            # Note: w/o sorting, default would be to display them in order of creation.
-            expect(assigns(:documents)).to eq [document_2019, document_2023, document_2024]
-
+            expect(assigns[:sort_column]).to eq("document_type")
+            expect(assigns(:documents)).to eq [employment_document, identity_document]
           end
         end
 
@@ -143,6 +256,130 @@ RSpec.describe Hub::DocumentsController, type: :controller do
             expect(assigns[:sort_column]).to eq("document_type")
             expect(assigns[:sort_order]).to eq("asc")
             expect(assigns(:documents)).to eq [employment_document, identity_document]
+          end
+        end
+      end
+
+      context "with the new_document_tab flag enabled" do
+        render_views
+        before { Flipper.enable(:new_document_tab) }
+
+        let(:organization) { create :organization, show_smartscan_ui: true }
+        let(:client) { create :client, vita_partner: organization, intake: build(:intake, :filled_out, vita_partner_id: organization.id, had_wages: "yes") }
+        let!(:tax_return) { create :tax_return, client: client, year: 2026 }
+        let!(:document) { create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Other.key }
+        let!(:identity_document) { create :document, client: client, document_type: DocumentTypes::Identity.key }
+        let!(:ssn_document) { create :document, client: client, document_type: DocumentTypes::SsnItin.key }
+
+        it "shows a Missing row for a required type with no upload for that year" do
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::Employment.label)
+          expect(html.css(".index-table__row--missing")).to have_text("Missing")
+        end
+
+        it "no longer shows the Missing row once that type is uploaded for the year" do
+          create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Employment.key
+
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html.css(".index-table__row--missing")).to be_empty
+        end
+
+        it "still shows the year folder and Missing row when the tax return has zero uploads" do
+          document.destroy!
+
+          get :index, params: params
+
+          html = Nokogiri::HTML.parse(response.body)
+          expect(html).to have_text("2026")
+          expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::Employment.label)
+        end
+
+        context "general docs" do
+          let!(:identity_document) { nil }
+          let!(:ssn_document) { nil }
+
+          it "shows Missing rows for Identity and SsnItin when neither has been uploaded" do
+            create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Employment.key
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::Identity.label)
+            expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::SsnItin.label)
+          end
+
+          it "no longer shows the Identity Missing row once an identity document is uploaded" do
+            create :document, client: client, tax_return: tax_return, document_type: DocumentTypes::Employment.key
+            create :document, client: client, document_type: DocumentTypes::Identity.key
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.css(".index-table__row--missing")).not_to have_text(DocumentTypes::Identity.label)
+            expect(html.css(".index-table__row--missing")).to have_text(DocumentTypes::SsnItin.label)
+          end
+
+          it "links the Request button without a tax_return param" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            missing_row = html.css(".index-table__row--missing").find { |row| row.text.include?(DocumentTypes::Identity.label) }
+            request_link = missing_row.css("a").first
+            expect(request_link["href"]).to eq(edit_take_action_hub_client_path(id: client.id))
+          end
+        end
+
+        context "Missing status tooltip" do
+          let(:sender) { create :user, name: "Colleen Smallfield" }
+
+          it "shows the last outgoing message, sender, and timestamp" do
+            create :outgoing_text_message, client: client, user: sender, body: "In order to continue filing your taxes we need your W-2 from your employer and a copy of your photo ID", created_at: DateTime.new(2026, 9, 26, 15, 0, 0)
+            create :incoming_text_message, client: client, body: "Got it, thanks", created_at: DateTime.new(2026, 9, 27, 15, 0, 0)
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css(".index-table__row--missing [data-status='missing'] button.tooltip")
+            expect(trigger["aria-label"]).to eq("Last message sent to client")
+            expect(trigger["title"]).to include("\"In order to continue filing your taxes we need your W-2 from your employer...\"")
+            expect(trigger["title"]).not_to include("photo ID")
+            expect(trigger["title"]).to include("Colleen Smallfield")
+            expect(trigger["title"]).not_to include("Got it, thanks")
+          end
+
+          it "says no messages have been sent when there are none" do
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css(".index-table__row--missing [data-status='missing'] button.tooltip")
+            expect(trigger["title"]).to eq("No messages sent")
+          end
+        end
+
+        context "Needs review status tooltip" do
+          it "shows the Smart Scan explanation" do
+            create :doc_assessment, document: document, status: "complete", result_json: { "matches_doc_type_verdict" => "fail", "explanation" => "No actual document content is visible or readable." }
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            trigger = html.at_css("#document-#{document.id} [data-status='needs-review'] button.tooltip")
+            expect(trigger["aria-label"]).to eq("Why this needs review")
+            expect(trigger["title"]).to eq("No actual document content is visible or readable.")
+          end
+
+          it "omits the tooltip when Smart Scan gave no explanation" do
+            create :doc_assessment, :fail, document: document
+
+            get :index, params: params
+
+            html = Nokogiri::HTML.parse(response.body)
+            expect(html.at_css("#document-#{document.id} [data-status='needs-review']")).to be_present
+            expect(html.at_css("#document-#{document.id} [data-status='needs-review'] button.tooltip")).to be_nil
           end
         end
       end

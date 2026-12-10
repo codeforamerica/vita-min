@@ -8,11 +8,11 @@ executors:
   ruby_executor:
     working_directory: /mnt/ramdisk
     docker:
-      - image: cimg/ruby:4.0.6-browsers
+      - image: cimg/ruby:4.0.10-browsers
   rails_executor:
     working_directory: /mnt/ramdisk
     docker:
-      - image: cimg/ruby:4.0.6-browsers
+      - image: cimg/ruby:4.0.10-browsers
         environment:
           PGHOST: 127.0.0.1
           PGUSER: root
@@ -43,7 +43,7 @@ commands:
           key: yarn-v4-{{ checksum "yarn.lock" }}
       - run:
           name: enable corepack
-          command: sudo corepack enable
+          command: sudo npm install -g --force corepack && sudo corepack enable yarn
       - run:
           name: yarn install --immutable
           command: yarn install --immutable
@@ -64,7 +64,7 @@ commands:
       - run:
           name: install bundler & ruby dependencies
           command: |
-            gem install bundler:2.5.18 --no-document
+            gem install bundler:$(tail -1 Gemfile.lock | tr -d " ") --conservative --no-document
             bundle config set --local path 'vendor/bundle'
             bundle install --jobs=4 --retry=3
       - save_cache:
@@ -290,11 +290,14 @@ workflows:
       - check_fnox_doppler:
           context: tax-bot
       - run_annotate
-      - deploy_to_aptible--demo:
-          requires: [run_js_tests, run_ruby_tests]
-          filters:
-            branches:
-              only: main
+      # TEMPORARILY DISABLED (GYR1-1339): automatic deploys to demo are paused for the code freeze
+      # so demo stays stable. Merging to main does NOT deploy to demo while this is commented out.
+      # TODO: re-enable on or after 2026-12-10 by uncommenting the five lines below.
+      # - deploy_to_aptible--demo:
+      #     requires: [run_js_tests, run_ruby_tests]
+      #     filters:
+      #       branches:
+      #         only: main
       - deploy_to_aptible--staging:
           context: tax-bot
           requires: [run_js_tests, run_ruby_tests]

@@ -34,4 +34,8 @@ describe Seeder do
     expect(intake.client.efile_submissions.count).to eq 1
     expect(intake.client.efile_submissions.first.last_client_accessible_transition.exposed_error).to be_present
   end
+
+  it "only uses organizations or coalitions as state routing targets" do
+    expect(StateRoutingTarget.all.map { |srt| srt.target.class }.uniq).to all(be_in([Organization, Coalition]))
+  end
 end
