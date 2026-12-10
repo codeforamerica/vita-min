@@ -348,6 +348,7 @@ GEM
       railties (>= 4.2.0)
       thor (>= 0.14, < 2.0)
     json (2.21.2)
+    json-logic-rb (0.4.0)
     jwt (3.3.2)
       base64
     language_server-protocol (3.17.0.6)
@@ -398,7 +399,10 @@ GEM
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    mixpanel-ruby (2.3.0)
+    mixpanel-ruby (3.6.0)
+      base64
+      json-logic-rb (~> 0.3)
+      mutex_m
     moneta (1.0.0)
     msgpack (1.8.7)
     multi_json (1.15.0)
@@ -407,6 +411,7 @@ GEM
     multipart-post (2.4.1)
     mustermann (3.0.4)
       ruby2_keywords (~> 0.0.1)
+    mutex_m (0.3.0)
     nenv (0.3.0)
     net-http (0.10.0)
       net-protocol (>= 0.3.0)
@@ -485,7 +490,7 @@ GEM
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
-    phony (2.20.10)
+    phony (3.0.9)
     platform-api (3.9.1)
       heroics (~> 0.1.1)
       moneta (~> 1.0.0)

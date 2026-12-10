@@ -118,7 +118,7 @@ class Seeder
     state_site_parent = VitaPartner.find_or_create_by!(name: "Test State Site Parent Org", type: Organization::TYPE)
     state_site_parent.update!(capacity_limit: nil)
     state_site = VitaPartner.find_or_create_by!(name: "Test State Site", type: Site::TYPE, parent_organization: state_site_parent)
-    state_site_target = StateRoutingTarget.find_or_create_by!(target: state_site, state_abbreviation: "TX")
+    state_site_target = StateRoutingTarget.find_or_create_by!(target: state_site_parent, state_abbreviation: "TX")
     StateRoutingFraction.find_or_create_by!(vita_partner: state_site, state_routing_target: state_site_target).update!(routing_fraction: 1.0)
 
     strong_shared_password = "vitavitavitavita"
