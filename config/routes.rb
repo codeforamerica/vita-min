@@ -128,8 +128,7 @@ Rails.application.routes.draw do
                 via: :put
         end
       end
-      # Keep the visitor's locale and query string (outreach tags like ?s= / utm_*) through the redirect.
-      # The query string is appended verbatim instead of passed to url_for so it can't override host/only_path.
+      
       diy_entry_redirect = redirect(status: 302) do |path_params, request|
         path = Diy::QualificationsController.to_path_helper(path_params.slice(:locale))
         request.query_string.present? ? "#{path}?#{request.query_string}" : path
