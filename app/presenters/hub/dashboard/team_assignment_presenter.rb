@@ -39,8 +39,12 @@ module Hub
         return unless team_assignment_users.present?
 
         team_assignment_users
-          .select("users.*, COUNT(CASE WHEN clients.filterable_product_year = '#{Rails.configuration.product_year}' THEN tax_returns.id ELSE NULL END) AS tax_returns_count")
-          .left_joins(assigned_tax_returns: :client)
+          .select("users.*,
+                   COUNT(CASE WHEN clients.filterable_product_year = '#{Rails.configuration.product_year}'
+                    and tax_return_transitions .most_recent = true
+                    and tax_return_transitions.to_state not in ('file_accepted', 'file_rejected', 'file_not_filing', 'file_mailed')
+                   THEN tax_returns.id ELSE NULL END) AS tax_returns_count")
+          .left_joins(assigned_tax_returns: [:tax_return_transitions, :client])
           .group('users.id, users.name, users.role_type')
           .order('tax_returns_count DESC, users.id ASC')
       end

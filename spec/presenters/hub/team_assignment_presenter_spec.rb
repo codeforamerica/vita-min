@@ -27,6 +27,12 @@ describe Hub::Dashboard::TeamAssignmentPresenter do
   let!(:assigned_tax_return_2) { create :gyr_tax_return, assigned_user: site_coordinator }
   let!(:assigned_tax_return_3) { create :gyr_tax_return, assigned_user: team_member }
 
+  before do
+    assigned_tax_return_1.transition_to(:intake_in_progress)
+    assigned_tax_return_2.transition_to(:intake_in_progress)
+    assigned_tax_return_3.transition_to(:intake_in_progress)
+  end
+
   context "as a coalition lead" do
     subject { described_class.new(coalition_lead, page, selected_model) }
 
