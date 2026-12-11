@@ -887,7 +887,7 @@ es:
       edit_13614c_form_page1:
         fields:
           apt: Apt.
-          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de $5,050 de ingresos?"
+          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de %{income_limit} de ingresos?"
           blind: Legalmente invidente/ciego
           can_be_claimed_by_other: "¿Es esta persona que califica como hijo o familiar de otra persona?"
           claimed_by_another: Can anyone else claim the taxpayer or spouse on their tax return?
@@ -903,7 +903,7 @@ es:
           issued_ippin: Issued IPPIN
           job_title: Título de puesto
           last_name: Apellido
-          lived_or_worked_in_two_or_more_states: Did you live or work in two or more states in 2024?
+          lived_in_two_or_more_states: Did you live in two or more states in %{current_tax_year}?
           lived_without_spouse: Did you and your spouse live apart all of the last 6 months of the year
           middle_initial: Inicial de su segundo nombre
           months_in_home: "# o número de meses que vivió en su casa el año pasado:"
@@ -927,7 +927,7 @@ es:
           spouse_us_citizen: "¿El cónyuge es ciudadano de EE.UU.?"
           us_citizen: Ciudadano de los Estados Unidos
           was_full_time_student: Estudiante a tiempo completo
-          was_married: Single or Married as of 12/31/2024
+          was_married: Single or Married as of 12/31/%{current_tax_year}
           was_student: Estudiante a tiempo completo el año pasado
         last_year_was_your_spouse: 'El año pasado, ¿fue su cónyuge:'
         last_year_were_you: 'El año pasado, ¿fue su usted:'

@@ -880,7 +880,7 @@ en:
       edit_13614c_form_page1:
         fields:
           apt: Apt.
-          below_qualifying_relative_income_requirement: Did this person have less than $5,050 of income?
+          below_qualifying_relative_income_requirement: Did this person have less than %{income_limit} of income?
           blind: Legally blind
           can_be_claimed_by_other: Is this person a qualifying child/relative of any other person?
           claimed_by_another: Can anyone else claim the taxpayer or spouse on their tax return?
@@ -896,7 +896,7 @@ en:
           issued_ippin: Issued IPPIN
           job_title: Job Title
           last_name: Last Name
-          lived_or_worked_in_two_or_more_states: Did you live or work in two or more states in 2024?
+          lived_in_two_or_more_states: Did you live in two or more states in %{current_tax_year}?
           lived_without_spouse: Did you and your spouse live apart all of the last 6 months of the year
           middle_initial: M.I.
           months_in_home: "# of mos. lived in home last year:"
@@ -920,7 +920,7 @@ en:
           spouse_us_citizen: Spouse U.S. citizen?
           us_citizen: US citizen
           was_full_time_student: Full Time Student
-          was_married: Single or Married as of 12/31/2024
+          was_married: Single or Married as of 12/31/%{current_tax_year}
           was_student: Full-time Student last year
         last_year_was_your_spouse: 'Last year, was your spouse:'
         last_year_were_you: 'Last year, were you:'

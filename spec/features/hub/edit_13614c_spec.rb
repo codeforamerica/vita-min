@@ -62,6 +62,20 @@ RSpec.describe "a user editing a clients 13614c form" do
     }
     before { login_as user }
 
+    scenario "page 1 labels show the current tax year and qualifying relative income limit" do
+      allow_any_instance_of(MultiTenantService).to receive(:current_tax_year).and_return(2026)
+
+      visit edit_13614c_form_page1_hub_client_path(id: client.id, locale: :en)
+      expect(page).to have_text "Did you live in two or more states in 2026?"
+      expect(page).to have_text "Single or Married as of 12/31/2026"
+      expect(page).to have_text "Did this person have less than $5,300 of income?"
+
+      visit edit_13614c_form_page1_hub_client_path(id: client.id, locale: :es)
+      expect(page).to have_text "Did you live in two or more states in 2026?"
+      expect(page).to have_text "Single or Married as of 12/31/2026"
+      expect(page).to have_text "¿Tenía esta persona menos de $5,300 de ingresos?"
+    end
+
     scenario "I can see and update the 13614c page 1 form" do
       visit hub_client_path(id: client.id)
       within ".client-profile" do
@@ -99,7 +113,7 @@ RSpec.describe "a user editing a clients 13614c form" do
       select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.register_to_vote")
 
       # multiple_states field
-      select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.lived_or_worked_in_two_or_more_states")
+      select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.lived_in_two_or_more_states", current_tax_year: MultiTenantService.gyr.current_tax_year)
 
       # digital currencies -- btw, these default 'no' inside the
       # TriageIncomeController form class logic (pertains to VITA eligibility), but let's allow
