@@ -71,6 +71,40 @@ module DocumentTypes
 
   ALL_TYPES = IDENTITY_TYPES + SECONDARY_IDENTITY_TYPES + OTHER_TYPES
 
+  # Types listed under "Other Docs" in the client portal. Types left out here (e.g. Form 8879,
+  # 13614-C, consent forms) are not shown to clients.
+  PORTAL_OTHER_DOCS_TYPES = [
+    DocumentTypes::Other,
+    DocumentTypes::Form1040,
+    DocumentTypes::Form1095A,
+    DocumentTypes::Form1098,
+    DocumentTypes::Form1098E,
+    DocumentTypes::Form1098T,
+    DocumentTypes::Form1099A,
+    DocumentTypes::Form1099B,
+    DocumentTypes::Form1099C,
+    DocumentTypes::Form1099Div,
+    DocumentTypes::Form1099G,
+    DocumentTypes::Form1099Int,
+    DocumentTypes::Form1099R,
+    DocumentTypes::Form1099S,
+    DocumentTypes::Form1099Sa,
+    DocumentTypes::Rrb1099,
+    DocumentTypes::Ssa1099,
+    DocumentTypes::Form5498Sa,
+    DocumentTypes::IraStatement,
+    DocumentTypes::PriorYearTaxReturn,
+    DocumentTypes::CareProviderStatement,
+    DocumentTypes::PropertyTaxStatement,
+    DocumentTypes::StudentAccountStatement,
+    DocumentTypes::W2G,
+    DocumentTypes::RequestedLater,
+    DocumentTypes::EmailAttachment,
+    DocumentTypes::TextMessageAttachment,
+    DocumentTypes::FormW7,
+    DocumentTypes::FormW7Coa
+  ].freeze
+
   HELP_TYPES = [
     :doesnt_apply,
     :cant_locate,
