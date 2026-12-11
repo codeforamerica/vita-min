@@ -2,7 +2,6 @@
   <% documents_by_type = @documents.group_by(&:document_type) %>
   <% document_type_keys.each do |type| %>
     <% documents = documents_by_type[type] || [] %>
-    <% next if documents.length == 0 && !can_add_documents %>
 
     <% if type == DocumentTypes::Identity.key %>
       <% documents = DocumentTypes::IDENTITY_TYPES.map { |type| documents_by_type[type.key] || [] }.flatten %>
@@ -10,6 +9,10 @@
     <% if type == DocumentTypes::SsnItin.key %>
       <% documents = DocumentTypes::SECONDARY_IDENTITY_TYPES.map { |type| documents_by_type[type.key] || [] }.flatten %>
     <% end %>
+    <% if in_portal && type == DocumentTypes::Other.key %>
+      <% documents = portal_other_doc_keys.map { |key| documents_by_type[key] || [] }.flatten %>
+    <% end %>
+    <% next if documents.length == 0 && !can_add_documents %>
 
     <div id="<%= type.underscore %>-docs">
       <% if [DocumentTypes::Identity.key, DocumentTypes::SsnItin.key].include? type %>
