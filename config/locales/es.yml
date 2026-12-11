@@ -1998,6 +1998,11 @@ es:
   outgoing_email_mailer:
     user_message:
       unsubscribe: Si deseas cancelar la suscripción a los correos electrónicos, haz clic <a href="%{unsubscribe_link}">aquí</a>.
+  pdf_filler:
+    f13614c:
+      check_by_mail_explanation: "[PLACEHOLDER COPY] Client requested a refund check by mail."
+      installment_agreement_explanation: "[PLACEHOLDER COPY] Client wants to set up an installment agreement."
+      mail_payment_explanation: "[PLACEHOLDER COPY] Client requested to mail their payment to the IRS."
   portal:
     client_logins:
       account_locked:
