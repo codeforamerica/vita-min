@@ -128,8 +128,13 @@ Rails.application.routes.draw do
                 via: :put
         end
       end
-      get "/diy", to: redirect { Diy::QualificationsController.to_path_helper }
-      get "/diy/email", to: redirect { Diy::QualificationsController.to_path_helper }
+      
+      diy_entry_redirect = redirect(status: 302) do |path_params, request|
+        path = Diy::QualificationsController.to_path_helper(path_params.slice(:locale))
+        request.query_string.present? ? "#{path}?#{request.query_string}" : path
+      end
+      get "/diy", to: diy_entry_redirect
+      get "/diy/email", to: diy_entry_redirect
       get "/diy/click_fsa_link", to: "diy/continue_to_fsa#click_fsa_link", as: :click_fsa_link
 
       unless Rails.env.production?
