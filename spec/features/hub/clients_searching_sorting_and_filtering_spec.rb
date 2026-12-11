@@ -2,13 +2,19 @@ require "rails_helper"
 
 RSpec.describe "searching, sorting, and filtering clients" do
   context "as an admin user" do
-    let(:user) { create :admin_user }
+    let(:timezone) { "America/Los_Angeles" }
+    let(:user) { create :admin_user, timezone: timezone }
     let(:mona_user) { create :user, name: "Mona Mandarin" }
 
     before { login_as user }
 
     around do |example|
-      Time.use_zone(user.timezone) { example.run }
+      # This previously used Time.use_zone(user.timezone) to set timezone
+      # user.timezone triggered lazy evaluation us let(:user) and led to attempted
+      # ActiveRecord validations. ValidEmail2 8.1.0 has added Null MX detection.
+      # The execution ordering, due to around-hook, bypassed the ValidEmail 2 stub
+      # and ValidEmail2 validation failed on example.com
+      Time.use_zone(timezone) { example.run }
     end
 
     context "without clients" do

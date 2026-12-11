@@ -759,8 +759,8 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    valid_email2 (4.0.6)
-      activemodel (>= 3.2)
+    valid_email2 (8.1.0)
+      activemodel (>= 6.0)
       mail (~> 2.5)
     version_gem (1.1.17)
     warden (1.2.9)
@@ -907,7 +907,7 @@ DEPENDENCIES
   twilio-ruby (= 7.13.1)
   tzinfo-data
   useragent
-  valid_email2 (~> 4.0.6)
+  valid_email2 (~> 8.1.0)
   web-console (>= 3.3.0)
   webmock
   websocket-extensions (>= 0.1.5)
