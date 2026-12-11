@@ -251,6 +251,9 @@ RSpec.describe "a user editing a clients 13614c form" do
       select "Yes", from: "hub_update13614c_form_page2_cv_w2s_cb"
       select "5", from: "hub_update13614c_form_page2_cv_w2s_count"
 
+      select "Yes", from: "hub_update13614c_form_page2_cv_qualified_overtime_cb"
+      select "4", from: "hub_update13614c_form_page2_cv_qualified_overtime_count"
+
       select "Yes", from: "hub_update13614c_form_page2_cv_had_tips_cb"
 
       select "Yes", from: "hub_update13614c_form_page2_cv_1099r_cb"
@@ -340,6 +343,9 @@ RSpec.describe "a user editing a clients 13614c form" do
 
       expect(intake.cv_w2s_cb_yes?).to eq true
       expect(intake.cv_w2s_count).to eq 5
+
+      expect(intake.cv_qualified_overtime_cb_yes?).to eq true
+      expect(intake.cv_qualified_overtime_count).to eq 4
 
       expect(intake.cv_had_tips_cb_yes?).to eq true
 
