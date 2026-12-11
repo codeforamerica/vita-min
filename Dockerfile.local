@@ -31,6 +31,7 @@ RUN /app/vendor/pdftk/install
 
 WORKDIR /app
 ADD package.json yarn.lock .yarnrc.yml /app/
+ADD yarnpatches /app/yarnpatches
 RUN NODE_ENV=production yarn install --immutable
 ADD .ruby-version Gemfile Gemfile.lock /app/
 
