@@ -142,6 +142,10 @@ module PdfFiller
         "form1[0].page2[0].incomeIncluded[0].formW2s[0]" => yes_no_unfilled_to_checkbox(@intake.cv_w2s_cb),
         "form1[0].page2[0].incomeIncluded[0].formW2sNumber[0]" => @intake.cv_w2s_count.to_s,
 
+        # Qualified over-time
+        "form1[0].page2[0].incomeIncluded[0].qualifiedOT[0]" => yes_no_unfilled_to_checkbox(@intake.cv_qualified_overtime_cb),
+        "form1[0].page2[0].incomeIncluded[0].qualifiedOTNumber[0]" => @intake.cv_qualified_overtime_count.to_s,
+
         # Tips
         "form1[0].page2[0].incomeIncluded[0].tipsBasicReported[0]" => yes_no_unfilled_to_checkbox(@intake.cv_had_tips_cb),
 
