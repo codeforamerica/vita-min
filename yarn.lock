@@ -3157,12 +3157,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yaireo/tagify@npm:4.9.8":
-  version: 4.9.8
-  resolution: "@yaireo/tagify@npm:4.9.8"
+"@yaireo/tagify@npm:4.39.0":
+  version: 4.39.0
+  resolution: "@yaireo/tagify@npm:4.39.0"
   peerDependencies:
-    prop-types: ^15.7.2
-  checksum: 10c0/7279f40bc91b1fa66cedb6e3defb5d7448a4b264f8b20002163fd282e2d385bd9af75a80b463e2dc68ba62ae77907bc8df044dfd786ce8e6d83038c87b2f5136
+    prop-types: ">15.5.7"
+    react: "*"
+    react-dom: "*"
+  checksum: 10c0/114c319b0f328e3e8aa7ad7661be076775ba205e081a9d2149d7d833a4a5147fd303228940d76f7446dc63f699be4d850009fd6413f0aec8167b29fd8ac27a4f
   languageName: node
   linkType: hard
 
@@ -3314,7 +3316,7 @@ __metadata:
     "@rails/actiontext": "npm:8.1.401"
     "@rails/activestorage": "npm:8.1.401"
     "@rails/ujs": "npm:7.1.600"
-    "@yaireo/tagify": "npm:4.9.8"
+    "@yaireo/tagify": "npm:4.39.0"
     babel-loader: "npm:^10"
     braces: "npm:^3.0.3"
     compression-webpack-plugin: "npm:^12.0.0"
@@ -4380,12 +4382,12 @@ __metadata:
   linkType: hard
 
 "enhanced-resolve@npm:^5.27.0":
-  version: 5.27.1
-  resolution: "enhanced-resolve@npm:5.27.1"
+  version: 5.27.2
+  resolution: "enhanced-resolve@npm:5.27.2"
   dependencies:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
-  checksum: 10c0/2ee1f341c498a74299dcfbe1187f431613705bd2b6de685798eb51462943ceb90375136643612067e91d8ba1c13ec5d8a95f874a46aa48cf81aa427d48254dea
+  checksum: 10c0/b7a071da3866549b688a8283406f6a3416147a7394157f231177e09a407086f390adbe5ef28be33d81483ce14aa1c6d5c47149c5a1fd75db6a17bdd211bb9246
   languageName: node
   linkType: hard
 
