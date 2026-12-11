@@ -611,6 +611,8 @@ RSpec.describe PdfFiller::F13614cPdf do
           intake.update(
             cv_w2s_cb: 'yes',
             cv_w2s_count: 3,
+            cv_qualified_overtime_cb: 'yes',
+            cv_qualified_overtime_count: 4,
             cv_had_tips_cb: 'yes',
             cv_1099r_cb: 'yes',
             cv_1099r_count: 2,
@@ -659,6 +661,8 @@ RSpec.describe PdfFiller::F13614cPdf do
           expect(result).to include(
                               'form1[0].page2[0].incomeIncluded[0].formW2s[0]' => '1',
                               "form1[0].page2[0].incomeIncluded[0].formW2sNumber[0]" => "3",
+                              'form1[0].page2[0].incomeIncluded[0].qualifiedOT[0]' => '1',
+                              'form1[0].page2[0].incomeIncluded[0].qualifiedOTNumber[0]' => '3',
                               "form1[0].page2[0].incomeIncluded[0].tipsBasicReported[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].form1099R[0]" => "1",
                               "form1[0].page2[0].incomeIncluded[0].form1099RNumber[0]" => "2", # cv_1099r_count
