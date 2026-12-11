@@ -19,7 +19,7 @@ class PublicPagesController < ApplicationController
       if source_parameter.present? && source_parameter.vita_partner.present?
         if source_parameter.active?
           flash[:notice] = I18n.t("controllers.public_pages.partner_welcome_notice", partner_name: source_parameter.vita_partner.name)
-          cookies[:used_unique_link] = { value: "yes", expiration: 1.year.from_now.utc }
+          cookies[:used_unique_link] = { value: "yes", expires: 1.year.from_now.utc }
         else
           flash[:notice] = I18n.t("controllers.public_pages.inactive_unique_link_notice", partner_name: source_parameter.vita_partner.name)
         end

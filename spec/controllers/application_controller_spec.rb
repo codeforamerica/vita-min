@@ -330,6 +330,48 @@ RSpec.describe ApplicationController do
         expect(session[:source]).to eq "shremps"
       end
     end
+
+    context "persisting the source in a cookie" do
+      it "stores the latest source param in the last_source cookie" do
+        get :index, params: { source: "shromps" }
+
+        expect(cookies.encrypted[:last_source]).to eq "shromps"
+      end
+
+      context "when the session has no source but the cookie does" do
+        before { cookies.encrypted[:last_source] = "cookieshrimp" }
+
+        it "restores the source from the cookie" do
+          get :index
+
+          expect(session[:source]).to eq "cookieshrimp"
+        end
+      end
+
+      context "when the session already has a source" do
+        before do
+          session[:source] = "sessionshrimp"
+          cookies.encrypted[:last_source] = "cookieshrimp"
+        end
+
+        it "keeps the session source" do
+          get :index
+
+          expect(session[:source]).to eq "sessionshrimp"
+        end
+      end
+
+      context "when the request has a source param" do
+        before { cookies.encrypted[:last_source] = "cookieshrimp" }
+
+        it "prefers the param over the cookie" do
+          get :index, params: { source: "paramshrimp" }
+
+          expect(session[:source]).to eq "paramshrimp"
+          expect(cookies.encrypted[:last_source]).to eq "paramshrimp"
+        end
+      end
+    end
   end
 
   describe "#set_referrer" do
@@ -1346,6 +1388,26 @@ RSpec.describe ApplicationController do
         post :index
         expect(response.status).to eq 302
         expect(DatadogApi).to have_received(:increment).with("rails.invalid_authenticity_token")
+      end
+
+      it "resets the session but keeps attribution keys" do
+        session[:source] = "shrimps"
+        session[:referrer] = "http://somewebsite.zzz"
+        session[:utm_state] = "CA"
+        session[:utm_medium] = "email"
+        session[:utm_campaign] = "spring"
+        session[:navigator] = "1"
+        session[:diy_intake_id] = 123
+
+        post :index
+
+        expect(session[:source]).to eq "shrimps"
+        expect(session[:referrer]).to eq "http://somewebsite.zzz"
+        expect(session[:utm_state]).to eq "CA"
+        expect(session[:utm_medium]).to eq "email"
+        expect(session[:utm_campaign]).to eq "spring"
+        expect(session[:navigator]).to eq "1"
+        expect(session[:diy_intake_id]).to be_nil
       end
     end
 
