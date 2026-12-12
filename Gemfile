@@ -56,7 +56,7 @@ gem 'nokogiri', '>= 1.19.3'
 gem 'airrecord'
 
 # Use ActiveStorage variant
-gem 'image_processing', '2.3.0'
+gem 'image_processing', '2.3.1'
 gem "mini_magick", "~> 5.4" # Used by image_processing
 
 # Reduces boot times through caching; required in config/boot.rb
@@ -90,7 +90,7 @@ gem 'http_accept_language'
 gem 'rails-i18n'
 gem 'thor'
 gem 'websocket-extensions', '>= 0.1.5'
-gem "twilio-ruby", "7.13.1"
+gem "twilio-ruby", "7.14.0"
 gem 'mailgun-ruby'
 gem 'devise_invitable'
 gem 'cancancan'
@@ -201,8 +201,8 @@ gem "pundit", "~> 2.5"
 
 gem "openssl", ">= 3.3.1"
 
-gem "aws-sdk-core", "3.272.0"
+gem "aws-sdk-core", "3.275.0"
 
-gem "aws-sdk-bedrockruntime", "~> 1.98"
+gem "aws-sdk-bedrockruntime", "~> 1.99"
 
 gem 'oauth2', '>= 2.0.22'
