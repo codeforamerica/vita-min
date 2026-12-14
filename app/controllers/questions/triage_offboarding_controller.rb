@@ -12,7 +12,7 @@ module Questions
     end
 
     def self.show?(intake)
-      intake.triage_vita_income_ineligible_yes? && (intake.triage_income_level_over_95000? || intake.triage_income_level_over_89000?)
+      intake.triage_vita_income_ineligible_yes? && intake.triage_income_level_over_95000?
     end
 
     def next_path

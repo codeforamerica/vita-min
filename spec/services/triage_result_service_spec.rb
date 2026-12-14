@@ -293,98 +293,92 @@ RSpec.describe TriageResultService do
         end
       end
 
-      %w[26001_to_70244 26001_to_69000].each do |income_level|
-        context "with income level #{income_level} (VITA range)" do
+      context "with income between $1 and $70,244" do
+        before do
+          intake.triage_income_level = "26001_to_70244"
+        end
+
+        context "when VITA income scenarios are ineligible" do
           before do
-            intake.triage_income_level = income_level
+            intake.triage_vita_income_ineligible = "yes"
           end
 
-          context "when VITA income scenarios are ineligible" do
-            before do
-              intake.triage_vita_income_ineligible = "yes"
-            end
+          it "routes to DIY" do
+            expect(route).to eq(diy_path)
+          end
+        end
 
-            it "routes to DIY" do
-              expect(route).to eq(diy_path)
-            end
+        context "when the client prefers DIY" do
+          before do
+            intake.service_preference = "diy"
           end
 
-          context "when the client prefers DIY" do
-            before do
-              intake.service_preference = "diy"
-            end
+          it "routes to DIY" do
+            expect(route).to eq(diy_path)
+          end
+        end
 
-            it "routes to DIY" do
-              expect(route).to eq(diy_path)
-            end
+        context "when neither DIY condition applies" do
+          before do
+            intake.triage_vita_income_ineligible = "no"
+            intake.service_preference = "virtual_vita"
           end
 
-          context "when neither DIY condition applies" do
-            before do
-              intake.triage_vita_income_ineligible = "no"
-              intake.service_preference = "virtual_vita"
-            end
-
-            it "routes to GYR" do
-              expect(route).to eq(gyr_path)
-            end
+          it "routes to GYR" do
+            expect(route).to eq(gyr_path)
           end
         end
       end
 
-      %w[70245_to_95000 69001_to_89000].each do |income_level|
-        context "with income level #{income_level} (DIY range)" do
+      context "with income between $70,245 and $95,000" do
+        before do
+          intake.triage_income_level = "70245_to_95000"
+        end
+
+        context "when VITA income scenarios are ineligible" do
           before do
-            intake.triage_income_level = income_level
+            intake.triage_vita_income_ineligible = "yes"
           end
 
-          context "when VITA income scenarios are ineligible" do
-            before do
-              intake.triage_vita_income_ineligible = "yes"
-            end
+          it "routes to DIY" do
+            expect(route).to eq(diy_path)
+          end
+        end
 
-            it "routes to DIY" do
-              expect(route).to eq(diy_path)
-            end
+        context "when no DIY condition applies" do
+          before do
+            intake.triage_vita_income_ineligible = "no"
+            intake.service_preference = "virtual_vita"
           end
 
-          context "when no DIY condition applies" do
-            before do
-              intake.triage_vita_income_ineligible = "no"
-              intake.service_preference = "virtual_vita"
-            end
-
-            it "routes to GYR" do
-              expect(route).to eq(gyr_path)
-            end
+          it "routes to GYR" do
+            expect(route).to eq(gyr_path)
           end
         end
       end
 
-      %w[over_95000 over_89000].each do |income_level|
-        context "with income level #{income_level}" do
+      context "with income over $95,000" do
+        before do
+          intake.triage_income_level = "over_95000"
+        end
+
+        context "when VITA income scenarios are ineligible" do
           before do
-            intake.triage_income_level = income_level
+            intake.triage_vita_income_ineligible = "yes"
           end
 
-          context "when VITA income scenarios are ineligible" do
-            before do
-              intake.triage_vita_income_ineligible = "yes"
-            end
+          it "routes to offboarding" do
+            expect(route).to eq(offboarding_path)
+          end
+        end
 
-            it "routes to offboarding" do
-              expect(route).to eq(offboarding_path)
-            end
+        context "when VITA income scenarios are not ineligible" do
+          before do
+            intake.triage_vita_income_ineligible = "no"
           end
 
-          context "when VITA income scenarios are not ineligible" do
-            before do
-              intake.triage_vita_income_ineligible = "no"
-            end
-
-            it "routes to GYR" do
-              expect(route).to eq(gyr_path)
-            end
+          it "routes to GYR" do
+            expect(route).to eq(gyr_path)
           end
         end
       end
