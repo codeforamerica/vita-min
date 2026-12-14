@@ -71,6 +71,7 @@ module DocumentTypes
 
   ALL_TYPES = IDENTITY_TYPES + SECONDARY_IDENTITY_TYPES + OTHER_TYPES
 
+  # what clients see under "Other Docs". Only the portal's documents page uses it.
   # Types listed under "Other Docs" in the client portal. Types left out here (e.g. Form 8879,
   # 13614-C, consent forms) are not shown to clients.
   PORTAL_OTHER_DOCS_TYPES = [
