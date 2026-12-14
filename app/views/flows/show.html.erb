@@ -2,6 +2,8 @@
   <h1><%= @page_title %></h1>
 
   <div class="flow-explorer-header-links">
+    <%= link_to "Session toggles", session_toggles_path, target: "_blank", class: "toolbar__item text--small" %>
+    <%= link_to "Flipper flags", @flipper_url, target: "_blank", class: "toolbar__item text--small" %>
     <% if I18n.locale != :en %>
       <%= link_to_english(class: "toolbar__item text--small") %>
     <% end %>
@@ -10,6 +12,19 @@
     <% end %>
   </div>
 </div>
+
+<% unless @season_open %>
+  <div class="notice--warning flow-explorer-season-banner" role="alert">
+    <p class="spacing-below-10">
+      <strong>Heads up: this flow's season is <%= app_time < @season_start ? "not open yet" : "closed" %>.</strong>
+      The app time is <%= app_time.in_time_zone("America/Los_Angeles").strftime('%b %-d, %Y %-I:%M %p %Z') %>, so some pages may redirect away from the flow.
+    </p>
+    <%= button_to "Jump to start of season (#{@season_start.strftime('%b %-d, %Y')})",
+                  jump_to_season_start_flow_path(id: params[:id]),
+                  method: :post,
+                  class: "button button--small button--primary spacing-below-0" %>
+  </div>
+<% end %>
 
 <% if @flow_params.form %>
   <div class="reveal">
