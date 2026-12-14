@@ -3296,7 +3296,7 @@ __metadata:
     stickybits: "npm:^3.7.9"
     style-loader: "npm:^4.0.0"
     terser-webpack-plugin: "npm:^5"
-    trix: "npm:^2.1.19"
+    trix: "npm:^2.1.20"
     turbolinks: "npm:^5.2.0"
     webpack: "npm:^5"
     webpack-assets-manifest: "npm:^6"
@@ -8057,12 +8057,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"trix@npm:^2.1.19":
-  version: 2.1.19
-  resolution: "trix@npm:2.1.19"
+"trix@npm:^2.1.20":
+  version: 2.1.20
+  resolution: "trix@npm:2.1.20"
   dependencies:
     dompurify: "npm:^3.2.5"
-  checksum: 10c0/296a8c6490e3c9b1c1ed3c3ac9a50b1f0dbf898df609c1dea518298ebf5437a174c134610e4e42a2680f6b878f145cc5858fb715a5684b75d9ff04d36e2acd6c
+  checksum: 10c0/a1746210a1323ec38a5dfa065a660ca5abc1e7e9c1934c9998eb651a829a7e74cc36110b1076b61659ed0a48fbc13c96016d810753cfda2bde7f8461e7ba3648
   languageName: node
   linkType: hard
 

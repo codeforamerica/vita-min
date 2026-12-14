@@ -14,7 +14,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     Ascii85 (2.0.1)
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.20)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -236,9 +236,9 @@ GEM
     devise-i18n (1.16.1)
       devise (>= 5.0.0)
       rails-i18n
-    devise_invitable (3.1.0)
-      actionmailer (>= 7.0)
-      devise (>= 5.0)
+    devise_invitable (2.0.9)
+      actionmailer (>= 5.0)
+      devise (>= 4.6)
     diff-lcs (1.6.2)
     docile (1.4.0)
     dogapi (1.45.0)
@@ -392,7 +392,7 @@ GEM
     matrix (0.4.3)
     memory_profiler (1.1.0)
     method_source (1.1.0)
-    mini_magick (5.4.0)
+    mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
@@ -759,8 +759,8 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    valid_email2 (4.0.6)
-      activemodel (>= 3.2)
+    valid_email2 (8.1.0)
+      activemodel (>= 6.0)
       mail (~> 2.5)
     version_gem (1.1.17)
     warden (1.2.9)
@@ -907,7 +907,7 @@ DEPENDENCIES
   twilio-ruby (= 7.13.1)
   tzinfo-data
   useragent
-  valid_email2 (~> 4.0.6)
+  valid_email2 (~> 8.1.0)
   web-console (>= 3.3.0)
   webmock
   websocket-extensions (>= 0.1.5)
