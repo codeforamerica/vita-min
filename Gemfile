@@ -162,6 +162,9 @@ group :development, :test do
   gem 'rubocop', '~> 1.93.0', require: false
   gem 'rubocop-performance', '~> 1.27.0', require: false
   gem 'rubocop-rspec', '~> 3.11.0', require: false
+  gem 'rubocop-capybara', '~> 3.1.0', require: false
+  gem 'rubocop-factory_bot', '~> 2.28.0', require: false
+  gem 'rubocop-rspec_rails', '~> 2.33.0', require: false
   gem 'i18n-tasks', require: false
   gem 'easy_translate'
   gem 'bundle-audit'
