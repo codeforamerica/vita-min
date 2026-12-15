@@ -269,6 +269,16 @@ es:
         invalid_format: Solo se aceptan letras, números, guiones y apóstrofos, y el nombre debe tener menos de 16 caracteres.
       hoh_qualifying_person_name:
         blank: Por favor, revisa tus respuestas sobre cuántos meses viviste con estos dependientes. Según tu declaración federal, viviste en un hogar con al menos uno de estos dependientes durante al menos la mitad del año.
+      hub:
+        invitations:
+          email:
+            blank: Por favor, ingrese un correo electrónico para continuar
+          name:
+            blank: Por favor, ingrese un nombre para continuar
+          organization:
+            blank: Por favor, seleccione una organización para continuar
+          site:
+            blank: Por favor, seleccione un sitio para continuar
       intake_site:
         inclusion: Por favor, seleccione un sitio de admisión.
       job_count:
