@@ -51,7 +51,6 @@ gem 'rack', '>= 3.2.6'
 gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 gem 'puma', '>= 7.2.1'
 gem 'sass-rails', '~> 6.0'
-gem 'cfa-styleguide', '0.17.1', git: 'https://github.com/codeforamerica/honeycrisp-gem', branch: 'main', ref: '40a4356dd217dacfba82a7b92010111999954c91'
 gem 'nokogiri', '>= 1.19.3'
 gem 'airrecord'
 
@@ -132,6 +131,8 @@ gem "csv", "~> 3.3"
 gem "ostruct", "~> 0.6.3"
 gem "rexml", ">= 3.4.2"
 gem 'useragent'
+gem 'autoprefixer-rails'
+gem 'bourbon'
 
 # Use Flipper for feature flagging
 gem 'flipper'
