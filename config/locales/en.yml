@@ -767,6 +767,14 @@ en:
     04_we_re_here_to_help: We’re here to help,
     file_myself_guide_and_video_tutorials: File Myself Guide and Video Tutorials
     subject: We’re here to help you file your taxes with File Myself!
+  honeycrisp:
+    day: Day
+    month: Month
+    optional: Optional
+    range_lower: Lower amount
+    range_upper: Upper amount
+    to: to
+    year: Year
   hub:
     archived_client_warning: This is a ticket from product year %{year}. This information is archived and should only be used for reference.
     assigned_clients:
