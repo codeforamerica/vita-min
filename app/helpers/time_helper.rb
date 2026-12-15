@@ -43,9 +43,6 @@ module TimeHelper
   def business_days_ago(time)
     return unless time
 
-    converted_time = Date.parse(time.utc.to_s)
-    converted_now = Date.parse(DateTime.now.utc.to_s)
-
-    converted_time.business_days_until(converted_now)
+    SLABusinessDays.between(time, DateTime.now)
   end
 end
