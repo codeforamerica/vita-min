@@ -37,6 +37,9 @@ class Triage < ApplicationRecord
     "1_to_69000" => 2,
     "69001_to_89000" => 3,
     "over_89000" => 4,
+    "1_to_70244" => 5,
+    "70245_to_95000" => 6,
+    "over_95000" => 7,
   }, prefix: :income_level
   enum :id_type, { unfilled: 0, have_id: 1, know_number: 2, need_itin_help: 3 }, prefix: :id_type
   enum :doc_type, { unfilled: 0, all_copies: 1, some_copies: 2, need_help: 3, does_not_apply: 4 }, prefix: :doc_type
