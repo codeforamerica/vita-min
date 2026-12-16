@@ -1,10 +1,10 @@
-# This is the configuration used to check the rubocop source code.
-
 inherit_from: .rubocop_todo.yml
-require:
-  - rubocop/cop/internal_affairs
+plugins:
   - rubocop-performance
   - rubocop-rspec
+  - rubocop-capybara
+  - rubocop-factory_bot
+  - rubocop-rspec_rails
 
 AllCops:
   NewCops: enable
@@ -14,7 +14,7 @@ AllCops:
     - 'spec/fixtures/**/*'
     - 'tmp/**/*'
     - '.git/**/*'
-  TargetRubyVersion: 3.2.1
+    - 'node_modules/**/*'
 
 Layout/LineLength:
   Enabled: false
