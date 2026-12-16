@@ -159,8 +159,8 @@ RSpec.describe TriageResultService do
           expect(route).to eq(simple_file_url)
         end
 
-        it "is ineligible in the $26,001 to 69,000 range" do
-          intake.triage_income_level = "26001_to_69000"
+        it "is ineligible in the $26,001 to 70,244 range" do
+          intake.triage_income_level = "26001_to_70244"
 
           expect(route).to eq(gyr_path)
         end
@@ -293,9 +293,9 @@ RSpec.describe TriageResultService do
         end
       end
 
-      context "with income between $1 and $69,000" do
+      context "with income between $1 and $70,244" do
         before do
-          intake.triage_income_level = "26001_to_69000"
+          intake.triage_income_level = "26001_to_70244"
         end
 
         context "when VITA income scenarios are ineligible" do
@@ -330,9 +330,9 @@ RSpec.describe TriageResultService do
         end
       end
 
-      context "with income between $69,001 and $89,000" do
+      context "with income between $70,245 and $95,000" do
         before do
-          intake.triage_income_level = "69001_to_89000"
+          intake.triage_income_level = "70245_to_95000"
         end
 
         context "when VITA income scenarios are ineligible" do
@@ -357,9 +357,9 @@ RSpec.describe TriageResultService do
         end
       end
 
-      context "with income over $89,000" do
+      context "with income over $95,000" do
         before do
-          intake.triage_income_level = "over_89000"
+          intake.triage_income_level = "over_95000"
         end
 
         context "when VITA income scenarios are ineligible" do

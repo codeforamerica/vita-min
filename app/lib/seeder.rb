@@ -118,7 +118,7 @@ class Seeder
     state_site_parent = VitaPartner.find_or_create_by!(name: "Test State Site Parent Org", type: Organization::TYPE)
     state_site_parent.update!(capacity_limit: nil)
     state_site = VitaPartner.find_or_create_by!(name: "Test State Site", type: Site::TYPE, parent_organization: state_site_parent)
-    state_site_target = StateRoutingTarget.find_or_create_by!(target: state_site, state_abbreviation: "TX")
+    state_site_target = StateRoutingTarget.find_or_create_by!(target: state_site_parent, state_abbreviation: "TX")
     StateRoutingFraction.find_or_create_by!(vita_partner: state_site, state_routing_target: state_site_target).update!(routing_fraction: 1.0)
 
     strong_shared_password = "vitavitavitavita"
@@ -318,6 +318,124 @@ class Seeder
         { year: 2024, assigned_user: user, current_state: "intake_ready" },
       ]
     )
+
+    ## TAMMY TOMATO
+    ## a single-year client auto-advanced to Ready for review
+    intake = find_or_create_intake_and_client(
+      Intake::GyrIntake,
+      primary_first_name: "Tammy Tomato",
+      primary_last_name: "Tomato",
+      state_of_residence: "American Samoa",
+      sms_phone_number: "+14155551212",
+      email_address: "tammy_tomato@example.test",
+      primary_last_four_ssn: "3333",
+      primary_consented_to_service: "yes",
+      sms_notification_opt_in: :yes,
+      email_notification_opt_in: :yes,
+      bank_name: "Breadloaf Credit Union",
+      bank_routing_number: "011234567",
+      bank_account_number: "87654321",
+      bank_account_type: "checking",
+      client_attributes: {
+        vita_partner: first_org
+      },
+      tax_return_attributes: [
+        { year: 2025, assigned_user: user, current_state: "intake_ready",
+          auto_advanced: true }
+      ]
+    )
+    client = intake.client
+    tammy_photo_id = Document.find_or_initialize_by(
+      display_name: "Tammy's driver's license",
+      document_type: DocumentTypes::Identity.key,
+      client: client,
+      intake: intake)
+    attach_upload_to_document(tammy_photo_id, fixture_filename: 'picture_id.jpg')
+    tammy_ssn = Document.find_or_initialize_by(
+      display_name: "Tammy's SSN card",
+      document_type: DocumentTypes::SsnItin.key,
+      client: client,
+      intake: intake)
+    attach_upload_to_document(tammy_ssn, fixture_filename: 'social-security-card-example.gif')
+
+    ## COURTNEY CAULIFLOWER
+    ## a client with one Needs review document and one missing document
+    intake = find_or_create_intake_and_client(
+      Intake::GyrIntake,
+      primary_first_name: "Courtney Cauliflower",
+      primary_last_name: "Cauliflower",
+      state_of_residence: "Puerto Rico",
+      sms_phone_number: "+14155551212",
+      email_address: "courtney_cauliflower@example.test",
+      primary_last_four_ssn: "3333",
+      primary_consented_to_service: "yes",
+      sms_notification_opt_in: :yes,
+      email_notification_opt_in: :yes,
+      bank_name: "Breadloaf Credit Union",
+      bank_routing_number: "011234567",
+      bank_account_number: "87654321",
+      bank_account_type: "checking",
+      client_attributes: {
+        vita_partner: first_org
+      },
+      tax_return_attributes: [
+        { year: 2025, assigned_user: user, current_state: "intake_needs_doc_help" } ]
+    )
+    client = intake.client
+    courtney_doc_needs_review = Document.find_or_initialize_by(
+      display_name: "Courney's ID",
+      document_type: DocumentTypes::Identity.key,
+      client: client,
+      intake: intake)
+    attach_upload_to_document(courtney_doc_needs_review, pass_screener: false, fixture_filename: 'irs-w-7-blank.pdf',
+      assessment_explanation: 'This appears to be a W-7 form as opposed to a photo ID.')
+    intake.update!(had_gambling_income: 'yes') # Recommend W-2G
+    intake.update!(had_retirement_income: 'yes') # Require 1099-R
+    # Regarding Missing doc: assumption is that work done
+    # under GYR1-1370 will cause a Missing Document placeholder
+    # row to appear in the Documents tab for 1099-R
+
+    ## ISABELLA RUTABAGA
+    ## a multi-year client
+    intake = find_or_create_intake_and_client(
+      Intake::GyrIntake,
+      primary_first_name: "Isabella Rutabaga",
+      primary_last_name: "Rutabaga",
+      sms_phone_number: "+14155551212",
+      email_address: "isabella_rutabaga@example.test",
+      state_of_residence: "Guam",
+      primary_last_four_ssn: "3333",
+      primary_consented_to_service: "yes",
+      sms_notification_opt_in: :yes,
+      email_notification_opt_in: :yes,
+      bank_name: "Self-help United",
+      bank_routing_number: "011234567",
+      bank_account_number: "87654321",
+      bank_account_type: "checking",
+      client_attributes: {
+        vita_partner: first_org
+      },
+      tax_return_attributes: [
+        { year: 2024, assigned_user: user, current_state: "intake_ready" },
+        { year: 2025, assigned_user: user, current_state: "intake_ready" }
+      ]
+    )
+    client = intake.client
+    isa_2024_doc = Document.find_or_initialize_by(
+      display_name: "Grant money (1099-G)",
+      document_type: DocumentTypes::Form1099G.key,
+      client: client,
+      intake: intake,
+      tax_return: client.tax_returns.order(:year)[0]
+    )
+    attach_upload_to_document(isa_2024_doc, fixture_filename: 'irs-form-1099-g-blank.pdf')
+    isa_2025_doc = Document.find_or_initialize_by(
+      display_name: "Grad school tuition (1098-T)",
+      document_type: DocumentTypes::Form1098T.key,
+      client: client,
+      intake: intake,
+      tax_return: client.tax_returns.order(:year)[1])
+    attach_upload_to_document(isa_2025_doc, fixture_filename: 'irs-form-1098-t-blank.pdf')
 
     recently_contacted_intake = find_or_create_intake_and_client(
       Intake::GyrIntake,
@@ -767,8 +885,9 @@ class Seeder
     unless intake.tax_returns.present?
       tax_return_attributes.each do |tax_year_attributes|
         status = tax_year_attributes.delete(:current_state) || "intake_ready"
+        auto_advanced = tax_year_attributes.delete(:auto_advanced) || false
         tax_return = intake.client.tax_returns.create(tax_year_attributes)
-        tax_return.transition_to!(status)
+        tax_return.transition_to!(status, {auto_advanced: auto_advanced})
       end
     end
 
@@ -789,21 +908,33 @@ class Seeder
     intake
   end
 
-  def attach_upload_to_document(document, pass_screener: true)
+  def attach_upload_to_document(document, pass_screener: true, fixture_filename: 'document_bundle.pdf',
+                                assessment_explanation: nil)
     document.upload.attach(
-      io: File.open(Rails.root.join("spec", "fixtures", "files", "document_bundle.pdf")),
-      filename: "document_bundle.pdf"
+      io: File.open(Rails.root.join("spec", "fixtures", "files", fixture_filename)),
+      filename: fixture_filename
     ) unless document.upload.present?
     document.save
 
     # DocScreenerJob.perform_later(document.id)
-    add_fake_doc_assessment(document, pass: pass_screener) unless document.assessments.present?
+    add_fake_doc_assessment(document, pass: pass_screener,
+                            explanation: assessment_explanation) unless document.assessments.present?
   end
 
-  def add_fake_doc_assessment(doc, pass: true)
+  def add_fake_doc_assessment(doc, pass: true, explanation: nil)
+    if not explanation
+      explanation = "This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}."
+    end
     matches_doc_type_verdict = pass ? "pass" : "fail"
     suggested_document_type = pass ? doc.document_type : nil
-    document_quality_issues = pass ? ["N/A"] : ["other"]
+    document_quality_issues = pass ? [] : ["other"]
+    result_json = {
+      "matches_doc_type_verdict" => matches_doc_type_verdict,
+      "suggested_document_type" => suggested_document_type,
+      "document_quality_issues" => document_quality_issues,
+      "explanation" => explanation,
+      "confidence" => 0.95
+    }
 
     DocAssessment.create!(
       document_id: doc.id,
@@ -813,16 +944,10 @@ class Seeder
       status: "complete",
       raw_response_json: { "id" => "msg_bdrk_idxxxxxx", "role" => "assistant", "type" => "message", "model" => "claude-haiku-4-5-20251001",
                            "usage" => { "input_tokens" => 17728, "output_tokens" => 90, "cache_creation" => { "ephemeral_1h_input_tokens" => 0, "ephemeral_5m_input_tokens" => 0 }, "cache_read_input_tokens" => 0, "cache_creation_input_tokens" => 0 },
-                           "content" => [{ "text" => "```json\n{\n  \"matches_doc_type_verdict\": \"#{matches_doc_type_verdict}\",\n  \"suggested_document_type\": #{suggested_document_type.to_json},\n  \"document_quality_issues\": #{document_quality_issues.to_json},\n  \"explanation\": \"This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}.\",\n  \"confidence\": 0.99\n}\n```", "type" => "text" }],
+                           "content" => [{ "text" => result_json.to_json, "type" => "text" }],
                            "stop_reason" => "end_turn",
                            "stop_sequence" => nil },
-      result_json: {
-        "matches_doc_type_verdict" => matches_doc_type_verdict,
-        "suggested_document_type" => suggested_document_type,
-        "document_quality_issues" => document_quality_issues,
-        "confidence" => 0.99,
-        "explanation" => "This Form W-2 (Wage and Tax Statement) doc is #{pass ? 'valid' : 'invalid'}."
-      }
+      result_json: result_json
     )
   end
 

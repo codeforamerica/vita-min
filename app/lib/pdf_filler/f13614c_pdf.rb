@@ -2,6 +2,7 @@ module PdfFiller
   class F13614cPdf
     include PdfHelper
 
+
     GATES = {
       ever_owned_home: [
         :sold_a_home,
@@ -42,7 +43,7 @@ module PdfFiller
     }
 
     def source_pdf_name
-      "f13614c-TY2025"
+      "f13614c-TY2026"
     end
 
     def document_type
@@ -205,22 +206,21 @@ module PdfFiller
         # Schedule C: Self-employment
         "form1[0].page2[0].incomeIncluded[0].scheduleC[0]" => yes_no_unfilled_to_checkbox(@intake.cv_schedule_c_cb),
 
-        "form1[0].page2[0].incomeIncluded[0].form1099MISC[0]" => yes_no_unfilled_to_checkbox(@intake.cv_1099misc_cb),
-        "form1[0].page2[0].incomeIncluded[0].form1099MISCNumber[0]" => @intake.cv_1099misc_count,
-
         "form1[0].page2[0].incomeIncluded[0].form1099NEC[0]" => yes_no_unfilled_to_checkbox(@intake.cv_1099nec_cb),
         "form1[0].page2[0].incomeIncluded[0].form1099NECNumber[0]" => @intake.cv_1099nec_count,
 
         "form1[0].page2[0].incomeIncluded[0].form1099K[0]" => yes_no_unfilled_to_checkbox(@intake.cv_1099k_cb),
         "form1[0].page2[0].incomeIncluded[0].form1099KNumber[0]" => @intake.cv_1099k_count,
 
-        "form1[0].page2[0].incomeIncluded[0].otherInomceReported[0]" => yes_no_unfilled_to_checkbox(@intake.cv_other_income_reported_elsewhere_cb),
-
         "form1[0].page2[0].incomeIncluded[0].scheduleCExpenses[0]" => yes_no_unfilled_to_checkbox(@intake.cv_schedule_c_expenses_cb),
         "form1[0].page2[0].incomeIncluded[0].scheduleCExpensesAmount[0]" => @intake.cv_schedule_c_expenses_amt,
 
-        # Other income
-        "form1[0].page2[0].incomeIncluded[0].otherIncome[0].otherIncome[0]" => yes_no_unfilled_to_checkbox(@intake.cv_other_income_cb),
+        # Other income. "1099-MISC #" and "Other income reported elsewhere" were removed from
+        # the TY2026 form; both now tick this box instead (no replacement count field exists).
+        "form1[0].page2[0].incomeIncluded[0].otherIncome[0].otherIncome[0]" =>
+          yes_no_unfilled_to_checkbox(@intake.cv_other_income_cb) ||
+          yes_no_unfilled_to_checkbox(@intake.cv_1099misc_cb) ||
+          yes_no_unfilled_to_checkbox(@intake.cv_other_income_reported_elsewhere_cb),
       )
 
       # Notes/Comments including other income types
@@ -247,7 +247,6 @@ module PdfFiller
           "form1[0].page3[0].followingHappenDuring[0].sellAHome[0]" => @intake.sold_a_home_yes?,
           "form1[0].page3[0].followingHappenDuring[0].healthSavingsAccount[0]" => @intake.had_hsa_yes?,
           "form1[0].page3[0].followingHappenDuring[0].purchaseMarketplaceInsurance[0]" => @intake.bought_marketplace_health_insurance_yes?,
-          "form1[0].page3[0].followingHappenDuring[0].energyEfficientItems[0].energyEfficientItems[0]" => @intake.bought_energy_efficient_items_yes?,
           "form1[0].page3[0].followingHappenDuring[0].forgaveByLender[0].forgaveByLender[0]" => @intake.had_debt_forgiven_yes?,
           "form1[0].page3[0].followingHappenDuring[0].lossRelatedDisaster[0]" => @intake.had_disaster_loss_yes?,
           "form1[0].page3[0].followingHappenDuring[0].otherPurchase[0]" => @intake.new_vehicle_purchased_yes?,
@@ -278,15 +277,15 @@ module PdfFiller
 
           # page 3 rhs section 3 of 3
           'form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]' => bool_checkbox(@intake.cv_taxable_scholarship_income_cb_yes?),
-          'form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]' => bool_checkbox(@intake.vin_number.present?),
-          'form1[0].page3[0].informationToReport[0].vinNumber[0].vinNumber[0]' => @intake.vin_number,
+          # "VIN #" checkbox was reused as "1098-VLI" on the TY2026 form; leave it blank
+          # until that's addressed in a future ticket. The VIN write-in field was removed
+          # entirely; any VIN entered is folded into the page 3 notes/comments instead.
           'form1[0].page3[0].informationToReport[0].form1098T[0]' => bool_checkbox(@intake.cv_1098t_cb_yes?),
           'form1[0].page3[0].informationToReport[0].educationCreditTuition[0]' => bool_checkbox(@intake.cv_edu_credit_or_tuition_deduction_cb_yes?),
           'form1[0].page3[0].informationToReport[0].saleOfHome[0]' => bool_checkbox(@intake.cv_1099s_cb_yes?),
           'form1[0].page3[0].informationToReport[0].hsaContributions[0]' => bool_checkbox(@intake.cv_hsa_contrib_cb_yes?),
           'form1[0].page3[0].informationToReport[0].hsaDistributions[0]' => bool_checkbox(@intake.cv_hsa_distrib_cb_yes?),
           'form1[0].page3[0].informationToReport[0].form1095A[0]' => bool_checkbox(@intake.cv_1095a_cb_yes?),
-          'form1[0].page3[0].informationToReport[0].efficientHomeImprovement[0].efficientHomeImprovement[0]' => bool_checkbox(@intake.cv_energy_efficient_home_improv_credit_cb_yes?),
           'form1[0].page3[0].informationToReport[0].form1099C[0]' => bool_checkbox(@intake.cv_1099c_cb_yes?),
           'form1[0].page3[0].informationToReport[0].form1099A[0]' => bool_checkbox(@intake.cv_1099a_cb_yes?),
           'form1[0].page3[0].informationToReport[0].disasterReliefImpacts[0]' => bool_checkbox(@intake.cv_disaster_relief_impacts_return_cb_yes?),
@@ -300,7 +299,7 @@ module PdfFiller
           'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].lastYearsRefund[0]' => bool_checkbox(@intake.cv_last_years_refund_applied_to_this_yr_cb_yes?),
           'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].refundAmount[0]' => @intake.cv_last_years_refund_applied_to_this_yr_amt.to_s,
           'form1[0].page3[0].informationToReport[0].lastReturnAvailable[0]' => bool_checkbox(@intake.cv_last_years_return_available_cb_yes?),
-          'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => @intake.cv_14c_page_3_notes_part_3,
+          'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => page_3_notes_including_vin,
       )
 
       answers.merge!(
@@ -321,23 +320,6 @@ module PdfFiller
       # end - ty2024 page 5
 
       answers
-    end
-
-    def vita_consent_to_disclose_info
-      # aka form 15080 on page 4 info
-      return {} unless @intake.primary_consented_to_service_at.present?
-
-      data = {
-        "form1[0].page6[0].primaryTaxpayer[0]" => @intake.primary.first_and_last_name,
-        "form1[0].page6[0].primaryDateSigned[0]" => strftime_date(@intake.primary_consented_to_service_at),
-      }
-      if @intake.spouse_consented_to_service_at.present?
-        data.merge!(
-          "form1[0].page6[0].secondaryTaxpayer[0]" => @intake.spouse.first_and_last_name,
-          "form1[0].page6[0].secondaryDateSigned[0]" => strftime_date(@intake.spouse_consented_to_service_at),
-          )
-      end
-      data
     end
 
     def you_and_spouse_info
@@ -366,10 +348,10 @@ module PdfFiller
             "form1[0].page1[0].youSpouseWereIn[0].column2[0].holdDigitalAssets[0].digitalAssetsSpouse[0]" => @intake.spouse_owned_or_held_any_digital_currencies_yes?,
             "form1[0].page1[0].youSpouseWereIn[0].column2[0].holdDigitalAssets[0].digitalAssetsNo[0]" => @intake.primary_owned_or_held_any_digital_currencies_no? && !@intake.spouse_owned_or_held_any_digital_currencies_yes?,
           },
-          with_prefix("form1[0].page1[0].liveWorkStates[0]") do
+          with_prefix("form1[0].page1[0].liveTwoStates[0]") do
             {
-              "liveWorkYes[0]" => @intake.multiple_states_yes?,
-              "liveWorkNo[0]" => @intake.multiple_states_no?,
+              "twoStatesYes[0]" => @intake.multiple_states_yes?,
+              "twoStatesNo[0]" => @intake.multiple_states_no?,
             }
           end,
           with_prefix("form1[0].page1[0].youSpouseWereIn[0].column1[0].usCitizen[0]") do
@@ -416,23 +398,37 @@ module PdfFiller
           end,
           with_prefix("form1[0].page1[0].dueARefund[0]") do
             {
-              'refundOther[0]' => @intake.refund_other_cb_yes?,
+              # "Check by mail" was removed from the TY2026 form; checking it now ticks "Other".
+              'refundOther[0]' => @intake.refund_other_cb_yes? || @intake.refund_check_by_mail_yes?,
               "refundDirectDeposit[0]" => @intake.refund_direct_deposit_yes?,
-              "refundCheckMail[0]" => @intake.refund_check_by_mail_yes?,
               "refundSplitAccounts[0]" => @intake.savings_split_refund_yes?,
             }
           end,
           with_prefix("form1[0].page1[0].haveBlanceDue[0]") do
             {
               "blanceBankAccount[0]" => @intake.balance_pay_from_bank_yes?,
-              "blanceMailPayment[0]" => @intake.balance_pay_from_bank_no?,
-              "blanceInstallmentAgreement[0]" => @intake.payment_in_installments_yes?
+              # "Mail payment to IRS" was reused as "Other" on the TY2026 form;
+              # "Direct Pay" and "Installment agreement" boxes were removed entirely.
+              "blanceMailPayment[0]" => @intake.balance_pay_from_bank_no? || @intake.payment_in_installments_yes?,
             }
           end
         )
       )
 
-      hash['form1[0].page1[0].dueARefund[0].refundOtherExplain[0]'] = @intake.refund_other
+      # Keep any "Other" explanation already entered; only fall back to the
+      # check-by-mail placeholder when no "Other" text was actually entered.
+      hash['form1[0].page1[0].dueARefund[0].refundOtherExplain[0]'] = if @intake.refund_other.present?
+        @intake.refund_other
+      elsif @intake.refund_check_by_mail_yes?
+        I18n.t("pdf_filler.f13614c.check_by_mail_explanation")
+      end
+
+      # Fill in copy for any selection other than bank account
+      hash['form1[0].page1[0].haveBlanceDue[0].TextField1[0]'] = if @intake.payment_in_installments_yes?
+        I18n.t("pdf_filler.f13614c.installment_agreement_explanation")
+      elsif @intake.balance_pay_from_bank_no?
+        I18n.t("pdf_filler.f13614c.mail_payment_explanation")
+      end
 
       hash
     end
@@ -618,6 +614,16 @@ module PdfFiller
         "Other money received during the year includes: #{@intake.other_income_types} \n---\n" + (@intake.cv_p2_notes_comments || "")
       else
         @intake.cv_p2_notes_comments
+      end
+    end
+
+    # The VIN # write-in field was removed from the TY2026 form; fold any VIN entered
+    # into these notes instead so it isn't lost (ticket: TY2026 13614-C field mapping).
+    def page_3_notes_including_vin
+      if @intake.vin_number.present?
+        "VIN #: #{@intake.vin_number} \n---\n" + (@intake.cv_14c_page_3_notes_part_3 || "")
+      else
+        @intake.cv_14c_page_3_notes_part_3
       end
     end
 

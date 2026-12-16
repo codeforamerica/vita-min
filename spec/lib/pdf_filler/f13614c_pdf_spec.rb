@@ -314,18 +314,16 @@ RSpec.describe PdfFiller::F13614cPdf do
         expect(result).to include(
                             "form1[0].page1[0].anyoneElseClaim[0].otherClaimNo[0]" => "1",
                             "form1[0].page1[0].anyoneElseClaim[0].otherClaimYes[0]" => "",
-                            "form1[0].page1[0].dueARefund[0].refundCheckMail[0]" => "Off",
                             "form1[0].page1[0].dueARefund[0].refundDirectDeposit[0]" => "1",
                             "form1[0].page1[0].dueARefund[0].refundOtherExplain[0]" => "",
                             "form1[0].page1[0].dueARefund[0].refundOther[0]" => "Off",
                             "form1[0].page1[0].dueARefund[0].refundSplitAccounts[0]" => "Off",
                             "form1[0].page1[0].haveBlanceDue[0].blanceBankAccount[0]" => "Off",
-                            "form1[0].page1[0].haveBlanceDue[0].blanceDirectPay[0]" => "Off",
-                            "form1[0].page1[0].haveBlanceDue[0].blanceInstallmentAgreement[0]" => "Off",
                             "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "1",
+                            "form1[0].page1[0].haveBlanceDue[0].TextField1[0]" => I18n.t("pdf_filler.f13614c.mail_payment_explanation"),
                             "form1[0].page1[0].hyperlink[0]" => nil,
-                            "form1[0].page1[0].liveWorkStates[0].liveWorkNo[0]" => "Off",
-                            "form1[0].page1[0].liveWorkStates[0].liveWorkYes[0]" => "1",
+                            "form1[0].page1[0].liveTwoStates[0].twoStatesNo[0]" => "Off",
+                            "form1[0].page1[0].liveTwoStates[0].twoStatesYes[0]" => "1",
                             "form1[0].page1[0].mailingAddress[0]" => "789 Garden Green Ln",
                             "form1[0].page1[0].mailingCity[0]" => "Gardenia",
                             "form1[0].page1[0].mailingState[0]" => "NJ",
@@ -466,8 +464,6 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page2[0].incomeIncluded[0].form1099INTDIV[0].form1099INT[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].form1099KNumber[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].form1099K[0]" => "",
-                            "form1[0].page2[0].incomeIncluded[0].form1099MISCNumber[0]" => "",
-                            "form1[0].page2[0].incomeIncluded[0].form1099MISC[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].form1099NECNumber[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].form1099NEC[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].form1099RNumber[0]" => "",
@@ -480,7 +476,6 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page2[0].incomeIncluded[0].itemizedLastYear[0].itemizedNo[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].itemizedLastYear[0].itemizedYes[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].otherIncome[0].otherIncome[0]" => "",
-                            "form1[0].page2[0].incomeIncluded[0].otherInomceReported[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].qualifiedCharitableAmount[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].qualifiedCharitableDistribution[0]" => "",
                             "form1[0].page2[0].incomeIncluded[0].refund[0].refundAmount[0]" => "",
@@ -526,7 +521,6 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page3[0].expensesToReport[0].educatorExpensesDeduction[0]" => "",
                             "form1[0].page3[0].expensesToReport[0].form1098E[0]" => "",
                             "form1[0].page3[0].expensesToReport[0].iraBasicRoth[0]" => "",
-                            "form1[0].page3[0].followingHappenDuring[0].energyEfficientItems[0].energyEfficientItems[0]" => "Off",
                             "form1[0].page3[0].followingHappenDuring[0].estimatedTaxPayments[0].estimatedTaxPayments[0]" => "Off",
                             'form1[0].page3[0].followingHappenDuring[0].lastYearsReturn[0]' => "",
                             "form1[0].page3[0].followingHappenDuring[0].forgaveByLender[0].forgaveByLender[0]" => "1",
@@ -538,13 +532,12 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page3[0].followingHappenDuring[0].sellAHome[0]" => "Off",
                             "form1[0].page3[0].followingHappenDuring[0].taxCreditDisallowed[0].taxCreditDisallowed[0]" => "1",
                             "form1[0].page3[0].followingHappenDuring[0].tookEducationalClasses[0].tookEducationalClasses[0]" => "1",
-                            "form1[0].page3[0].informationReportComment[0].informationReportComment[0]" => "",
+                            "form1[0].page3[0].informationReportComment[0].informationReportComment[0]" => "VIN #: 123456 \r---",
                             "form1[0].page3[0].informationToReport[0].YearDisallowedReason[0].reasonDisallowed[0]" => "",
                             "form1[0].page3[0].informationToReport[0].YearDisallowedReason[0].yearDisallowed[0]" => "2018",
                             "form1[0].page3[0].informationToReport[0].disallowedPreviousYear[0]" => "",
                             "form1[0].page3[0].informationToReport[0].disasterReliefImpacts[0]" => "",
                             "form1[0].page3[0].informationToReport[0].educationCreditTuition[0]" => "",
-                            "form1[0].page3[0].informationToReport[0].efficientHomeImprovement[0].efficientHomeImprovement[0]" => "",
                             "form1[0].page3[0].informationToReport[0].eligibleLITCReferral[0]" => "",
                             "form1[0].page3[0].informationToReport[0].estimatedTaxPayments[0].estimatedTaxPayments[0]" => "",
                             "form1[0].page3[0].informationToReport[0].estimatedTaxPayments[0].taxPaymentsAmount[0]" => "",
@@ -559,8 +552,7 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page3[0].informationToReport[0].lastYearsRefund[0].refundAmount[0]" => "",
                             "form1[0].page3[0].informationToReport[0].saleOfHome[0]" => "",
                             "form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]" => "",
-                            "form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]" => "1",
-                            "form1[0].page3[0].informationToReport[0].vinNumber[0].vinNumber[0]" => "123456",
+                            "form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]" => "Off",
                             "form1[0].page3[0].paidExpenses[0].alimonyPayments[0]" => "1",
                             "form1[0].page3[0].paidExpenses[0].childDependentCare[0]" => "Off",
                             "form1[0].page3[0].paidExpenses[0].contributionsRetirementAccount[0]" => "Off",
@@ -606,11 +598,11 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page4[0].yourSpousesRaceEthnicity[0].middleEsternNorthAfrican[0]" => "Off",
                             "form1[0].page4[0].yourSpousesRaceEthnicity[0].white[0]" => "Off",
                             "form1[0].page5[0].AdditionalComments[0].AdditionalNotesComments[0]" => "if there is another gnome living in my garden but only i have an income, does that make me head of household?",
-                            "form1[0].page6[0].ifYouBelieve[0].hyperlink[0]" => nil,
-                            "form1[0].page6[0].primaryDateSigned[0]" => nil,
-                            "form1[0].page6[0].primaryTaxpayer[0]" => nil,
-                            "form1[0].page6[0].secondaryDateSigned[0]" => nil,
-                            "form1[0].page6[0].secondaryTaxpayer[0]" => nil,
+                            "form1[0].page1[1].ifYouBelieve[0].hyperlink[0]" => nil,
+                            "form1[0].page1[1].primaryDateSigned[0]" => nil,
+                            "form1[0].page1[1].primaryTaxpayer[0]" => nil,
+                            "form1[0].page1[1].secondaryDateSigned[0]" => nil,
+                            "form1[0].page1[1].secondaryTaxpayer[0]" => nil,
                           )
       end
 
@@ -702,18 +694,56 @@ RSpec.describe PdfFiller::F13614cPdf do
                               "form1[0].page2[0].incomeIncluded[0].formW2G[0].formW2G[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].formW2G[0].formW2GNumber[0]" => '4',
                               "form1[0].page2[0].incomeIncluded[0].scheduleC[0]" => '1',
-                              "form1[0].page2[0].incomeIncluded[0].form1099MISC[0]" => '1',
-                              "form1[0].page2[0].incomeIncluded[0].form1099MISCNumber[0]" => '5',
                               "form1[0].page2[0].incomeIncluded[0].form1099NEC[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].form1099NECNumber[0]" => '4',
                               "form1[0].page2[0].incomeIncluded[0].form1099K[0]" => '1', # cv_1099k_cb
                               "form1[0].page2[0].incomeIncluded[0].form1099KNumber[0]" => '1',
-                              "form1[0].page2[0].incomeIncluded[0].otherInomceReported[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].scheduleCExpenses[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].scheduleCExpensesAmount[0]" => '768.0',
                               "form1[0].page2[0].incomeIncluded[0].otherIncome[0].otherIncome[0]" => '1',
                               "form1[0].page2[0].IncomeIncludedComment[0].IncomeIncludedComments[0]" => "Other money received during the year includes: garden gnoming \r---\rother notes",
                             )
+        end
+      end
+
+      describe "refund section" do
+        context "when refund method is direct deposit" do
+          before { intake.update(refund_direct_deposit: "yes", refund_check_by_mail: "no", refund_other_cb: "no") }
+
+          it "fills out the refund section correctly" do
+            output_file = intake_pdf.output_file
+            result = non_preparer_fields(output_file.path)
+            expect(result).to include(
+                                "form1[0].page1[0].dueARefund[0].refundOther[0]" => "Off",
+                                "form1[0].page1[0].dueARefund[0].refundOtherExplain[0]" => "",
+                              )
+          end
+        end
+
+        context "when refund method is check by mail" do
+          before { intake.update(refund_direct_deposit: "no", refund_check_by_mail: "yes", refund_other_cb: "no", refund_other: nil) }
+
+          it "ticks Other and fills the placeholder explanation" do
+            output_file = intake_pdf.output_file
+            result = non_preparer_fields(output_file.path)
+            expect(result).to include(
+                                "form1[0].page1[0].dueARefund[0].refundOther[0]" => "1",
+                                "form1[0].page1[0].dueARefund[0].refundOtherExplain[0]" => I18n.t("pdf_filler.f13614c.check_by_mail_explanation"),
+                              )
+          end
+        end
+
+        context "when refund method is Other with an explanation already entered" do
+          before { intake.update(refund_direct_deposit: "no", refund_check_by_mail: "no", refund_other_cb: "yes", refund_other: "already-entered explanation") }
+
+          it "keeps the already-entered explanation" do
+            output_file = intake_pdf.output_file
+            result = non_preparer_fields(output_file.path)
+            expect(result).to include(
+                                "form1[0].page1[0].dueARefund[0].refundOther[0]" => "1",
+                                "form1[0].page1[0].dueARefund[0].refundOtherExplain[0]" => "already-entered explanation",
+                              )
+          end
         end
       end
 
@@ -727,7 +757,7 @@ RSpec.describe PdfFiller::F13614cPdf do
             expect(result).to include(
                                 "form1[0].page1[0].haveBlanceDue[0].blanceBankAccount[0]" => "1",
                                 "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "Off",
-                                "form1[0].page1[0].haveBlanceDue[0].blanceInstallmentAgreement[0]" => "Off"
+                                "form1[0].page1[0].haveBlanceDue[0].TextField1[0]" => ""
                               )
           end
         end
@@ -741,7 +771,7 @@ RSpec.describe PdfFiller::F13614cPdf do
             expect(result).to include(
                                 "form1[0].page1[0].haveBlanceDue[0].blanceBankAccount[0]" => "Off",
                                 "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "1",
-                                "form1[0].page1[0].haveBlanceDue[0].blanceInstallmentAgreement[0]" => "Off"
+                                "form1[0].page1[0].haveBlanceDue[0].TextField1[0]" => I18n.t("pdf_filler.f13614c.mail_payment_explanation")
                               )
           end
         end
@@ -754,8 +784,8 @@ RSpec.describe PdfFiller::F13614cPdf do
             result = non_preparer_fields(output_file.path)
             expect(result).to include(
                                 "form1[0].page1[0].haveBlanceDue[0].blanceBankAccount[0]" => "Off",
-                                "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "Off",
-                                "form1[0].page1[0].haveBlanceDue[0].blanceInstallmentAgreement[0]" => "1"
+                                "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "1",
+                                "form1[0].page1[0].haveBlanceDue[0].TextField1[0]" => I18n.t("pdf_filler.f13614c.installment_agreement_explanation")
                               )
           end
         end
@@ -769,7 +799,7 @@ RSpec.describe PdfFiller::F13614cPdf do
             expect(result).to include(
                                 "form1[0].page1[0].haveBlanceDue[0].blanceBankAccount[0]" => "Off",
                                 "form1[0].page1[0].haveBlanceDue[0].blanceMailPayment[0]" => "Off",
-                                "form1[0].page1[0].haveBlanceDue[0].blanceInstallmentAgreement[0]" => "Off"
+                                "form1[0].page1[0].haveBlanceDue[0].TextField1[0]" => ""
                               )
           end
         end
@@ -938,7 +968,6 @@ RSpec.describe PdfFiller::F13614cPdf do
               'form1[0].page3[0].informationToReport[0].hsaContributions[0]' => '',
               'form1[0].page3[0].informationToReport[0].hsaDistributions[0]' => '',
               'form1[0].page3[0].informationToReport[0].form1095A[0]' => '',
-              'form1[0].page3[0].informationToReport[0].efficientHomeImprovement[0].efficientHomeImprovement[0]' => '',
               'form1[0].page3[0].informationToReport[0].form1099C[0]' => '',
               'form1[0].page3[0].informationToReport[0].form1099A[0]' => '',
               'form1[0].page3[0].informationToReport[0].disasterReliefImpacts[0]' => '',
@@ -952,7 +981,9 @@ RSpec.describe PdfFiller::F13614cPdf do
               'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].lastYearsRefund[0]' => '',
               'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].refundAmount[0]' => '',
               'form1[0].page3[0].informationToReport[0].lastReturnAvailable[0]' => '',
-              'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => '',
+              # vin_number is "123456" on the base intake (not overridden here), so it still
+              # shows up in the notes even though cv_14c_page_3_notes_part_3 is nil.
+              'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => "VIN #: 123456 \r---",
             )
           end
 
@@ -992,7 +1023,6 @@ RSpec.describe PdfFiller::F13614cPdf do
               'form1[0].page3[0].informationToReport[0].hsaContributions[0]' => '1',
               'form1[0].page3[0].informationToReport[0].hsaDistributions[0]' => '1',
               'form1[0].page3[0].informationToReport[0].form1095A[0]' => '1',
-              'form1[0].page3[0].informationToReport[0].efficientHomeImprovement[0].efficientHomeImprovement[0]' => '1',
               'form1[0].page3[0].informationToReport[0].form1099C[0]' => '1',
               'form1[0].page3[0].informationToReport[0].form1099A[0]' => '1',
               'form1[0].page3[0].informationToReport[0].disasterReliefImpacts[0]' => '1',
@@ -1006,7 +1036,8 @@ RSpec.describe PdfFiller::F13614cPdf do
               'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].lastYearsRefund[0]' => '1',
               'form1[0].page3[0].informationToReport[0].lastYearsRefund[0].refundAmount[0]' => '2817.0',
               'form1[0].page3[0].informationToReport[0].lastReturnAvailable[0]' => '1',
-              'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => 'section 3 note!!!',
+              # vin_number is "123456" on the base intake (not overridden here).
+              'form1[0].page3[0].informationReportComment[0].informationReportComment[0]' => "VIN #: 123456 \r---\rsection 3 note!!!",
             )
           end
         end
@@ -1108,10 +1139,10 @@ RSpec.describe PdfFiller::F13614cPdf do
           output_file = intake_pdf.output_file
           result = non_preparer_fields(output_file.path)
           expect(result).to include(
-                              "form1[0].page6[0].primaryTaxpayer[0]" => nil,
-                              "form1[0].page6[0].primaryDateSigned[0]" => nil,
-                              "form1[0].page6[0].secondaryTaxpayer[0]" => nil,
-                              "form1[0].page6[0].secondaryDateSigned[0]" => nil
+                              "form1[0].page1[1].primaryTaxpayer[0]" => nil,
+                              "form1[0].page1[1].primaryDateSigned[0]" => nil,
+                              "form1[0].page1[1].secondaryTaxpayer[0]" => nil,
+                              "form1[0].page1[1].secondaryDateSigned[0]" => nil
                             )
         end
       end

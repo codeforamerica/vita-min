@@ -650,6 +650,14 @@ class Intake < ApplicationRecord
     needs_help_previous_year_1_yes? || needs_help_previous_year_2_yes? || needs_help_previous_year_3_yes?
   end
 
+  GENERAL_REQUIRED_DOCUMENT_TYPES = [DocumentTypes::Identity, DocumentTypes::SsnItin].freeze
+
+  def missing_required_general_document_types
+    return [] if client.blank?
+
+    DocumentChecklist.new(self).missing_required.map(&:document_type) & GENERAL_REQUIRED_DOCUMENT_TYPES
+  end
+
   def update_or_create_13614c_document(filename)
     pdf = PdfFiller::F13614cPdf.new(self)
     ClientPdfDocument.create_or_update(

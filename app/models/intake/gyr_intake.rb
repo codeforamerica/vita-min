@@ -528,6 +528,9 @@ class Intake::GyrIntake < Intake
     "26001_to_69000" => 9,
     "69001_to_89000" => 3,
     "over_89000" => 4,
+    "26001_to_70244" => 10,
+    "70245_to_95000" => 11,
+    "over_95000" => 12,
   }, prefix: :triage_income_level
   enum :triage_filing_status, { unfilled: 0, single: 1, jointly: 2 }, prefix: :triage_filing_status
   enum :triage_filing_frequency, { unfilled: 0, every_year: 1, some_years: 2, not_filed: 3 }, prefix: :triage_filing_frequency
@@ -687,16 +690,7 @@ class Intake::GyrIntake < Intake
   end
 
   def document_types_definitely_needed
-    relevant_document_types.select(&:needed_if_relevant?).reject do |document_type|
-      document_types = if document_type == DocumentTypes::Identity
-                         DocumentTypes::IDENTITY_TYPES.map(&:key)
-                       elsif document_type == DocumentTypes::SsnItin
-                         DocumentTypes::SECONDARY_IDENTITY_TYPES.map(&:key)
-                       else
-                         document_type.key
-                       end
-      documents.where(document_type: document_types).present?
-    end
+    DocumentChecklist.new(self).missing_required.map(&:document_type)
   end
 
   # create a faux bank account to turn bank account data into a BankAccount object
@@ -712,11 +706,7 @@ class Intake::GyrIntake < Intake
   end
 
   def document_types_possibly_needed
-    relevant_document_types.reject(&:needed_if_relevant?).reject do |document_type|
-      document_type == DocumentTypes::Other
-    end.reject do |document_type|
-      documents.where(document_type: document_type.key).present?
-    end
+    DocumentChecklist.new(self).missing_recommended.map(&:document_type)
   end
 
   def filing_jointly?

@@ -201,8 +201,6 @@
           <div class="grid__item width-one-half" style="background-color:#e5e5e5; padding: 10px; display: block; align-items: flex-start; justify-content: space-between;">
             <table width="100%">
               <tr><td><%= f.cfa_select(:cv_schedule_c_cb, "(A) Schedule C", yes_no_options_for_select) %>
-              <tr><td><%= f.cfa_select(:cv_1099misc_cb, "1099-MISC", yes_no_options_for_select) %>
-              <td align=right><%= f.cfa_select(:cv_1099misc_count, "#", (0..5).map { |num| [num.to_s, num] }, { include_blank: true }) %>
               <tr><td><%= f.cfa_select(:cv_1099nec_cb, "1099-NEC", yes_no_options_for_select) %>
               <td align=right><%= f.cfa_select(:cv_1099nec_count, "#", (0..5).map { |num| [num.to_s, num] }, { include_blank: true }) %>
               <tr><td><%= f.cfa_select(:cv_1099k_cb, "1099-K", yes_no_options_for_select) %>
@@ -221,8 +219,12 @@
             <%= f.cfa_select(:had_other_income, "#{t(".fields.had_other_income")}", yes_no_options_for_select) %>
           </div>
           <div class="grid__item width-one-half" style="background-color:#e5e5e5; padding: 10px; display: block; align-items: flex-start; justify-content: space-between;">
-              <%= f.cfa_select(:cv_other_income_cb, "Other income (see Pub 4012 for guidance on other income, i.e.,
+            <table width="100%">
+              <tr><td><%= f.cfa_select(:cv_other_income_cb, "Other income (see Pub 4012 for guidance on other income, i.e.,
 scope of service chart)", yes_no_options_for_select) %>
+              <tr><td><%= f.cfa_select(:cv_1099misc_cb, "1099-MISC", yes_no_options_for_select) %>
+              <td align=right><%= f.cfa_select(:cv_1099misc_count, "#", (0..5).map { |num| [num.to_s, num] }, { include_blank: true }) %>
+            </table>
           </div>
         </div>
 
