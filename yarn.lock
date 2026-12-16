@@ -5839,9 +5839,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsdom@patch:jsdom@npm%3A26.1.0#~/yarnpatches/jsdom-npm-26.1.0-3857255f02.patch":
+"jsdom@patch:jsdom@npm%3A26.1.0#~/patches/jsdom-npm-26.1.0-3857255f02.patch":
   version: 26.1.0
-  resolution: "jsdom@patch:jsdom@npm%3A26.1.0#~/yarnpatches/jsdom-npm-26.1.0-3857255f02.patch::version=26.1.0&hash=bd678d"
+  resolution: "jsdom@patch:jsdom@npm%3A26.1.0#~/patches/jsdom-npm-26.1.0-3857255f02.patch::version=26.1.0&hash=bd678d"
   dependencies:
     cssstyle: "npm:^4.2.1"
     data-urls: "npm:^5.0.0"
