@@ -37,4 +37,14 @@ class RedirectsController < ApplicationController
       allow_other_host: true
     )
   end
+
+  def simplefile_nj_refund
+    redirect_to(
+      faq_question_url(
+        locale: params[:locale].presence || I18n.default_locale,
+        section_key: "simplefile_new_jersey",
+        question_key: "refund_status_update"
+      )
+    )
+  end
 end

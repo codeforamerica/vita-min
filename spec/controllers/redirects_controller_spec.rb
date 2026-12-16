@@ -47,4 +47,20 @@ RSpec.describe RedirectsController, type: :controller do
       expect(response).to have_http_status(:found)
     end
   end
+
+  describe "GET #simplefile_nj_refund" do
+    it "redirects to the SimpleFile NJ refund status FAQ" do
+      get :simplefile_nj_refund, params: { locale: nil }
+
+      expect(response).to redirect_to("http://test.host/en/faq/simplefile_new_jersey/refund_status_update")
+    end
+
+    context "when locale is spanish" do
+      it "redirects to the spanish FAQ page" do
+        get :simplefile_nj_refund, params: { locale: :es }
+
+        expect(response).to redirect_to("http://test.host/es/faq/simplefile_new_jersey/refund_status_update")
+      end
+    end
+  end
 end
