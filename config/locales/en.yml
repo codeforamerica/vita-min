@@ -276,10 +276,10 @@ en:
             blank: Please enter an email to continue
           name:
             blank: Please enter a name to continue
-          site:
-            blank: Please select a site to continue
           organization:
             blank: Please select an organization to continue
+          site:
+            blank: Please select a site to continue
       intake_site:
         inclusion: Please select an intake site.
       job_count:
