@@ -503,12 +503,12 @@ RSpec.feature "Web Intake Joint Filers", :flow_explorer_screenshot do
     end
 
     page_change_block do
-      expect(page).to have_selector("h1", text: "Did you or your spouse purchase a new vehicle in #{current_tax_year}?")
+      expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse purchase energy efficient home items?")
       click_on "Yes"
     end
 
     page_change_block do
-      expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse purchase energy efficient home items?")
+      expect(page).to have_selector("h1", text: "Did you or your spouse purchase a new vehicle in #{current_tax_year}?")
       click_on "Yes"
     end
 

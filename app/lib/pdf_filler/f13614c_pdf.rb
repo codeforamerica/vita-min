@@ -315,7 +315,7 @@ module PdfFiller
 
       # ty2024 page 5
 
-      answers["form1[0].page5[0].AdditionalComments[0].AdditionalNotesComments[0]"] = (@intake.additional_notes_comments || '') << "\n\n" << dependents_5th_and_up
+      answers["form1[0].page5[0].AdditionalComments[0].AdditionalNotesComments[0]"] = additional_comments
 
       # end - ty2024 page 5
 
@@ -607,6 +607,18 @@ module PdfFiller
       end.join()
 
       s
+    end
+
+    def additional_comments
+      [@intake.additional_notes_comments, energy_efficient_purchases_comment].compact_blank.join("\n") << "\n\n" << dependents_5th_and_up
+    end
+
+    def energy_efficient_purchases_comment
+      return unless @intake.bought_energy_efficient_items_yes? && @intake.energy_efficient_purchases_year.present?
+
+      names = [@intake.primary.first_and_last_name]
+      names << @intake.spouse.first_and_last_name if @intake.filing_jointly?
+      "#{names.join(' and ')} purchased energy efficient home items in #{@intake.energy_efficient_purchases_year}"
     end
 
     def additional_notes_including_income
