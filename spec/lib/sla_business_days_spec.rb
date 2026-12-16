@@ -34,6 +34,10 @@ describe SLABusinessDays do
       expect(described_class.between(Time.utc(2026, 2, 13, 12), Time.utc(2026, 2, 17, 12))).to eq 1
     end
 
+    it "skips Independence Day observed on Friday, Jul 3, 2026 (Jul 4 is a Saturday)" do
+      expect(described_class.between(Time.utc(2026, 7, 2, 12), Time.utc(2026, 7, 6, 12))).to eq 1
+    end
+
     it "handles ranges that cross New Year's" do
       # Dec 30, Dec 31 count; Jan 1, 2027 (Friday) is a holiday
       expect(described_class.between(Time.utc(2026, 12, 30, 12), Time.utc(2027, 1, 4, 12))).to eq 2
@@ -71,12 +75,6 @@ describe SLABusinessDays do
       pending "Product to confirm whether Columbus Day counts (it is in :federalreservebanks, not :us)"
 
       expect(described_class.between(Time.utc(2026, 10, 9, 12), Time.utc(2026, 10, 13, 12))).to eq 1
-    end
-
-    it "skips Independence Day observed on Friday, Jul 3, 2026" do
-      pending "Product to confirm; the holidays gem does not shift Jul 4 when it falls on a weekend"
-
-      expect(described_class.between(Time.utc(2026, 7, 2, 12), Time.utc(2026, 7, 6, 12))).to eq 1
     end
   end
 end

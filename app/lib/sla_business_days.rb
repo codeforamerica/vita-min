@@ -4,8 +4,7 @@
 # BusinessTime::Config override, so other `N.business_days` usages in the app (e.g. state file
 # payment deadlines) keep their current weekends-only behavior.
 class SLABusinessDays
-  # Arguments for Holidays.between. :observed shifts weekend holidays to the nearest weekday
-  # (except Independence Day, which the holidays gem does not shift).
+  # Arguments for Holidays.between. :observed shifts weekend holidays to the nearest weekday.
   HOLIDAY_REGIONS = [:us, :observed].freeze
 
   RECENTLY_CONTACTED_DAYS = 1
