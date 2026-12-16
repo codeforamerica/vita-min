@@ -159,6 +159,7 @@ Rails.application.routes.draw do
       get "/gyr-outreach", to: "redirects#gyr_outreach"
       get "/fyst-outreach", to: "redirects#fyst_outreach"
       get "/diy-survey", to: "redirects#diy_survey"
+      get "/simplefile-nj-refund", to: "redirects#simplefile_nj_refund"
 
       post "/subscribe_to_emails", to: "notifications_settings#subscribe_to_emails", as: :subscribe_to_emails
       post "/subscribe_to_campaign_emails", to: "notifications_settings#subscribe_to_campaign_emails", as: :subscribe_to_campaign_emails
