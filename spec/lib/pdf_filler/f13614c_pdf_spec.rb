@@ -552,7 +552,7 @@ RSpec.describe PdfFiller::F13614cPdf do
                             "form1[0].page3[0].informationToReport[0].lastYearsRefund[0].refundAmount[0]" => "",
                             "form1[0].page3[0].informationToReport[0].saleOfHome[0]" => "",
                             "form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]" => "",
-                            "form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]" => "Off",
+                            "form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]" => "",
                             "form1[0].page3[0].paidExpenses[0].alimonyPayments[0]" => "1",
                             "form1[0].page3[0].paidExpenses[0].childDependentCare[0]" => "Off",
                             "form1[0].page3[0].paidExpenses[0].contributionsRetirementAccount[0]" => "Off",
@@ -935,6 +935,7 @@ RSpec.describe PdfFiller::F13614cPdf do
           it 'looks good when all choices are no and fields are nil' do
             intake.update(
               cv_taxable_scholarship_income_cb: 'no',
+              cv_1098vli_cb: 'no',
               cv_1098t_cb: 'no',
               cv_edu_credit_or_tuition_deduction_cb: 'no',
               cv_1099s_cb: 'no',
@@ -962,6 +963,7 @@ RSpec.describe PdfFiller::F13614cPdf do
             result = non_preparer_fields(output_file.path)
             expect(result).to include(
               'form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]' => '',
+              'form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]' => '',
               'form1[0].page3[0].informationToReport[0].form1098T[0]' => '',
               'form1[0].page3[0].informationToReport[0].educationCreditTuition[0]' => '',
               'form1[0].page3[0].informationToReport[0].saleOfHome[0]' => '',
@@ -990,6 +992,7 @@ RSpec.describe PdfFiller::F13614cPdf do
           it 'works when all choices are all yes and filled in' do
             intake.update(
               cv_taxable_scholarship_income_cb: 'yes',
+              cv_1098vli_cb: 'yes',
               cv_1098t_cb: 'yes',
               cv_edu_credit_or_tuition_deduction_cb: 'yes',
               cv_1099s_cb: 'yes',
@@ -1017,6 +1020,7 @@ RSpec.describe PdfFiller::F13614cPdf do
             result = non_preparer_fields(output_file.path)
             expect(result).to include(
               'form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]' => '1',
+              'form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]' => '1',
               'form1[0].page3[0].informationToReport[0].form1098T[0]' => '1',
               'form1[0].page3[0].informationToReport[0].educationCreditTuition[0]' => '1',
               'form1[0].page3[0].informationToReport[0].saleOfHome[0]' => '1',
