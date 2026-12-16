@@ -198,6 +198,12 @@ RSpec.describe PublicPagesController do
         get :home, params: { source: source_parameter.code }
         expect(cookies[:used_unique_link]).to eq("yes")
       end
+
+      it "gives the used_unique_link cookie an expiry, so it outlives the browser session" do
+        get :home, params: { source: source_parameter.code }
+        set_cookie = Array(response.headers["Set-Cookie"]).join("\n")
+        expect(set_cookie).to match(/used_unique_link=yes;[^\n]*expires=/i)
+      end
     end
 
     context "when there is no matching source parameter" do
