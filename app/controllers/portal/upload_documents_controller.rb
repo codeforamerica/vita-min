@@ -3,7 +3,7 @@ module Portal
     include GyrDocuments
     helper_method :prev_path, :next_path, :current_path, :document_type, :destroy_document_path
     layout "document_upload"
-    helper_method :document_type_keys
+    helper_method :document_type_keys, :portal_other_doc_keys
     before_action :set_paper_trail_whodunnit
 
     def prev_path
@@ -27,12 +27,7 @@ module Portal
     def edit
       @prev_path = portal_overview_documents_path
       @form = form_class.new(current_client.intake)
-      if params[:document_type].present?
-        @documents = current_client.documents.active.where(document_type: params[:document_type])
-        @document_type = DocumentTypes::ALL_TYPES.find { |doc_type| doc_type.key == params[:document_type] }
-      else
-        @documents = current_client.documents.active
-      end
+      load_documents(params[:document_type])
     end
 
     def update
@@ -49,12 +44,7 @@ module Portal
         redirect_to portal_upload_documents_path(document_type: form_params[:document_type])
       else
         flash.now[:error] = I18n.t("portal.upload_documents.error")
-        if form_params[:document_type].present?
-          @documents = current_client.documents.active.where(document_type: form_params[:document_type])
-          @document_type = DocumentTypes::ALL_TYPES.find { |doc_type| doc_type.key == form_params[:document_type] }
-        else
-          @documents = current_client.documents.active
-        end
+        load_documents(form_params[:document_type])
         render :edit
       end
     end
@@ -68,12 +58,23 @@ module Portal
 
     private
 
+    def load_documents(document_type_key)
+      @documents = current_client.documents.active
+      return if document_type_key.blank?
+
+      @document_type = DocumentTypes::ALL_TYPES.find { |doc_type| doc_type.key == document_type_key }
+      shown_keys = document_type_key == DocumentTypes::Other.key ? portal_other_doc_keys : document_type_key
+      @documents = @documents.where(document_type: shown_keys)
+    end
+
     def document_type
       @document_type || DocumentTypes::Other
     end
 
+    # Redirect back to the page the client deleted from, not to the deleted document's own type,
+    # so deleting e.g. a 1099-B from the Other Docs page returns to Other Docs.
     def destroy_document_path(document)
-      portal_upload_document_path(id: document.id, document_type: document.document_type)
+      portal_upload_document_path(id: document.id, document_type: @document_type&.key)
     end
 
     def form_class
@@ -90,6 +91,12 @@ module Portal
 
     def document_type_keys
       current_client.intake.relevant_intake_document_types.map(&:key)
+    end
+
+    # Document types shown under "Other Docs", minus any that have their own section
+    # for this client (e.g. 1095-A, 1099-R).
+    def portal_other_doc_keys
+      DocumentTypes::PORTAL_OTHER_DOCS_TYPES.map(&:key) - (document_type_keys - [DocumentTypes::Other.key])
     end
 
     def user_for_paper_trail
