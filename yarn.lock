@@ -54,30 +54,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7, @babel/core@npm:^7.23.9":
-  version: 7.29.17
-  resolution: "@babel/core@npm:7.29.17"
-  dependencies:
-    "@babel/code-frame": "npm:^7.29.17"
-    "@babel/generator": "npm:^7.29.17"
-    "@babel/helper-compilation-targets": "npm:^7.29.17"
-    "@babel/helper-module-transforms": "npm:^7.29.17"
-    "@babel/helpers": "npm:^7.29.17"
-    "@babel/parser": "npm:^7.29.17"
-    "@babel/template": "npm:^7.29.17"
-    "@babel/traverse": "npm:^7.29.17"
-    "@babel/types": "npm:^7.29.17"
-    "@jridgewell/remapping": "npm:^2.3.5"
-    convert-source-map: "npm:^2.0.0"
-    debug: "npm:^4.1.0"
-    gensync: "npm:^1.0.0-beta.2"
-    json5: "npm:^2.2.3"
-    semver: "npm:^6.3.1"
-  checksum: 10c0/f71202270bf47b39331180620e1931a72e381fef2a7562df47643a4627cd1d0a15ae2f568d5d6ecc26296773a40102a2ef0550ee4176b49a9846fcfbed6b9b4c
-  languageName: node
-  linkType: hard
-
-"@babel/core@npm:^7.27.4":
+"@babel/core@npm:^7, @babel/core@npm:^7.23.9, @babel/core@npm:^7.27.4":
   version: 7.29.19
   resolution: "@babel/core@npm:7.29.19"
   dependencies:
@@ -385,16 +362,6 @@ __metadata:
     "@babel/traverse": "npm:^7.29.18"
     "@babel/types": "npm:^7.29.18"
   checksum: 10c0/85aa8e3835e7418c7f0dd4732d1474eb45506334c1f649dee798c440f58965b3a0efa220804c0b517a5cc0a45c49cc5b0f1b9966359c78d7c14d51f19b2bfb8a
-  languageName: node
-  linkType: hard
-
-"@babel/helpers@npm:^7.29.17":
-  version: 7.29.17
-  resolution: "@babel/helpers@npm:7.29.17"
-  dependencies:
-    "@babel/template": "npm:^7.29.17"
-    "@babel/types": "npm:^7.29.17"
-  checksum: 10c0/f055118311dbad744ab505dd300c6f449295320e6ef62c72c11d8e7041b57784dfa7f9753ae2b079ab7cc18be4f84b51cc0e5dc99c379c754cc01f772721477b
   languageName: node
   linkType: hard
 
@@ -1455,9 +1422,9 @@ __metadata:
   linkType: hard
 
 "@babel/runtime@npm:^8":
-  version: 8.1.5
-  resolution: "@babel/runtime@npm:8.1.5"
-  checksum: 10c0/103d54f09541293cf5ab83e430effd53bea6fcd50fe8272d4dc8e7face57c30a4f432cdb94e0068b2b8fc6332c0e80518e4f35fc8688b750356daaec038a64ab
+  version: 8.1.7
+  resolution: "@babel/runtime@npm:8.1.7"
+  checksum: 10c0/d09b74578295484955c63dd9fd24bc856d297ed960069df009cbcf3158c4f7c56ff0b9d4bdfecb157f1a9cb988d12fc9f9fa973adf7e8111779b40437f0d89c7
   languageName: node
   linkType: hard
 
@@ -3171,12 +3138,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yaireo/tagify@npm:4.9.8":
-  version: 4.9.8
-  resolution: "@yaireo/tagify@npm:4.9.8"
+"@yaireo/tagify@npm:4.39.0":
+  version: 4.39.0
+  resolution: "@yaireo/tagify@npm:4.39.0"
   peerDependencies:
-    prop-types: ^15.7.2
-  checksum: 10c0/7279f40bc91b1fa66cedb6e3defb5d7448a4b264f8b20002163fd282e2d385bd9af75a80b463e2dc68ba62ae77907bc8df044dfd786ce8e6d83038c87b2f5136
+    prop-types: ">15.5.7"
+    react: "*"
+    react-dom: "*"
+  checksum: 10c0/114c319b0f328e3e8aa7ad7661be076775ba205e081a9d2149d7d833a4a5147fd303228940d76f7446dc63f699be4d850009fd6413f0aec8167b29fd8ac27a4f
   languageName: node
   linkType: hard
 
@@ -3314,7 +3283,7 @@ __metadata:
     "@rails/actiontext": "npm:8.1.401"
     "@rails/activestorage": "npm:8.1.401"
     "@rails/ujs": "npm:7.1.600"
-    "@yaireo/tagify": "npm:4.9.8"
+    "@yaireo/tagify": "npm:4.39.0"
     babel-loader: "npm:^10"
     braces: "npm:^3.0.3"
     compression-webpack-plugin: "npm:^12.0.0"
