@@ -714,6 +714,12 @@ class Intake::GyrIntake < Intake
     filing_joint_yes?
   end
 
+  ENERGY_EFFICIENT_CREDIT_LAST_TAX_YEAR = 2025
+
+  def energy_efficient_purchases_year
+    filing_years.find { |year| year <= ENERGY_EFFICIENT_CREDIT_LAST_TAX_YEAR }
+  end
+
   def self.opted_out_gyr_intakes(email)
     Intake::GyrIntake.where(email_address: email).where(email_notification_opt_in: 'no')
   end

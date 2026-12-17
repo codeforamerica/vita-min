@@ -1,6 +1,7 @@
 module Questions
   class VehicleCreditController < QuestionsController
     include AuthenticatedClientConcern
+    include CompletesYesNoQuestionsConcern
 
     layout "yes_no_question"
 
