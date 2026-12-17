@@ -70,11 +70,8 @@ describe SLABusinessDays do
     end
   end
 
-  context "pending Product decisions" do
-    it "skips Columbus / Indigenous Peoples' Day (Mon Oct 12, 2026)" do
-      pending "Product to confirm whether Columbus Day counts (it is in :federalreservebanks, not :us)"
-
-      expect(described_class.between(Time.utc(2026, 10, 9, 12), Time.utc(2026, 10, 13, 12))).to eq 1
-    end
+  it "counts Columbus / Indigenous Peoples' Day (Mon Oct 12, 2026) as a business day" do
+    # Product decision: only the US federal holidays in the :us region are excluded
+    expect(described_class.between(Time.utc(2026, 10, 9, 12), Time.utc(2026, 10, 13, 12))).to eq 2
   end
 end
