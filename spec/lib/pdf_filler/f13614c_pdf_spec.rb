@@ -662,7 +662,7 @@ RSpec.describe PdfFiller::F13614cPdf do
                               'form1[0].page2[0].incomeIncluded[0].formW2s[0]' => '1',
                               "form1[0].page2[0].incomeIncluded[0].formW2sNumber[0]" => "3",
                               'form1[0].page2[0].incomeIncluded[0].qualifiedOT[0]' => '1',
-                              'form1[0].page2[0].incomeIncluded[0].qualifiedOTNumber[0]' => '3',
+                              'form1[0].page2[0].incomeIncluded[0].qualifiedOTNumber[0]' => '4',
                               "form1[0].page2[0].incomeIncluded[0].tipsBasicReported[0]" => '1',
                               "form1[0].page2[0].incomeIncluded[0].form1099R[0]" => "1",
                               "form1[0].page2[0].incomeIncluded[0].form1099RNumber[0]" => "2", # cv_1099r_count
