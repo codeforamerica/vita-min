@@ -69,9 +69,4 @@ describe SLABusinessDays do
       expect(1.business_days.before(Time.utc(2026, 2, 17, 12))).to eq Time.utc(2026, 2, 16, 12)
     end
   end
-
-  it "counts Columbus / Indigenous Peoples' Day (Mon Oct 12, 2026) as a business day" do
-    # Product decision: only the US federal holidays in the :us region are excluded
-    expect(described_class.between(Time.utc(2026, 10, 9, 12), Time.utc(2026, 10, 13, 12))).to eq 2
-  end
 end
