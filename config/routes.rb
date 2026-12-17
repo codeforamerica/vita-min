@@ -416,6 +416,7 @@ Rails.application.routes.draw do
       unless Rails.env.production?
         resources :flows, only: [:index, :show] do
           post :generate, on: :collection
+          post :jump_to_season_start, on: :member
         end
         resources :icons, only: [:index]
       end
@@ -533,6 +534,7 @@ Rails.application.routes.draw do
       unless Rails.env.production?
         resources :flows, only: [:index, :show] do
           post :generate, on: :collection
+          post :jump_to_season_start, on: :member
         end
       end
     end
