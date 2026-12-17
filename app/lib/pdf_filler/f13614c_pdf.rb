@@ -585,13 +585,15 @@ module PdfFiller
 
       s = "Additional Dependents:\n"
       sep = ' // '
+      tax_year = MultiTenantService.gyr.current_tax_year
+      income_limit = MultiTenantService.gyr.qualifying_relative_income_limit
 
       @dependents[4..].map do |dependent|
         s << dependent.full_name << sep
         s << strftime_date(dependent.birth_date) << sep
         s << dependent.relationship << sep
-        s << 'Months lived in home in 2024: ' << dependent.months_in_home.to_s << sep
-        s << 'Single or married in 2024: ' << married_to_SM(dependent.was_married) << sep
+        s << "Months lived in home in #{tax_year}: " << dependent.months_in_home.to_s << sep
+        s << "Single or married as of 12/31/#{tax_year}: " << married_to_SM(dependent.was_married) << sep
         s << 'US citizen: ' << yes_no_unfilled_to_YN(dependent.us_citizen) << sep
         s << 'Resident of US/Canada/Mexico: ' << yes_no_unfilled_to_YN(dependent.north_american_resident) << sep
         s << 'FT student: ' << yes_no_unfilled_to_YN(dependent.was_student) << sep
@@ -601,7 +603,7 @@ module PdfFiller
         # gray fields
         s << 'Qualifying child or relative of any other person: ' <<  yes_no_na_unfilled_to_YNNA(dependent.can_be_claimed_by_other) << sep
         s << 'Provided more than 50% of their own support: ' << yes_no_na_unfilled_to_YNNA(dependent.provided_over_half_own_support) << sep
-        s << 'Had less than $5,050 income: ' << yes_no_na_unfilled_to_YNNA(dependent.below_qualifying_relative_income_requirement) << sep
+        s << "Had less than #{income_limit} income: " << yes_no_na_unfilled_to_YNNA(dependent.below_qualifying_relative_income_requirement) << sep
         s << 'Taxpayer(s) provided more than 50% of support: ' << yes_no_na_unfilled_to_YNNA(dependent.filer_provided_over_half_support) << sep
         s << 'Taxpayer(s) paid more than half the cost of maintaining home for this person: ' << yes_no_na_unfilled_to_YNNA(dependent.filer_provided_over_half_housing_support) << "\n\n"
       end.join()
