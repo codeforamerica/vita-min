@@ -49,7 +49,7 @@ RSpec.describe EligibilityWagesForm do
       end
 
       context "when params includes a valid value for income" do
-        let(:income_level) { "1_to_69000" }
+        let(:income_level) { "26001_to_70244" }
 
         it "passes validation" do
           expect(described_class.new(intake, params)).to be_valid
@@ -118,7 +118,7 @@ RSpec.describe EligibilityWagesForm do
   describe "#save" do
     let(:valid_params) do
       {
-        triage_income_level: "1_to_69000",
+        triage_income_level: "26001_to_70244",
         triage_vita_income_ineligible: "no",
         had_rental_income: "no",
         has_crypto_income: false,
@@ -154,7 +154,7 @@ RSpec.describe EligibilityWagesForm do
 
       intake = Intake.last
       expect(intake.type).to eq "Intake::GyrIntake"
-      expect(intake.triage_income_level).to eq "1_to_69000"
+      expect(intake.triage_income_level).to eq "26001_to_70244"
       expect(intake.triage_vita_income_ineligible).to eq "no"
       expect(intake.had_rental_income).to eq "no"
       expect(intake.has_crypto_income).to eq false

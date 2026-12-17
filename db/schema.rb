@@ -1637,6 +1637,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_232534) do
     t.string "zip_code"
     t.string "hashed_email"
     t.integer "cv_1098vli_cb", default: 0, null: false
+    t.integer "cv_qualified_overtime_cb", default: 0, null: false
+    t.integer "cv_qualified_overtime_count"
     t.index ["canonical_email_address"], name: "index_intakes_on_canonical_email_address"
     t.index ["client_id"], name: "index_intakes_on_client_id"
     t.index ["completed_at"], name: "index_intakes_on_completed_at", where: "(completed_at IS NOT NULL)"
