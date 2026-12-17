@@ -143,6 +143,12 @@ jobs:
           event: fail
           mentions: "@badger"
           template: basic_fail_1
+  run_rubocop:
+    executor: ruby_executor
+    steps:
+      - checkout
+      - install_ruby_dependencies
+      - run: bundle exec rubocop --format progress
   run_annotate:
     executor: rails_executor
     steps:
@@ -290,6 +296,7 @@ workflows:
       - check_fnox_doppler:
           context: tax-bot
       - run_annotate
+      - run_rubocop
       - deploy_to_aptible--demo:
           requires: [run_js_tests, run_ruby_tests]
           filters:

@@ -419,16 +419,16 @@ module PdfFiller
       # check-by-mail placeholder when no "Other" text was actually entered.
       hash['form1[0].page1[0].dueARefund[0].refundOtherExplain[0]'] = if @intake.refund_other.present?
         @intake.refund_other
-      elsif @intake.refund_check_by_mail_yes?
+                                                                      elsif @intake.refund_check_by_mail_yes?
         I18n.t("pdf_filler.f13614c.check_by_mail_explanation")
-      end
+                                                                      end
 
       # Fill in copy for any selection other than bank account
       hash['form1[0].page1[0].haveBlanceDue[0].TextField1[0]'] = if @intake.payment_in_installments_yes?
         I18n.t("pdf_filler.f13614c.installment_agreement_explanation")
-      elsif @intake.balance_pay_from_bank_no?
+                                                                 elsif @intake.balance_pay_from_bank_no?
         I18n.t("pdf_filler.f13614c.mail_payment_explanation")
-      end
+                                                                 end
 
       hash
     end
