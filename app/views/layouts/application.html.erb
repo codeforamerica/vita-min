@@ -91,7 +91,7 @@
           <% elsif state_file? %>
             <%= render 'state_file/state_file_pages/header' %>
           <% else %>
-            <%= render 'shared/header', variation: "gyr", home_link: root_path %>
+            <%= render 'shared/header', variation: header_variation, home_link: root_path %>
           <% end %>
 
           <%= render "shared/environment_warning" %>

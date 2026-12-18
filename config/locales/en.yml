@@ -569,6 +569,10 @@ en:
     greetable: Greetable
     greeter: Greeter
     gyr: GetYourRefund
+    header_variations:
+      assist: Assist
+      file_myself: FileMyself
+      platform: GetYourRefund
     here: here
     hidden: Hidden
     home: Home
