@@ -300,6 +300,48 @@ RSpec.describe IntercomService do
     end
   end
 
+  describe ".messenger_account_attributes" do
+    let(:site) { create :site, name: "Koala Site" }
+    let(:client) { create :client, vita_partner: site, intake: build(:intake) }
+
+    context "when the client has tax returns for several years" do
+      let(:current_year) { MultiTenantService.new(:gyr).current_tax_year }
+      let!(:older_tax_return) { create :tax_return, :file_accepted, year: current_year - 1, client: client }
+      let!(:latest_tax_return) { create :tax_return, :review_reviewing, year: current_year, client: client }
+
+      it "uses the most recent tax year's status, the time it last changed, and the assigned site" do
+        status_changed_at = latest_tax_return.last_transition.created_at
+
+        expect(described_class.messenger_account_attributes(client)).to eq(
+          account_status: "Quality review/Reviewing",
+          account_status_tax_year: current_year,
+          tax_team: "Koala Site",
+          last_status_change_at: status_changed_at.to_i,
+        )
+      end
+
+      it "returns the status in English even when the client uses another locale" do
+        attributes = I18n.with_locale(:es) { described_class.messenger_account_attributes(client) }
+
+        expect(attributes[:account_status]).to eq "Quality review/Reviewing"
+      end
+    end
+
+    context "when the client has no tax returns and no assigned partner" do
+      let(:client) { create :client, vita_partner: nil, intake: build(:intake) }
+
+      it "leaves those attributes out" do
+        expect(described_class.messenger_account_attributes(client)).to eq({})
+      end
+    end
+
+    context "when there is no client" do
+      it "returns no attributes" do
+        expect(described_class.messenger_account_attributes(nil)).to eq({})
+      end
+    end
+  end
+
   describe ".generate_user_hash" do
     it "generates a hash for a user ID" do
       expect(described_class.generate_user_hash("a-id-for-testing")).not_to be_nil
