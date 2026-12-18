@@ -146,7 +146,7 @@ FactoryBot.define do
     end
 
     factory :invited_user do
-      association :invited_by, factory: :admin_user
+      invited_by factory: %i[admin_user]
       invitation_created_at { 1.day.ago - 1.minute }
       invitation_sent_at { 1.day.ago }
       sequence(:invitation_token) do |n|
