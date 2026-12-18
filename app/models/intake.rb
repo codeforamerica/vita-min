@@ -39,6 +39,7 @@
 #  cv_1098_count                                        :integer
 #  cv_1098e_cb                                          :integer          default(0), not null
 #  cv_1098t_cb                                          :integer          default(0), not null
+#  cv_1098vli_cb                                        :integer          default(0), not null
 #  cv_1099a_cb                                          :integer          default(0), not null
 #  cv_1099b_cb                                          :integer          default(0), not null
 #  cv_1099b_count                                       :integer

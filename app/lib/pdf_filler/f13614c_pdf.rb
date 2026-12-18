@@ -277,9 +277,9 @@ module PdfFiller
 
           # page 3 rhs section 3 of 3
           'form1[0].page3[0].informationToReport[0].taxableScholarshipIncome[0]' => bool_checkbox(@intake.cv_taxable_scholarship_income_cb_yes?),
-          # "VIN #" checkbox was reused as "1098-VLI" on the TY2026 form; leave it blank
-          # until that's addressed in a future ticket. The VIN write-in field was removed
-          # entirely; any VIN entered is folded into the page 3 notes/comments instead.
+          # "VIN #" checkbox was reused as "1098-VLI" on the TY2026 form. The VIN write-in
+          # field was removed entirely; any VIN entered is folded into the page 3 notes/comments instead.
+          'form1[0].page3[0].informationToReport[0].vinNumber[0].numberVIN[0]' => bool_checkbox(@intake.cv_1098vli_cb_yes?),
           'form1[0].page3[0].informationToReport[0].form1098T[0]' => bool_checkbox(@intake.cv_1098t_cb_yes?),
           'form1[0].page3[0].informationToReport[0].educationCreditTuition[0]' => bool_checkbox(@intake.cv_edu_credit_or_tuition_deduction_cb_yes?),
           'form1[0].page3[0].informationToReport[0].saleOfHome[0]' => bool_checkbox(@intake.cv_1099s_cb_yes?),

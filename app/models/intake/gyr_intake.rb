@@ -549,6 +549,7 @@ class Intake::GyrIntake < Intake
   enum :presidential_campaign_fund_donation, { unfilled: 0, primary: 1, spouse: 2, primary_and_spouse: 3, no: 4 }, prefix: :presidential_campaign_fund_donation
   enum :register_to_vote, { unfilled: 0, yes: 1, no: 2 }, prefix: :register_to_vote
   enum :new_vehicle_purchased, { unfilled: 0, yes: 1, no: 2, unsure: 3 }, prefix: :new_vehicle_purchased
+  enum :cv_1098vli_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_1098vli_cb
   enum :cv_1098_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_1098_cb
   enum :cv_med_expense_standard_deduction_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_med_expense_standard_deduction_cb
   enum :cv_med_expense_itemized_deduction_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_med_expense_itemized_deduction_cb
