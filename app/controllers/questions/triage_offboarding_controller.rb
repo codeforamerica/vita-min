@@ -4,6 +4,12 @@ module Questions
 
     layout "intake"
 
+    # Reached before a product (Assist/FileMyself) is chosen, in the event of not being eligible,
+    # so it keeps the platform header rather than Questions::QuestionsController's "assist" default.
+    def header_variation
+      "platform"
+    end
+
     def edit
       @faq_path = faq_question_path(
         section_key: :about_getyourrefund,

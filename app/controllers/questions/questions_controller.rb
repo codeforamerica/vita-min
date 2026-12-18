@@ -10,6 +10,10 @@ module Questions
 
     layout "intake"
 
+    def header_variation
+      "assist"
+    end
+
     def edit
       @form = initialized_edit_form
     end

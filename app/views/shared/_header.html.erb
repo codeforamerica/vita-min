@@ -2,11 +2,11 @@
   <div class="toolbar">
     <div class="toolbar__left">
       <div class="toolbar__item main-header__title">
-        <%= link_to home_link, class: "toolbar__logo-text main-header__logo" do %>
-          <%= t("general.#{variation}") %>
+        <%= link_to home_link, class: "toolbar__logo-text main-header__logo main-header__logo--#{variation}" do %>
+          <%= t("general.header_variations.#{variation}") %>
         <% end %>
       </div>
-      <% if variation == "gyr" %>
+      <% if %w[platform assist file_myself].include?(variation) %>
         <div class="toolbar__item is-mobile-hidden--inline">
           <%= link_to faq_path do %>
             <%= t("general.faq") %>
