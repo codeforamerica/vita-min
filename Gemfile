@@ -204,8 +204,8 @@ gem "pundit", "~> 2.5"
 
 gem "openssl", ">= 3.3.1"
 
-gem "aws-sdk-core", "3.275.0"
+gem "aws-sdk-core", "3.276.0"
 
-gem "aws-sdk-bedrockruntime", "~> 1.99"
+gem "aws-sdk-bedrockruntime", "~> 1.100"
 
 gem 'oauth2', '>= 2.0.22'
