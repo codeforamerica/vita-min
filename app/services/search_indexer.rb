@@ -34,8 +34,6 @@ class SearchIndexer
       attributes = Client.where(id: client_ids).includes(:tax_returns, :documents, intake: :dependents).map do |client|
         {
           id: client.id,
-          created_at: client.created_at,
-          updated_at: client.updated_at,
           filterable_tax_return_properties: client.tax_returns.map do |tr|
             {
               year: tr.year,
@@ -51,13 +49,29 @@ class SearchIndexer
           filterable_number_of_required_documents_uploaded: client.number_of_required_documents_uploaded,
           filterable_number_of_required_documents: client.number_of_required_documents,
           filterable_percentage_of_required_documents_uploaded: client.number_of_required_documents_uploaded / client.number_of_required_documents.to_f,
-          needs_to_flush_filterable_properties_set_at: nil
         }
       end
       return unless attributes.present?
 
-      attributes_to_update = attributes.first.keys - [:id, :created_at, :updated_at]
-      Client.upsert_all(attributes, record_timestamps: false, update_only: attributes_to_update)
+
+      Client.connection.exec_update(<<~SQL, "SearchIndexer Refresh Filterable Properties", [bind("rows", attributes.to_json)])
+        UPDATE clients SET
+          filterable_tax_return_properties = indexed.filterable_tax_return_properties,
+          filterable_product_year = indexed.filterable_product_year,
+          filterable_number_of_required_documents_uploaded = indexed.filterable_number_of_required_documents_uploaded,
+          filterable_number_of_required_documents = indexed.filterable_number_of_required_documents,
+          filterable_percentage_of_required_documents_uploaded = indexed.filterable_percentage_of_required_documents_uploaded,
+          needs_to_flush_filterable_properties_set_at = NULL
+        FROM jsonb_to_recordset($1::jsonb) AS indexed(
+          id bigint,
+          filterable_tax_return_properties jsonb,
+          filterable_product_year integer,
+          filterable_number_of_required_documents_uploaded integer,
+          filterable_number_of_required_documents integer,
+          filterable_percentage_of_required_documents_uploaded numeric
+        )
+        WHERE clients.id = indexed.id
+      SQL
     end
   end
 
@@ -66,12 +80,20 @@ class SearchIndexer
     ids = Intake.where('needs_to_flush_searchable_data_set_at < ?', now)
       .limit(limit)
       .pluck(:id)
+    return if ids.empty?
 
-    Intake.where(id: ids)
-      .where('needs_to_flush_searchable_data_set_at < ?', now)
-      .update_all(<<-SQL)
-        searchable_data = to_tsvector('simple', array_to_string(ARRAY[#{Intake.searchable_fields.map { |f| "#{f}::text"}.join(",\n") }], ' ', '')),
+    searchable_text = Intake.searchable_fields.map { |f| "#{f}::text" }.join(",\n")
+    Intake.connection.exec_update(<<~SQL, "SearchIndexer Refresh Search Index", [bind("ids", "{#{ids.join(',')}}"), bind("now", now, ActiveRecord::Type::DateTime.new)])
+      UPDATE intakes SET
+        searchable_data = to_tsvector('simple', array_to_string(ARRAY[#{searchable_text}], ' ', '')),
         needs_to_flush_searchable_data_set_at = NULL
+      WHERE id = ANY($1::bigint[])
+        AND needs_to_flush_searchable_data_set_at < $2
     SQL
   end
+
+  def self.bind(name, value, type = ActiveRecord::Type::String.new)
+    ActiveRecord::Relation::QueryAttribute.new(name, value, type)
+  end
+  private_class_method :bind
 end
