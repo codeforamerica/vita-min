@@ -41,16 +41,15 @@ class SLABusinessDays
     def holidays(first_year, last_year)
       cache.compute_if_absent([first_year, last_year]) do
         Holidays.between(Date.new(first_year - 1, 1, 1), Date.new(last_year + 1, 12, 31), *HOLIDAY_REGIONS)
-                .map { |holiday| holiday[:date] }
-                .to_set
+                .to_set { |holiday| holiday[:date] }
                 .freeze
       end
     end
 
     private
 
-    def with_holidays(first_year, last_year, &block)
-      BusinessTime::Config.with(holidays: holidays(first_year, last_year), &block)
+    def with_holidays(first_year, last_year, &)
+      BusinessTime::Config.with(holidays: holidays(first_year, last_year), &)
     end
 
     def cache
