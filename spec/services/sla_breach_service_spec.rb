@@ -39,6 +39,14 @@ describe SLABreachService do
         expect(described_class.new.breach_threshold_date).to eq Time.utc(2021, 2, 2, 18, 5)
       end
     end
+
+    context "running on Tuesday 2/24/26, the week after Presidents' Day (Mon 2/16/26)" do
+      let(:t) { Time.utc(2026, 2, 24, 12, 0, 0) }
+
+      it "skips the holiday: time is Friday 2/13/26 instead of Monday 2/16/26" do
+        expect(subject.breach_threshold_date).to eq Time.utc(2026, 2, 13, 12, 0, 0)
+      end
+    end
   end
 
   describe "#active_sla_clients_count" do
@@ -70,7 +78,7 @@ describe SLABreachService do
     context "without any breaches" do
       it "returns a hash of attributes for the report" do
         report_hash = {
-            breached_at: 6.business_days.before(t),
+            breached_at: SLABusinessDays.before(6, t),
             generated_at: t,
             active_sla_clients_by_vita_partner_id: {},
             active_sla_clients_count: 0,
@@ -97,7 +105,7 @@ describe SLABreachService do
 
       it "returns an accurate hash of attributes for the report" do
         report_hash = {
-            breached_at: 6.business_days.before(t),
+            breached_at: SLABusinessDays.before(6, t),
             generated_at: t,
             active_sla_clients_by_vita_partner_id: { vita_partner_1.id => 1, vita_partner_2.id => 3 },
             active_sla_clients_count: 4,
