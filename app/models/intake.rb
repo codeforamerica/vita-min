@@ -96,6 +96,8 @@
 #  cv_p2_notes_comments                                 :string
 #  cv_paid_alimony_w_spouse_ssn_amt                     :decimal(12, 2)
 #  cv_paid_alimony_w_spouse_ssn_cb                      :integer          default(0), not null
+#  cv_qualified_overtime_cb                             :integer          default(0), not null
+#  cv_qualified_overtime_count                          :integer
 #  cv_rental_expense_amt                                :decimal(12, 2)
 #  cv_rental_expense_cb                                 :integer          default(0), not null
 #  cv_rental_income_cb                                  :integer          default(0), not null
@@ -648,6 +650,14 @@ class Intake < ApplicationRecord
 
   def needs_help_with_backtaxes?
     needs_help_previous_year_1_yes? || needs_help_previous_year_2_yes? || needs_help_previous_year_3_yes?
+  end
+
+  GENERAL_REQUIRED_DOCUMENT_TYPES = [DocumentTypes::Identity, DocumentTypes::SsnItin].freeze
+
+  def missing_required_general_document_types
+    return [] if client.blank?
+
+    DocumentChecklist.new(self).missing_required.map(&:document_type) & GENERAL_REQUIRED_DOCUMENT_TYPES
   end
 
   def update_or_create_13614c_document(filename)

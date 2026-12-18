@@ -97,4 +97,36 @@ RSpec.describe DocAssessment, type: :model do
       end
     end
   end
+
+  describe "#smart_scan_label" do
+    let(:document) { create(:document) }
+
+    it "is :pass when Smart Scan agrees with the client" do
+      expect(build(:doc_assessment, :pass, document: document).smart_scan_label).to eq(:pass)
+    end
+
+    it "is :pass when a volunteer confirmed a failed verdict" do
+      expect(build(:doc_assessment, :fail, confirmed: true, document: document).smart_scan_label).to eq(:pass)
+    end
+
+    it "is :needs_review when Smart Scan disagrees with the client" do
+      expect(build(:doc_assessment, :fail, document: document).smart_scan_label).to eq(:needs_review)
+    end
+
+    it "is :needs_review when Smart Scan finished without a verdict" do
+      expect(build(:doc_assessment, :attention, document: document).smart_scan_label).to eq(:needs_review)
+    end
+
+    it "is :needs_review when Smart Scan could not analyze the document" do
+      expect(build(:doc_assessment, :failed, document: document).smart_scan_label).to eq(:needs_review)
+    end
+
+    it "is nil while the scan is pending" do
+      expect(build(:doc_assessment, document: document).smart_scan_label).to be_nil
+    end
+
+    it "is nil while the scan is processing" do
+      expect(build(:doc_assessment, :processing, document: document).smart_scan_label).to be_nil
+    end
+  end
 end

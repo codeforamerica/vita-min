@@ -1,0 +1,94 @@
+<table class="index-table documents-index-table documents-index-table--folder"
+       data-arrow-stacked="<%= image_path("icons/arrow_stacked.svg") %>"
+       data-arrow-asc="<%= image_path("icons/arrow_up.svg") %>"
+       data-arrow-desc="<%= image_path("icons/arrow_down.svg") %>">
+  <thead class="index-table__head">
+  <tr class="index-table__row">
+    <th scope="col" class="index-table__header document-column__doc-type sortable-column" data-sort-column="document_type">
+      <span><%= t("general.document_type") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
+    </th>
+
+    <% if can? :read, DocAssessment %>
+      <th scope="col" class="index-table__header document-column__smart-scan sortable-column" data-sort-column="smart_scan">
+        <span><%= t("hub.documents.index.smart_scan") %></span>
+        <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
+      </th>
+    <% end %>
+
+    <th scope="col" class="index-table__header document-column__edit-action">
+      <span class="sr-only"><%= t("hub.documents.index.edit_file_info") %></span>
+    </th>
+
+    <th scope="col" class="index-table__header document-column__file-name sortable-column" data-sort-column="display_name">
+      <span><%= t("hub.documents.index.file_name") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
+    </th>
+
+    <th scope="col" class="index-table__header document-column__upload-date sortable-column" data-sort-column="created_at">
+      <span><%= t("hub.documents.index.upload_date") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
+    </th>
+
+    <th scope="col" class="index-table__header document-column__uploaded-by sortable-column" data-sort-column="uploaded_by">
+      <span><%= t("hub.documents.index.uploaded_by") %></span>
+      <%= image_tag "icons/arrow_stacked.svg", alt: "", class: "sort-arrow" %>
+    </th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% documents.each do |document| %>
+    <tr id="document-<%= document.id %>" class="index-table__row">
+      <td class="index-table__cell document-column__doc-type" data-sort-column="document_type">
+        <% id_prefix = "" %>
+        <% id_prefix = "ID - " if DocumentTypes::IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
+        <% id_prefix = "SSN - " if DocumentTypes::SECONDARY_IDENTITY_TYPES.map(&:label).include?(document.document_type_label) %>
+        <%= id_prefix + document.document_type_label.to_s %>
+      </td>
+
+      <% if can? :read, DocAssessment %>
+        <td class="index-table__cell document-column__smart-scan" data-sort-column="smart_scan">
+          <%= render "hub/documents/smart_scan_label", document: document %>
+        </td>
+      <% end %>
+
+      <td class="index-table__cell document-column__edit-action">
+        <%= link_to(
+              t("hub.documents.index.edit_file_info"),
+              edit_hub_client_document_path(client_id: @client.id, id: document.id),
+              class: "button button--small button--secondary spacing-below-0"
+            ) %>
+      </td>
+
+      <td class="index-table__cell document-column__file-name" data-sort-column="display_name">
+        <%= link_to hub_client_document_path(client_id: @client.id, id: document.id), target: "_blank", rel: "noopener noreferrer" do %>
+          <%= document.display_name %> <%= t("hub.documents.index.empty_file") if document.upload.blob.byte_size.zero? %>
+        <% end %>
+      </td>
+
+      <td class="index-table__cell document-column__upload-date" data-sort-column="created_at" data-sort-value="<%= document.created_at.iso8601 %>">
+        <%= timestamp document.created_at %>
+      </td>
+
+      <td class="index-table__cell document-column__uploaded-by" data-sort-column="uploaded_by">
+        <%= document.uploaded_by_name_label %>
+      </td>
+    </tr>
+  <% end %>
+
+  <% if (defined?(tax_return) && tax_return.present?) %>
+    <% tax_return.missing_required_document_types.each do |missing_document_type| %>
+      <%= render "hub/documents/missing_document_row",
+                 label: missing_document_type.label,
+                 request_path: edit_take_action_hub_client_path(id: @client.id, tax_return: { id: tax_return.id }) %>
+    <% end %>
+  <% else %>
+    <% @client.intake&.missing_required_general_document_types&.each do |missing_document_type| %>
+      <%= render "hub/documents/missing_document_row",
+                 label: (missing_document_type == DocumentTypes::Identity ? "ID - " : "SSN - ") + missing_document_type.label,
+                 request_path: edit_take_action_hub_client_path(id: @client.id) %>
+    <% end %>
+  <% end %>
+  </tbody>
+</table>

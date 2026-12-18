@@ -124,6 +124,24 @@ module VitaMin
       2015 => [et.parse("2016-01-19 00:00:00"), et.parse("2016-04-18 23:59:59")]
     }
 
+    # Qualifying relative gross income limit (IRS, inflation-adjusted yearly). Shown on the 13614-C
+    # dependents table ("This person had less than $X of income"). Every year in tax_year_filing_seasons
+    # needs an entry (enforced by spec) -- add the new year at season rollover.
+    config.qualifying_relative_income_limit_by_tax_year = {
+      2026 => 5_300,
+      2025 => 5_200,
+      2024 => 5_050,
+      2023 => 4_700,
+      2022 => 4_400,
+      2021 => 4_300,
+      2020 => 4_300,
+      2019 => 4_200,
+      2018 => 4_150,
+      2017 => 4_050,
+      2016 => 4_050,
+      2015 => 4_000,
+    }
+
     # StateFile
     config.state_file_start_of_open_intake = et.parse('2025-01-15 00:00:00')
     config.state_file_tax_deadline = et.parse('2025-04-15 23:59:59')

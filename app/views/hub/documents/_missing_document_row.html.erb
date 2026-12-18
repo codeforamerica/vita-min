@@ -1,0 +1,29 @@
+<tr class="index-table__row index-table__row--missing">
+  <td class="index-table__cell document-column__doc-type">
+    <%= label %>
+  </td>
+
+  <% if can? :read, DocAssessment %>
+    <td class="index-table__cell document-column__smart-scan">
+      <%= render "hub/documents/status_label",
+                 status: "missing",
+                 text: t("hub.documents.index.missing"),
+                 tooltip: @last_outgoing_message_summary ? render("shared/message_summary", message_summary: @last_outgoing_message_summary) : t("hub.documents.index.no_message_sent"),
+                 tooltip_label: t("hub.documents.index.missing_tooltip_label") %>
+    </td>
+  <% end %>
+
+  <td class="index-table__cell document-column__edit-action">
+    <%= link_to(
+          t("hub.documents.index.request"),
+          request_path,
+          class: "button button--small button--secondary spacing-below-0"
+        ) %>
+  </td>
+
+  <td class="index-table__cell document-column__file-name"></td>
+
+  <td class="index-table__cell document-column__upload-date"></td>
+
+  <td class="index-table__cell"></td>
+</tr>

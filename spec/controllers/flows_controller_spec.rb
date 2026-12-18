@@ -115,6 +115,19 @@ RSpec.describe FlowsController do
     end
   end
 
+  describe '#index' do
+    render_views
+
+    it 'lists the gyr flows but not the state file flows' do
+      get :index
+
+      expect(response.body).to include('GetYourRefund Flow')
+      expect(response.body).to include('DIY Flow')
+      expect(response.body).not_to include('State File - Arizona')
+      expect(response.body).not_to include('State File - New York')
+    end
+  end
+
   describe '#show' do
     render_views
 
@@ -164,6 +177,85 @@ RSpec.describe FlowsController do
       it 'renders 404' do
         expect do
           get :show, params: { id: :aardvark }
+        end.to raise_error(ActionController::RoutingError)
+      end
+    end
+
+    context 'season banner' do
+      before do
+        @request.host = MultiTenantService.new(:gyr).host
+      end
+
+      it 'links to session toggles and flipper' do
+        get :show, params: { id: :gyr }
+
+        expect(response.body).to include('Session toggles')
+        expect(response.body).to include("#{Rails.configuration.gyr_url}/hub/flipper")
+      end
+
+      context 'when the season is closed' do
+        before do
+          session[:session_toggles] = { 'app_time' => (Rails.configuration.end_of_intake + 1.day).iso8601 }
+        end
+
+        it 'shows the closed season banner' do
+          get :show, params: { id: :gyr }
+
+          expect(response.body).to include("this flow's season is closed")
+          expect(response.body).to include('Jump to start of season')
+        end
+      end
+
+      context 'when the season is open' do
+        before do
+          session[:session_toggles] = { 'app_time' => (Rails.configuration.start_of_open_intake + 1.day).iso8601 }
+        end
+
+        it 'does not show the banner' do
+          get :show, params: { id: :gyr }
+
+          expect(response.body).not_to include('Jump to start of season')
+        end
+      end
+    end
+  end
+
+  describe '#jump_to_season_start' do
+    context 'for the gyr flow' do
+      before do
+        @request.host = MultiTenantService.new(:gyr).host
+        session[:session_toggles] = {
+          'app_time' => (Rails.configuration.end_of_intake + 1.day).iso8601,
+          'end_of_intake' => (Rails.configuration.start_of_open_intake - 1.day).iso8601,
+        }
+      end
+
+      it 'sets app time to the start of open intake and clears an end of intake override that keeps it closed' do
+        post :jump_to_season_start, params: { id: :gyr }
+
+        expect(session[:session_toggles]['app_time']).to eq(Rails.configuration.start_of_open_intake)
+        expect(session[:session_toggles]).not_to have_key('end_of_intake')
+        expect(response).to redirect_to(flow_path(id: :gyr))
+      end
+    end
+
+    context 'for a state file flow' do
+      before do
+        @request.host = MultiTenantService.new(:statefile).host
+      end
+
+      it 'sets app time to the start of state file open intake' do
+        post :jump_to_season_start, params: { id: :state_file_az }
+
+        expect(session[:session_toggles]['app_time']).to eq(Rails.configuration.state_file_start_of_open_intake)
+        expect(response).to redirect_to(flow_path(id: :state_file_az))
+      end
+    end
+
+    context 'for a nonexistent flow' do
+      it 'renders 404' do
+        expect do
+          post :jump_to_season_start, params: { id: :aardvark }
         end.to raise_error(ActionController::RoutingError)
       end
     end
