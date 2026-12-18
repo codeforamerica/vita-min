@@ -35,7 +35,7 @@ class UpgradeUsersDeviseInvitations < ActiveRecord::Migration[8.1]
         invitation_token: resource.invitation_token,
         invitation_created_at: resource.invitation_created_at,
         invitation_sent_at: resource.invitation_sent_at,
-        invitation_accepted_at: resource.invitation_accepted_at,
+        invitation_accepted_at: resource.invitation_accepted_at || (resource.invitation_token.nil? ? resource.invitation_created_at : nil),
         resource_created_at: resource.invitation_created_at,
         invite_key: invite_key,
         invite_key_digest: Digest::SHA256.hexdigest(['User', 'email', resource.email.to_s].join("\0")),
