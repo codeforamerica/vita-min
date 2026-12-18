@@ -368,6 +368,7 @@ class User < ApplicationRecord
     #   returning a user account with AdminRole, if one exists
     user = matching_users.where(role_type: "AdminRole").first || matching_users.first
     user.update!(external_provider: oauth2_provider_name, external_uid: auth_hash['uid']) if user.present? && user.external_uid.nil?
+    user.accept_invitation! if user.present? && user.invitation_pending?
     user
   end
 

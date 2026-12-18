@@ -990,6 +990,33 @@ RSpec.describe User, type: :model, requires_default_vita_partners: true do
         expect(User.from_omniauth(auth_hash)).to eq nil
       end
     end
+
+    context "has a pending invitation" do
+      let!(:user) { create :invited_user, email: email }
+
+      it "accepts the invitation so the user can sign in" do
+        expect(user.invitation_pending?).to eq true
+        expect(user.active_for_authentication?).to eq false
+
+        expect(User.from_omniauth(auth_hash)).to eq user
+
+        user.reload
+        expect(user.invitation_pending?).to eq false
+        expect(user.invitation_accepted_at).to be_present
+        expect(user.devise_invitations.last.invitation_token).to be_nil
+        expect(user.active_for_authentication?).to eq true
+      end
+    end
+
+    context "has an accepted invitation" do
+      let!(:user) { create :accepted_invite_user, email: email }
+
+      it "does not change the accepted invitation" do
+        expect do
+          User.from_omniauth(auth_hash)
+        end.not_to change { user.reload.invitation_accepted_at }
+      end
+    end
   end
 
   describe "#has_lead_dashboard_access?" do
