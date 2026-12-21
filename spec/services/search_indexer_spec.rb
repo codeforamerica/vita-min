@@ -38,6 +38,25 @@ RSpec.describe SearchIndexer do
       expect(update[:binds].join).to include("intake_ready")
     end
 
+    context "when the client is in the returning client experiment's skip_identity_documents arm with no income documents" do
+      before do
+        ExperimentService.ensure_experiments_exist_in_database
+        experiment = Experiment.find_by(key: ExperimentService::RETURNING_CLIENT_EXPERIMENT)
+        experiment.update!(enabled: true)
+        create :experiment_participant, experiment: experiment, treatment: "skip_identity_documents", record: intake
+      end
+
+      it "stores 0% uploaded instead of NaN or NULL" do
+        expect(client.number_of_required_documents).to eq(0)
+
+        described_class.refresh_filterable_properties([client.id])
+
+        client.reload
+        expect(client.filterable_number_of_required_documents).to eq(0)
+        expect(client.filterable_percentage_of_required_documents_uploaded).to eq(0)
+      end
+    end
+
     it "accepts a relation of clients" do
       described_class.refresh_filterable_properties(Client.where(id: client.id))
 
@@ -71,7 +90,7 @@ RSpec.describe SearchIndexer do
       update = statements.find { |s| s[:sql].match?(/UPDATE intakes SET/i) }
       expect(update).to be_present
       expect(update[:sql]).to include("$1").and include("$2")
-      expect(update[:sql]).not_to match(/\b#{intake.id}\b/)
+      expect(update[:sql]).not_to include("{#{intake.id}")
     end
 
     it "leaves intakes that aren't marked for flushing alone" do

@@ -32,6 +32,8 @@ class SearchIndexer
         end
 
       attributes = Client.where(id: client_ids).includes(:tax_returns, :documents, intake: :dependents).map do |client|
+        number_of_required_documents = client.number_of_required_documents
+        number_of_required_documents_uploaded = client.number_of_required_documents_uploaded
         {
           id: client.id,
           filterable_tax_return_properties: client.tax_returns.map do |tr|
@@ -46,9 +48,10 @@ class SearchIndexer
             }
           end,
           filterable_product_year: client.intake&.product_year, # we expect clients to always have an intake, it's only in factory-land that this is needed
-          filterable_number_of_required_documents_uploaded: client.number_of_required_documents_uploaded,
-          filterable_number_of_required_documents: client.number_of_required_documents,
-          filterable_percentage_of_required_documents_uploaded: client.number_of_required_documents_uploaded / client.number_of_required_documents.to_f,
+          filterable_number_of_required_documents_uploaded: number_of_required_documents_uploaded,
+          filterable_number_of_required_documents: number_of_required_documents,
+          filterable_percentage_of_required_documents_uploaded:
+            number_of_required_documents.zero? ? 0 : number_of_required_documents_uploaded / number_of_required_documents.to_f,
         }
       end
       return unless attributes.present?
