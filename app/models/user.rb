@@ -13,11 +13,7 @@
 #  external_uid                    :string
 #  failed_attempts                 :integer          default(0), not null
 #  high_quality_password_as_of     :datetime
-#  invitation_accepted_at          :datetime
-#  invitation_created_at           :datetime
 #  invitation_limit                :integer
-#  invitation_sent_at              :datetime
-#  invitation_token                :string
 #  invitations_count               :integer          default(0)
 #  last_sign_in_at                 :datetime
 #  last_sign_in_ip                 :string
@@ -36,7 +32,6 @@
 #  timezone                        :string           default("America/New_York"), not null
 #  created_at                      :datetime         not null
 #  updated_at                      :datetime         not null
-#  invited_by_id                   :bigint
 #  role_id                         :bigint           not null
 #
 # Indexes
@@ -55,7 +50,9 @@
 class User < ApplicationRecord
   include PgSearch::Model
   devise :database_authenticatable, :lockable, :timeoutable, :trackable, :invitable, :recoverable,
-         :omniauthable, omniauth_providers: [:google_oauth2]
+         :omniauthable, omniauth_providers: [:google_oauth2], create_resource_on_invitation: true
+
+  self.ignored_columns = %w[invitation_token invitation_created_at invitation_sent_at invitation_accepted_at invited_by_id]
 
   pg_search_scope :search, against: [
     :email, :id, :name, :phone_number, :role_type
@@ -322,9 +319,29 @@ class User < ApplicationRecord
     super && !suspended?
   end
 
+  # Suspends the given users (keeping the original suspended_at for anyone already suspended) and
+  # unassigns every tax return assigned to them. Uses bulk updates, so the TaxReturn callbacks that
+  # touch the client and refresh the search index are replicated here.
+  def self.suspend_and_unassign_clients(users)
+    user_ids = users.pluck(:id)
+    return if user_ids.empty?
+
+    tax_returns = TaxReturn.where(assigned_user_id: user_ids)
+    affected_client_ids = tax_returns.distinct.pluck(:client_id)
+    now = Time.current
+
+    transaction do
+      tax_returns.update_all(assigned_user_id: nil, updated_at: now)
+      Client.where(id: affected_client_ids).update_all(last_internal_or_outgoing_interaction_at: now, updated_at: now)
+      where(id: user_ids, suspended_at: nil).update_all(suspended_at: now)
+    end
+
+    affected_client_ids.each_slice(1000) { |client_ids| SearchIndexer.refresh_filterable_properties(client_ids) }
+  end
+
   def suspend!
-    assigned_tax_returns.update(assigned_user: nil)
-    update_columns(suspended_at: DateTime.now)
+    self.class.suspend_and_unassign_clients(User.where(id: id))
+    reload
   end
 
   def activate!
@@ -351,6 +368,7 @@ class User < ApplicationRecord
     #   returning a user account with AdminRole, if one exists
     user = matching_users.where(role_type: "AdminRole").first || matching_users.first
     user.update!(external_provider: oauth2_provider_name, external_uid: auth_hash['uid']) if user.present? && user.external_uid.nil?
+    user.accept_invitation! if user.present? && user.invitation_pending?
     user
   end
 

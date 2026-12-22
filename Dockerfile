@@ -1,4 +1,6 @@
-FROM ruby:4.0.6
+FROM ruby:4.0.10
+
+RUN useradd -u 789 -m gyruser
 
 # The Docker environment is based on Debian buster, which used to be called stable Debian, but is now called oldstable.
 RUN apt-get update --allow-releaseinfo-change
@@ -35,6 +37,7 @@ ENV VITA_MIN_JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64
 ADD . /app
 WORKDIR /app
 ADD package.json yarn.lock .yarnrc.yml /app/
+ADD patches /app/patches
 RUN NODE_ENV=production yarn install --immutable
 ADD .ruby-version Gemfile Gemfile.lock /app/
 
@@ -62,5 +65,9 @@ RUN { set -a && . ./.aptible.env && set +a; } 2>/dev/null \
 RUN echo "IRB.conf[:USE_AUTOCOMPLETE] = false" > ./.irbrc
 
 EXPOSE 3000
+
+RUN chown -R 789:789 /app
+RUN chmod 700 /app
+USER 789:789
 
 CMD ["bundle", "exec", "rails", "s", "-b", "0.0.0.0", "-p", "3000"]

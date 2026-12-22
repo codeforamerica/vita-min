@@ -96,6 +96,8 @@
 #  cv_p2_notes_comments                                 :string
 #  cv_paid_alimony_w_spouse_ssn_amt                     :decimal(12, 2)
 #  cv_paid_alimony_w_spouse_ssn_cb                      :integer          default(0), not null
+#  cv_qualified_overtime_cb                             :integer          default(0), not null
+#  cv_qualified_overtime_count                          :integer
 #  cv_rental_expense_amt                                :decimal(12, 2)
 #  cv_rental_expense_cb                                 :integer          default(0), not null
 #  cv_rental_income_cb                                  :integer          default(0), not null
@@ -199,6 +201,7 @@
 #  has_primary_ip_pin                                   :integer          default(0), not null
 #  has_spouse_ip_pin                                    :integer          default(0), not null
 #  has_ssn_of_alimony_recipient                         :integer          default(0), not null
+#  hashed_email                                         :string
 #  hashed_primary_ssn                                   :string
 #  hashed_spouse_ssn                                    :string
 #  have_income_tax_documents                            :integer          default(0)
@@ -387,6 +390,7 @@
 #  index_intakes_on_completed_at                           (completed_at) WHERE (completed_at IS NOT NULL)
 #  index_intakes_on_email_address                          (email_address)
 #  index_intakes_on_email_domain                           (email_domain)
+#  index_intakes_on_hashed_email                           (hashed_email)
 #  index_intakes_on_hashed_primary_ssn                     (hashed_primary_ssn)
 #  index_intakes_on_locale                                 (locale)
 #  index_intakes_on_matching_previous_year_intake_id       (matching_previous_year_intake_id)

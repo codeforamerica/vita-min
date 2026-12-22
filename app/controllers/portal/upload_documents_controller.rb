@@ -1,6 +1,7 @@
 module Portal
   class UploadDocumentsController < PortalController
-    helper_method :prev_path, :next_path, :illustration_path, :illustration_folder, :current_path, :document_type, :destroy_document_path
+    include GyrDocuments
+    helper_method :prev_path, :next_path, :current_path, :document_type, :destroy_document_path
     layout "document_upload"
     helper_method :document_type_keys
     before_action :set_paper_trail_whodunnit
@@ -39,8 +40,10 @@ module Portal
       @form = form_class.new(current_client.intake, form_params)
       if @form.valid?
         @form.save
-        current_client.tax_returns.each do |tax_return|
-          tax_return.transition_to!(:intake_ready) if %w(intake_in_progress intake_needs_doc_help).include? tax_return.current_state
+        if has_all_required_docs?(current_client.intake)
+          intake_transition_to(current_client.intake, next_intake_state(current_client.intake),
+                               when_current_is: [:intake_in_progress, :intake_needs_doc_help],
+                               auto_advanced: true)
         end
         flash[:notice] = I18n.t("portal.upload_documents.success")
         redirect_to portal_upload_documents_path(document_type: form_params[:document_type])
@@ -68,8 +71,6 @@ module Portal
     def document_type
       @document_type || DocumentTypes::Other
     end
-
-    def illustration_path; end
 
     def destroy_document_path(document)
       portal_upload_document_path(id: document.id, document_type: document.document_type)

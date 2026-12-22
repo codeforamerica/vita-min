@@ -1,6 +1,7 @@
 module Questions
   class PhoneVerificationController < QuestionsController
     include AnonymousIntakeConcern
+    include VerificationCodeRateLimitConcern
     before_action :send_verification_code, only: [:edit]
 
     layout "intake"
@@ -15,6 +16,10 @@ module Questions
 
     private
 
+    def verification_contact_info
+      current_intake.sms_phone_number
+    end
+
     def send_verification_code
       return redirect_to Questions::CellPhoneNumberController.to_path_helper if current_intake.sms_phone_number.blank?
 
@@ -25,10 +30,6 @@ module Questions
         client_id: current_intake.client_id,
         service_type: :gyr
       )
-    end
-
-    def illustration_path
-      "contact-preference.svg"
     end
   end
 end

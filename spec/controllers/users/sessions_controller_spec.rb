@@ -31,12 +31,12 @@ RSpec.describe Users::SessionsController do
 
   describe "#create" do
     let(:email) { "user@example.com" }
-    let!(:user) { create :user, email: email, password: "vitavitavitavita", should_enforce_strong_password: false }
+    let!(:user) { create :user, email: email, password: "correct-horse-battery-staple", should_enforce_strong_password: false }
     let(:params) do
       {
         user: {
           email: email,
-          password: "vitavitavitavita"
+          password: "correct-horse-battery-staple"
         }
       }
     end
@@ -151,6 +151,22 @@ RSpec.describe Users::SessionsController do
 
         expect(flash[:alert]).to eq I18n.t("controllers.users.sessions_controller.must_use_admin_sign_in")
       end
+    end
+  end
+
+  describe "#destroy" do
+    let(:user) { create(:user) }
+
+    before do
+      allow(Rails.configuration).to receive(:google_login_enabled).and_return true
+      sign_in user
+    end
+
+    it "signs the user out without requiring user params" do
+      delete :destroy
+
+      expect(response).to redirect_to root_path
+      expect(subject.current_user).to be_nil
     end
   end
 

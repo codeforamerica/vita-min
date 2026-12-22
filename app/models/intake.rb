@@ -96,6 +96,8 @@
 #  cv_p2_notes_comments                                 :string
 #  cv_paid_alimony_w_spouse_ssn_amt                     :decimal(12, 2)
 #  cv_paid_alimony_w_spouse_ssn_cb                      :integer          default(0), not null
+#  cv_qualified_overtime_cb                             :integer          default(0), not null
+#  cv_qualified_overtime_count                          :integer
 #  cv_rental_expense_amt                                :decimal(12, 2)
 #  cv_rental_expense_cb                                 :integer          default(0), not null
 #  cv_rental_income_cb                                  :integer          default(0), not null
@@ -199,6 +201,7 @@
 #  has_primary_ip_pin                                   :integer          default(0), not null
 #  has_spouse_ip_pin                                    :integer          default(0), not null
 #  has_ssn_of_alimony_recipient                         :integer          default(0), not null
+#  hashed_email                                         :string
 #  hashed_primary_ssn                                   :string
 #  hashed_spouse_ssn                                    :string
 #  have_income_tax_documents                            :integer          default(0)
@@ -387,6 +390,7 @@
 #  index_intakes_on_completed_at                           (completed_at) WHERE (completed_at IS NOT NULL)
 #  index_intakes_on_email_address                          (email_address)
 #  index_intakes_on_email_domain                           (email_domain)
+#  index_intakes_on_hashed_email                           (hashed_email)
 #  index_intakes_on_hashed_primary_ssn                     (hashed_primary_ssn)
 #  index_intakes_on_locale                                 (locale)
 #  index_intakes_on_matching_previous_year_intake_id       (matching_previous_year_intake_id)
@@ -465,6 +469,9 @@ class Intake < ApplicationRecord
     if email_address.present?
       self.email_domain = email_address.split('@').last.downcase
       self.canonical_email_address = CanonicalEmail.get(email_address)
+    end
+    if email_address_changed?
+      self.hashed_email = EmailHashingService.hash(email_address)
     end
     if primary_ssn_changed?
       self.primary_last_four_ssn = primary_ssn&.last(4)
@@ -643,6 +650,14 @@ class Intake < ApplicationRecord
 
   def needs_help_with_backtaxes?
     needs_help_previous_year_1_yes? || needs_help_previous_year_2_yes? || needs_help_previous_year_3_yes?
+  end
+
+  GENERAL_REQUIRED_DOCUMENT_TYPES = [DocumentTypes::Identity, DocumentTypes::SsnItin].freeze
+
+  def missing_required_general_document_types
+    return [] if client.blank?
+
+    DocumentChecklist.new(self).missing_required.map(&:document_type) & GENERAL_REQUIRED_DOCUMENT_TYPES
   end
 
   def update_or_create_13614c_document(filename)

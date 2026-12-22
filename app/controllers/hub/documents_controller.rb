@@ -12,6 +12,18 @@ module Hub
     def index
       @client = Hub::ClientsController::HubClientPresenter.new(@client)
       @documents = sorted_documents.active
+      @use_folders = Flipper.enabled?(:new_document_tab)
+      if @use_folders
+        @folder_alerts = Hub::DocumentFolderAlertsPresenter.new(
+          client: @client,
+          include_needs_review: can?(:read, DocAssessment)
+        )
+        @grouped_documents = group_documents_into_folders(
+          @documents.includes(:latest_assessment),
+          extra_years: [@folder_alerts.missing_documents_year].compact
+        )
+        @last_outgoing_message_summary = RecentMessageSummaryService.outgoing_messages([@client.id])[@client.id]
+      end
     end
 
     def archived
@@ -95,9 +107,26 @@ module Hub
     def sorted_documents
       @sort_order = sort_order
       @sort_column = sort_column
-      @sort_column == 'tax_return' ?
-        @documents.except(:order).includes(:tax_return).order('tax_return.year' => @sort_order) :
-        @documents.except(:order).order({ @sort_column => @sort_order })
+      documents = @documents.except(:order).includes(:uploaded_by)
+      return documents.order({ @sort_column => @sort_order }) unless @sort_column == "uploaded_by"
+
+      documents
+        .joins("LEFT JOIN users uploaded_by_users ON documents.uploaded_by_type = 'User' AND uploaded_by_users.id = documents.uploaded_by_id")
+        .joins("LEFT JOIN intakes uploaded_by_intakes ON documents.uploaded_by_type = 'Client' AND uploaded_by_intakes.client_id = documents.uploaded_by_id")
+        .order(Arel.sql(uploaded_by_sort_sql))
+    end
+
+    # Mirrors Document#uploaded_by_name_label so the column sorts by the name volunteers see.
+    def uploaded_by_sort_sql
+      system_label = Document.connection.quote(I18n.t("hub.documents.index.system_generated_doc"))
+      direction = @sort_order == "desc" ? "DESC" : "ASC"
+      <<~SQL.squish
+        LOWER(CASE documents.uploaded_by_type
+          WHEN 'User' THEN uploaded_by_users.name
+          WHEN 'Client' THEN uploaded_by_intakes.preferred_name
+          ELSE #{system_label}
+        END) #{direction}, documents.id #{direction}
+      SQL
     end
 
     def log_document_access!
@@ -116,11 +145,33 @@ module Hub
     end
 
     def sort_column
-      %w[created_at display_name document_type tax_return].include?(params[:column]) ? params[:column] : "document_type"
+      %w[created_at display_name document_type uploaded_by].include?(params[:column]) ? params[:column] : "document_type"
     end
 
     def sort_order
       %w[asc desc].include?(params[:order]) ? params[:order] : "asc"
+    end
+
+    GENERAL_DOC_TYPES = (DocumentTypes::IDENTITY_TYPES + DocumentTypes::SECONDARY_IDENTITY_TYPES).map(&:key).to_set.freeze
+
+    def group_documents_into_folders(documents, extra_years: [])
+      general_docs = []
+      docs_by_tax_return_id = Hash.new { |hash, key| hash[key] = [] }
+
+      documents.includes(:tax_return).each do |doc|
+        if doc.tax_return.nil? || GENERAL_DOC_TYPES.include?(doc.document_type)
+          general_docs << doc
+        else
+          docs_by_tax_return_id[doc.tax_return_id] << doc
+        end
+      end
+
+      year_folders = @client.tax_returns.to_h do |tax_return|
+        [tax_return.year, { tax_return: tax_return, documents: docs_by_tax_return_id[tax_return.id] }]
+      end
+      extra_years.each { |year| year_folders[year] ||= { tax_return: nil, documents: [] } }
+
+      { general: general_docs, years: year_folders.sort_by { |year, _| -year } }
     end
   end
 end

@@ -87,6 +87,12 @@ class MultiTenantService
     end
   end
 
+  # Formatted as US currency (e.g. "$5,300") regardless of locale, to match the 13614-C in both languages.
+  def qualifying_relative_income_limit(time = DateTime.now)
+    limit = Rails.configuration.qualifying_relative_income_limit_by_tax_year.fetch(current_tax_year(time))
+    ActiveSupport::NumberHelper.number_to_currency(limit, precision: 0, locale: :en)
+  end
+
   def between_deadline_and_end_of_in_progress_intake?(now = DateTime.now)
     now.between?(Rails.configuration.tax_deadline, Rails.configuration.end_of_in_progress_intake)
   end
@@ -116,9 +122,9 @@ class MultiTenantService
   def twilio_creds
     key_prefix = "TWILIO_#{service_type.to_s.upcase}"
     @_twlio_creds ||= {
-      account_sid: EnvironmentCredentials["#{key_prefix}_ACCOUNT_SID"],
-      auth_token: EnvironmentCredentials["#{key_prefix}_AUTH_TOKEN"],
-      messaging_service_sid: EnvironmentCredentials["#{key_prefix}_MESSAGING_SERVICE_SID"]
+      account_sid: ENV["#{key_prefix}_ACCOUNT_SID"],
+      auth_token: ENV["#{key_prefix}_AUTH_TOKEN"],
+      messaging_service_sid: ENV["#{key_prefix}_MESSAGING_SERVICE_SID"]
     }
   end
 

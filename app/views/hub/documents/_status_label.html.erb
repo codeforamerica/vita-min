@@ -1,0 +1,14 @@
+<span class="label--status" data-status="<%= status %>">
+  <%= text %>
+  <% if local_assigns[:tooltip].present? %>
+    <%= tag.button(
+          type: "button",
+          class: "tooltip label--status__info",
+          title: tooltip,
+          data: { position: "top" },
+          aria: { label: tooltip_label }
+        ) do %>
+      <%= image_tag "icons/info.svg", alt: "" %>
+    <% end %>
+  <% end %>
+</span>

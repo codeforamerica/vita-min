@@ -100,4 +100,44 @@ describe RecentMessageSummaryService do
       end
     end
   end
+
+  describe ".outgoing_messages" do
+    let(:client) { create(:client, intake: build(:intake, preferred_name: "Client Name")) }
+    let(:user) { create(:user, name: "User Name") }
+
+    context "given a client ID with no messages" do
+      it "returns an empty hash" do
+        expect(RecentMessageSummaryService.outgoing_messages([client.id])).to eq({})
+      end
+    end
+
+    context "with only incoming messages" do
+      before do
+        create :incoming_email, client: client, body_plain: "Hi there"
+        create :incoming_text_message, client: client, body: "Hello"
+      end
+
+      it "returns an empty hash" do
+        expect(RecentMessageSummaryService.outgoing_messages([client.id])).to eq({})
+      end
+    end
+
+    context "with incoming and outgoing messages" do
+      let(:time) { DateTime.new(2021, 3, 20, 0, 0, 0) }
+
+      before do
+        create :outgoing_email, created_at: DateTime.new(2021, 3, 18, 0, 0, 0), user: user, client: client, body: "Old email"
+        Timecop.freeze(time) do
+          create :outgoing_text_message, user: user, client: client, body: "Please upload your W-2"
+        end
+        create :incoming_email, created_at: DateTime.new(2021, 3, 21, 0, 0, 0), client: client, body_plain: "Newer incoming email"
+        create :incoming_portal_message, created_at: DateTime.new(2021, 3, 22, 0, 0, 0), client: client, body: "Newer portal message"
+      end
+
+      it "returns the most recent outgoing message, ignoring incoming ones" do
+        expect(RecentMessageSummaryService.outgoing_messages([client.id])).to(
+          eq({ client.id => { body: "Please upload your W-2", date: time, author: "User Name" } }))
+      end
+    end
+  end
 end

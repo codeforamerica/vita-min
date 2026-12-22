@@ -131,6 +131,31 @@ describe Document do
       end
     end
 
+    describe "#validate_filename_length" do
+      let(:document) { build :document }
+
+      before do
+        document.upload.attach(io: File.open(attachment), filename: filename)
+      end
+
+      context "with a filename at the maximum length" do
+        let(:filename) { "#{"a" * (Document::MAX_FILENAME_LENGTH - 4)}.png" }
+
+        it "is valid" do
+          expect(document).to be_valid
+        end
+      end
+
+      context "with a filename over the maximum length" do
+        let(:filename) { "#{"a" * (Document::MAX_FILENAME_LENGTH - 3)}.png" }
+
+        it "rejects the file with a human readable error" do
+          expect(document).not_to be_valid
+          expect(document.errors[:upload]).to include "The file name is too long. Please rename the file to 255 characters or fewer and upload it again."
+        end
+      end
+    end
+
     context "with a corrupted pdf upload" do
       let(:document) { build :document, document_type: DocumentTypes::UnsignedForm8879.key, upload_path: Rails.root.join("spec", "fixtures", "files", "corrupted.pdf") }
       it "rejects the file as invalid" do
@@ -224,6 +249,27 @@ describe Document do
     end
   end
 
+  describe ".truncate_filename" do
+    it "leaves filenames at or under the maximum length unchanged" do
+      filename = "#{"a" * (Document::MAX_FILENAME_LENGTH - 4)}.pdf"
+      expect(Document.truncate_filename(filename)).to eq filename
+    end
+
+    it "shortens long filenames to the maximum length, keeping the extension" do
+      truncated = Document.truncate_filename("#{"a" * 1000}.pdf")
+
+      expect(truncated.length).to eq Document::MAX_FILENAME_LENGTH
+      expect(truncated).to end_with "aaa.pdf"
+    end
+
+    it "shortens filenames with a very long extension to the maximum length" do
+      truncated = Document.truncate_filename("a.#{"b" * 1000}")
+
+      expect(truncated.length).to eq Document::MAX_FILENAME_LENGTH
+      expect(truncated).to start_with "a.bbb"
+    end
+  end
+
   describe "before_save" do
     context "when created with a display_name and attachment" do
       let(:document) { build :document, display_name: "HumanReadable.jpg" }
@@ -295,6 +341,24 @@ describe Document do
       it_behaves_like "an internal interaction" do
         let(:subject) { build :document, uploaded_by: nil }
       end
+    end
+  end
+
+  describe "#uploaded_by_name_label" do
+    it "returns the volunteer's name when a user uploaded it" do
+      document = build :document, uploaded_by: build(:user, name: "Vera Volunteer")
+      expect(document.uploaded_by_name_label).to eq "Vera Volunteer"
+    end
+
+    it "returns the client's preferred name when the client uploaded it" do
+      client = create :client, intake: build(:intake, preferred_name: "Carla Client")
+      document = build :document, client: client, uploaded_by: client
+      expect(document.uploaded_by_name_label).to eq "Carla Client"
+    end
+
+    it "returns the auto-generated label when there is no uploader" do
+      document = build :document, uploaded_by: nil
+      expect(document.uploaded_by_name_label).to eq "Auto-generated"
     end
   end
 end

@@ -93,6 +93,9 @@ es:
   controllers:
     application_controller:
       maintenance: GetYourRefund.org estará inactivo para mantenimiento programado durante aproximadamente 1 hora a partir de %{time}.
+      maintenance_page:
+        body: Actualmente estamos realizando mantenimiento programado para mejorar nuestros sistemas. Volveremos en breve. Gracias por su paciencia.
+        title: Estamos realizando mantenimiento programado
       redirect: Usted ha perdidio su tiquete. En producción,  lo redireccionaremos al inicio.
     dependents_controller:
       removed_dependent: Eliminó %{full_name}.
@@ -120,6 +123,7 @@ es:
     formats:
       default: "%-m/%-d/%Y"
       long: "%-d de %B de %Y"
+      month_day: "%-d de %B"
   devise:
     failure:
       invalid: Correo o contraseña incorrectos. Después de 5 intentos de inicio de sesión, las cuentas se bloquean.
@@ -196,7 +200,7 @@ es:
           p1: Ciudadano o residente de los Estados Unidos
           p2: Estudiantes internacionales no residentes
           p3: Debe tener números de identificación e información de ingresos para poder presentar la declaración
-          p4: Menos de $89,000 de ingresos en el hogar
+          p4: Menos de $95,000 de ingresos en el hogar
         subtitle: Este servicio le ayuda a presentar sus declaraciones de impuestos federales y estatales y a maximizar su reembolso.
         title: Use "Declarar por mi cuenta"" para presentar sus impuestos federales y estatales - Para comenzar aseurese de que califica
   documents:
@@ -470,12 +474,16 @@ es:
       1095-a: Seguro de salud
       1099-r: Ingreso de jubilación
       care_provider_statement: Declaración del Proveedor de Cuidados
+      direct_deposit_information: Información de depósito directo
       email_attachment: Adjunto de correo electrónico
       employment: Documentos de empleo
+      estimated_tax_receipts: Recibos de pagos de impuestos estimados
       id: Identificación
       ira_statement: Declaración de plan de pensión (IRA)
+      irs_ip_pin_letter: Carta del PIN de Protección de Identidad (IP PIN) del IRS
       original_13614-C: Original 13614-C
       other: Otros documentos
+      personal_ledger: Registro personal
       primary_identification:
         drivers_license: Licencia de conducción (EE. UU.)
         employer_id: Identificación del empleador
@@ -879,7 +887,7 @@ es:
       edit_13614c_form_page1:
         fields:
           apt: Apt.
-          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de $5,050 de ingresos?"
+          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de %{income_limit} de ingresos?"
           blind: Legalmente invidente/ciego
           can_be_claimed_by_other: "¿Es esta persona que califica como hijo o familiar de otra persona?"
           claimed_by_another: Can anyone else claim the taxpayer or spouse on their tax return?
@@ -895,7 +903,7 @@ es:
           issued_ippin: Issued IPPIN
           job_title: Título de puesto
           last_name: Apellido
-          lived_or_worked_in_two_or_more_states: Did you live or work in two or more states in 2024?
+          lived_in_two_or_more_states: Did you live in two or more states in %{current_tax_year}?
           lived_without_spouse: Did you and your spouse live apart all of the last 6 months of the year
           middle_initial: Inicial de su segundo nombre
           months_in_home: "# o número de meses que vivió en su casa el año pasado:"
@@ -919,7 +927,7 @@ es:
           spouse_us_citizen: "¿El cónyuge es ciudadano de EE.UU.?"
           us_citizen: Ciudadano de los Estados Unidos
           was_full_time_student: Estudiante a tiempo completo
-          was_married: Single or Married as of 12/31/2024
+          was_married: Single or Married as of 12/31/%{current_tax_year}
           was_student: Estudiante a tiempo completo el año pasado
         last_year_was_your_spouse: 'El año pasado, ¿fue su cónyuge:'
         last_year_were_you: 'El año pasado, ¿fue su usted:'
@@ -1109,7 +1117,7 @@ es:
           no_team_assignments: No hay asignaciones de equipo para mostrar en este momento
           pager: Mostrando %{start_range} - %{end_range} de %{total}
           role: Role
-          title: Asignación de equipo
+          title: Asignaciónes de equipo activo
         title: Panel
         total_number_of_returns: Número total de devoluciones
         total_returns_in_html: Rentabilidad total en [<strong>%{stage}</strong>]
@@ -1126,16 +1134,29 @@ es:
       index:
         add_doc: Agregar documento
         archived_documents: Documentos archivados
-        client_doc: Cliente
-        edit_file_info: Editar información del archivo
+        edit_file_info: Editar
         empty_file: "(archivo vacío)"
         file_name: Nombre de archivo
-        needs_review: Needs Review
+        folder_alert:
+          missing:
+            one: "%{count} documento faltante."
+            other: "%{count} documentos faltantes."
+          needs_review:
+            one: "%{count} documento necesita revisión."
+            other: "%{count} documentos necesitan revisión."
+        general_docs: Documentos Generales
+        missing: Falta
+        missing_tooltip_label: Último mensaje enviado al cliente
+        needs_review: Needs review
+        needs_review_tooltip_label: Por qué necesita revisión
+        no_message_sent: No se han enviado mensajes
         not_needed_docs: documentos no necesario debido al experimento.
         pass: Pass
+        request: Solicitar
         smart_scan: Smart Scan
         system_generated_doc: Auto-generado
         upload_date: Fecha de carga
+        uploaded_by: Subido por
       smart_scan_card:
         is_accurate: "%{document_type} is accurate"
         is_inaccurate: 'Suggested document type: %{document_type}.'
@@ -1977,6 +1998,11 @@ es:
   outgoing_email_mailer:
     user_message:
       unsubscribe: Si deseas cancelar la suscripción a los correos electrónicos, haz clic <a href="%{unsubscribe_link}">aquí</a>.
+  pdf_filler:
+    f13614c:
+      check_by_mail_explanation: "[PLACEHOLDER COPY] Client requested a refund check by mail."
+      installment_agreement_explanation: "[PLACEHOLDER COPY] Client wants to set up an installment agreement."
+      mail_payment_explanation: "[PLACEHOLDER COPY] Client requested to mail their payment to the IRS."
   portal:
     client_logins:
       account_locked:
@@ -1995,6 +2021,7 @@ es:
         errors:
           bad_input: ID de cliente o los 4 últimos de SSN/ITIN incorrectos. Después de 3 intentos fallidos, las cuentas se bloquean.
           bad_verification_code: Código incorrecto. Después de 3 intentos fallidos, las cuentas se bloquean.
+          too_many_requests: Ha alcanzado el límite de solicitud de códigos. Puede intentar de nuevo en una hora.
       new:
         created_an_account_last_year: "¿Necesita ver su declaración del año pasado?"
         each_tax_year: Cada año fiscal requiere una cuenta nueva, aunque haya presentado sus impuestos con nosotros antes.
@@ -2095,9 +2122,19 @@ es:
           review_info_requested_title: Tiene un mensaje
           signature_requested: Descargue sus papeles de impuestos para revisarlos y luego firme electrónicamente.
           signature_requested_title: Se necesita su firma
+        deadline_alert:
+          info_label: 'Información:'
+          sign_by: Necesitamos su firma para presentar su declaración de impuestos.
+          sign_by_title: Firme antes del %{date}
+          tax_season_ends: Esté pendiente de las novedades del equipo de impuestos.
+          tax_season_ends_title: Esta temporada de impuestos termina el %{date}
+          warning_label: 'Advertencia:'
         decline_to_sign_help: Si no firma su declaración, el equipo de impuestos se comunicará con usted para ver sus opciones.
         document_link:
           download_final_tax_papers: Descargar papeles de impuestos
+        download_deadline_banner:
+          body: Para proteger su información, las declaraciones de impuestos solo están en su cuenta hasta esa fecha.
+          header: Descargue su declaración hasta el %{date}
         help_text:
           file_accepted_intro: El IRS aceptó su declaración de impuestos del %{year}.
           file_accepted_payments_html: Para pagar impuestos si todavía le debe al IRS, %{link}
@@ -2189,7 +2226,7 @@ es:
       decline_signature:
         confirmation: Gracias por avisarnos. Su equipo de impuestos se comunicará con usted para conversar sobre su declaración.
       index:
-        final_return_not_started: Retorno final no iniciado
+        final_return_not_started: Aún no está disponible
         final_tax_return: Declaración de impuestos final de %{year}
         title: Declaraciones de impuestos
       show:
@@ -2205,7 +2242,7 @@ es:
         title: Agregar un documento
       error: Hubo un error al cargar su documento. Intentar otra vez.
       index:
-        final_return_not_started: Retorno final no iniciado
+        final_return_not_started: Aún no está disponible
         final_tax_return: última declaración de impuestos
         message_my_tax_team: Mensaje a mi equipo de impuestos
         please_add_document: Por favor agregue documento.
@@ -2266,7 +2303,7 @@ es:
     triage_do_not_qualify:
       edit:
         faq_link_text: Si tiene preguntas adicionales, visite nuestra página de preguntas frecuentes.
-        help_text: Nuestro servicio sin costo está disponible para hogares con ingresos inferiores a $89,000 al año.
+        help_text: Nuestro servicio sin costo está disponible para hogares con ingresos inferiores a $95,000 al año.
         title: Desafortunadamente, parece que no califica para nuestro servicio gratuito.
     triage_gyr_ids:
       edit:
@@ -2288,15 +2325,12 @@ es:
   signups:
     flash_notice: "¡Gracias! Recibirás una notificación cuando abramos."
     new:
-      header: "¡Nos daría mucho gusto trabajar con usted y ayudarle gratuitamente a declarar sus impuestos!"
+      header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
-        01_intro: 'Aviso: Proporcionar su número de teléfono significa que usted ha optado por lo siguiente para usar el servicio GetYourRefund:'
-        02_list:
-        - Recibir un código de verificación de GetYourRefund
-        - Notificaciones sobre la declaración de impuestos
-        03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envíe HELP al 11111 para obtener ayuda. Envíe STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
-        04_detail_links_html: Favor de consultar nuestras <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Condiciones generales</a> y <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad.</a>
-      subheader: Regístrese aquí para recibir una notificación cuando abramos en enero.
+        01_intro_html: Al registrarte, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de privacidad</a>.
+        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
+        04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
+      subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
   state_file:
     archived_intakes:
       email_address:
@@ -2420,6 +2454,7 @@ es:
       form:
         errors:
           bad_input: Número completo de Seguro Social (SSN)/Número de Identificación del Contribuyente (ITIN) incorrecto. Después de 3 intentos fallidos, las cuentas se bloquean.
+          too_many_requests: Has alcanzado el límite de solicitud de códigos. Puedes intentar de nuevo en una hora.
       new:
         email_address:
           label: Tu dirección de correo electrónico
@@ -4969,6 +5004,7 @@ es:
     ein: 'El EIN, o en español: Número de Identificación del Empleador, debe ser un número de 9 dígitos.'
     file_type: Por favor sube un tipo de documento válido. Los tipos aceptados incluyen %{valid_types}
     file_zero_length: Sube un archivo válido. El archivo que cargó parece estar vacío.
+    filename_too_long: El nombre del archivo es demasiado largo. Cambie el nombre del archivo a %{max_length} caracteres o menos y vuelva a subirlo.
     ip_pin: El IP PIN debe ser un número de 6 dígitos.
     irs_business_name: Solo se aceptan números del 0 al 9, letras A-Z y a-z, hash, guión, paréntesis, el signo &, apóstrofe y espacios simples.
     irs_city: Solo se aceptan letras A-Z, a-z y espacio.
@@ -5086,7 +5122,7 @@ es:
           <strong>Autorizo al sitio VITA:</strong>
           Global Carry Forward de datos permite a TaxSlayer LLC, el proveedor del software de impuestos VITA/TCE, poner la información de su declaración de impuestos a disposición de CUALQUIER sitio voluntario que participe en el programa VITA/TCE del IRS que usted seleccione para preparar una declaración de impuestos en la próxima temporada de presentación. Esto significa que podrá visitar cualquier sitio voluntario que utilice TaxSlayer el próximo año y que su declaración de impuestos se complete con sus datos del año en curso, independientemente de dónde haya presentado su declaración de impuestos este año.
 
-          <strong>Este consentimiento es válido hasta el 30 de noviembre de %{year}</strong>
+          <strong>Este consentimiento es válido hasta el 30 de octubre de %{year}</strong>
 
           La información de la declaración de impuestos que se divulgará incluye, pero no se limita a, información demográfica, financiera y otra información de identificación personal, sobre usted, su declaración de impuestos y sus fuentes de ingresos, que se introdujo en el software de preparación de impuestos con el fin de preparar su declaración de impuestos.
 
@@ -5094,7 +5130,7 @@ es:
 
           No es necesario que dé su consentimiento para que el colaborador de VITA/TCE que le prepare la declaración de impuestos este año. Carry Forward le ayudará sólo si el año que viene acude a otro colaborador de VITA o TCE.
 
-          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de noviembre de 2026). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
+          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de octubre de %{year}). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
 
           <i>Limitación del alcance de la divulgación</i>: Yo/nosotros, el contribuyente, no deseamos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente. Si deseo/queremos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente, negaré/rechazamos el consentimiento.
 
@@ -5241,7 +5277,7 @@ es:
           quote:
             courtney: '"Me alegra mucho poder extender nuestros servicios gratuitos a aquellos que no están cerca de nuestras oficinas. Sé que preparar una declaración de impuestos puede asustar a algunas personas, ¡pero estamos aquí para ayudarlas!"'
             denise: '"Formar parte de una organización que hace todo lo posible por disminuir la distancia entre el lugar donde están las personas y el lugar en el que quieren (o necesitan) estar, es muy gratificante y siempre emocionante".'
-          subheader: Hemos formado una coalición nacional de socios comunitarios y voluntarios dedicados a ayudarnos a proporcionarles asistencia gratuita para la declaración de impuestos a las familias que ganan menos de $89,000 dólares al año.
+          subheader: Hemos formado una coalición nacional de socios comunitarios y voluntarios dedicados a ayudarnos a proporcionarles asistencia gratuita para la declaración de impuestos a las familias que ganan menos de $95,000 dólares al año.
         title: Quiénes somos
       error:
         body: Parece que hubo un error en el servidor. Nos han informado del problema y haremos lo posible para solucionarlo.
@@ -5280,7 +5316,7 @@ es:
           body: De acuerdo con las normas nacionales del IRS, toda la información de identificación personal (PII, por sus siglas en inglés) que los contribuyentes proporcionan debe estar protegida. Mantenemos tu información segura y protegida.
           header: Nos comprometemos a mantener la seguridad de tu información
         subheader: Reclama miles de dólares a través de los créditos tributarios que te corresponden. Te ayudamos a obtener tu mayor reembolso.
-        subheader_offseason: "¡Regístrese para la próxima temporada de impuestos ahora! Le notificaremos tan pronto que nuestro servicio vuelva a abrir a finales de enero."
+        subheader_offseason: "¡Regístrate ahora para la próxima temporada de impuestos! Te avisaremos en cuanto comience nuestro servicio, a finales de enero."
         subheader_warning: Envía tu solicitud antes del %{tax_day} para evitar penalizaciones.
         title: Ayuda gratuita para declarar sus impuestos ofrecida por voluntarios certificados por el IRS.
       maybe_ineligible:
@@ -5896,7 +5932,7 @@ es:
           header: "✓ Requisitos"
           p1: Ciudadano o residente de los Estados Unidos
           p2: Debe tener copias digitales de sus identificaciones y documentos para poder presentar la declaración
-          p3: Menos de $69,000 de ingresos en el hogar (sugerido)
+          p3: Menos de $70,244 de ingresos en el hogar (sugerido)
         subtitle: Este servicio le ayuda a presentar sus declaraciones de impuestos federales y estatales y a maximizar su reembolso.
         title: Use "Declarar con ayuda" para presentar sus impuestos federales y estatales - Para comenzar aseurese de que califica
       received_alimony:
@@ -6025,6 +6061,7 @@ es:
         body: 'Se le ha enviado un mensaje con su código a:'
         error_message: El código de verificación es incorrecto
         title: "¡Verifiquemos esa información de contacto con un código!"
+        too_many_requests: Ha alcanzado el límite de solicitud de códigos. Puede intentar de nuevo en una hora.
         verification_code_label: Ingrese el código de 6 dígitos
         verify: Verifique
       widowed:
@@ -6125,7 +6162,7 @@ es:
         reveal_b2: Puerto Rico
         reveal_b3: No residentes
         reveal_b4: Disponible en español
-        reveal_body_1: El ingreso debe ser menor a $89,000
+        reveal_body_1: El ingreso debe ser menor a $95,000
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'
@@ -6156,7 +6193,7 @@ es:
         reveal_b4: Disponible en español
         reveal_b5: Presente declaraciones de varios años fiscales
         reveal_b6_html: Asistencia para <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">solicitar un ITIN</a>
-        reveal_body_1: 'Ingreso sugerido: menos de $69,000'
+        reveal_body_1: 'Ingreso sugerido: menos de $70,244'
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'
@@ -6206,7 +6243,7 @@ es:
         reveal_b5: Presente declaraciones de varios años fiscales
         reveal_b6_html: Asistencia para <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">solicitar un ITIN</a> (limitada)
         reveal_b7: Compatible con dispositivos móviles
-        reveal_body_1: 'Ingreso sugerido: menos de $69,000'
+        reveal_body_1: 'Ingreso sugerido: menos de $70,244'
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'

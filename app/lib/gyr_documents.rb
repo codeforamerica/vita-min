@@ -1,15 +1,26 @@
 module GyrDocuments
   def has_all_required_docs?(intake)
-    intake_doc_types = intake.documents.pluck(:document_type)
-    required_docs = []
-    DocumentTypes::IDENTITY_TYPES.map(&:key).intersect?(intake_doc_types) &&
-      DocumentTypes::SECONDARY_IDENTITY_TYPES.map(&:key).intersect?(intake_doc_types) &&
-      required_docs.all? {|key| intake_doc_types.include?(key) }
+    DocumentChecklist.new(intake).all_required_satisfied?
   end
 
-  def intake_transition_to(intake, next_state)
+  def next_intake_state(intake)
+    has_all_required_docs?(intake) ? :intake_ready : :intake_needs_doc_help
+  end
+
+  def intake_transition_to(intake, next_state, when_current_is: nil, auto_advanced: false)
+    # `when_current_is` -- list of states as symbols; will only transition a return
+    # whe current state is included in this list.
     intake.tax_returns.each do |tax_return|
-      tax_return.transition_to(next_state) if tax_return.current_state.to_sym != next_state
+      if when_current_is
+        if tax_return.current_state.to_sym != next_state &&
+            (when_current_is.include? tax_return.current_state.to_sym)
+          tax_return.transition_to(next_state, {auto_advanced: auto_advanced})
+        end
+      else
+        if tax_return.current_state.to_sym != next_state
+          tax_return.transition_to(next_state, {auto_advanced: auto_advanced})
+        end
+      end
     end
   end
 end

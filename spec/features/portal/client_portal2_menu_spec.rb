@@ -57,6 +57,18 @@ RSpec.feature "the client portal (portal2) navigation menu" do
       expect(page).to have_selector('[data-component="Portal2MenuTrigger"]')
     end
 
+    scenario "the legacy 'Message my tax team' slab is not shown; messages are reached from the menu" do
+      [portal_overview_documents_path, portal_tax_returns_path].each do |path|
+        visit path
+
+        expect(page).not_to have_selector(".message-section")
+        expect(page).not_to have_link(I18n.t("portal.upload_documents.index.message_my_tax_team"))
+        within '[data-component="Portal2Menu"]' do
+          expect(page).to have_link(I18n.t("portal.shared.portal2_menu.messages"), href: new_portal_message_path)
+        end
+      end
+    end
+
     context "with javascript", js: true do
       scenario "the menu opens from the Menu button and closes from the X button" do
         visit portal_portal2_path
@@ -108,6 +120,14 @@ RSpec.feature "the client portal (portal2) navigation menu" do
 
       expect(page).not_to have_selector('[data-component="Portal2Menu"]')
       expect(page).not_to have_selector('[data-component="Portal2MenuTrigger"]')
+    end
+
+    scenario "the legacy 'Message my tax team' slab is still shown" do
+      [portal_root_path, portal_overview_documents_path, portal_tax_returns_path].each do |path|
+        visit path
+
+        expect(page).to have_link(I18n.t("portal.upload_documents.index.message_my_tax_team"), href: new_portal_message_path)
+      end
     end
   end
 end

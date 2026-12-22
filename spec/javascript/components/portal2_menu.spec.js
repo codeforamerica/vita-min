@@ -63,7 +63,7 @@ describe("Portal2MenuComponent", () => {
   test("sends Portal Menu Opened when the menu opens", () => {
     trigger().click();
 
-    expect(navigator.sendBeacon).toBeCalled();
+    expect(navigator.sendBeacon).toHaveBeenCalled();
     expect(lastEvent().get("event[event_name]")).toEqual("Portal Menu Opened");
     expect(lastEvent().get("event[controller_action]")).toEqual("portal/portal2#home");
     expect(lastEvent().get("event[full_path]")).toEqual("/en/portal/portal2");
@@ -83,7 +83,7 @@ describe("Portal2MenuComponent", () => {
 
     trigger().click();
 
-    expect(navigator.sendBeacon).not.toBeCalled();
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
   });
 
   test("does not send events when csrf info is missing", () => {
@@ -91,6 +91,6 @@ describe("Portal2MenuComponent", () => {
 
     trigger().click();
 
-    expect(navigator.sendBeacon).not.toBeCalled();
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
   });
 });

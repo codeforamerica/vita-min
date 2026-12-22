@@ -62,6 +62,20 @@ RSpec.describe "a user editing a clients 13614c form" do
     }
     before { login_as user }
 
+    scenario "page 1 labels show the current tax year and qualifying relative income limit" do
+      allow_any_instance_of(MultiTenantService).to receive(:current_tax_year).and_return(2026)
+
+      visit edit_13614c_form_page1_hub_client_path(id: client.id, locale: :en)
+      expect(page).to have_text "Did you live in two or more states in 2026?"
+      expect(page).to have_text "Single or Married as of 12/31/2026"
+      expect(page).to have_text "Did this person have less than $5,300 of income?"
+
+      visit edit_13614c_form_page1_hub_client_path(id: client.id, locale: :es)
+      expect(page).to have_text "Did you live in two or more states in 2026?"
+      expect(page).to have_text "Single or Married as of 12/31/2026"
+      expect(page).to have_text "¿Tenía esta persona menos de $5,300 de ingresos?"
+    end
+
     scenario "I can see and update the 13614c page 1 form" do
       visit hub_client_path(id: client.id)
       within ".client-profile" do
@@ -99,7 +113,7 @@ RSpec.describe "a user editing a clients 13614c form" do
       select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.register_to_vote")
 
       # multiple_states field
-      select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.lived_or_worked_in_two_or_more_states")
+      select "No", from: I18n.t("hub.clients.edit_13614c_form_page1.fields.lived_in_two_or_more_states", current_tax_year: MultiTenantService.gyr.current_tax_year)
 
       # digital currencies -- btw, these default 'no' inside the
       # TriageIncomeController form class logic (pertains to VITA eligibility), but let's allow
@@ -251,6 +265,9 @@ RSpec.describe "a user editing a clients 13614c form" do
       select "Yes", from: "hub_update13614c_form_page2_cv_w2s_cb"
       select "5", from: "hub_update13614c_form_page2_cv_w2s_count"
 
+      select "Yes", from: "hub_update13614c_form_page2_cv_qualified_overtime_cb"
+      select "4", from: "hub_update13614c_form_page2_cv_qualified_overtime_count"
+
       select "Yes", from: "hub_update13614c_form_page2_cv_had_tips_cb"
 
       select "Yes", from: "hub_update13614c_form_page2_cv_1099r_cb"
@@ -340,6 +357,9 @@ RSpec.describe "a user editing a clients 13614c form" do
 
       expect(intake.cv_w2s_cb_yes?).to eq true
       expect(intake.cv_w2s_count).to eq 5
+
+      expect(intake.cv_qualified_overtime_cb_yes?).to eq true
+      expect(intake.cv_qualified_overtime_count).to eq 4
 
       expect(intake.cv_had_tips_cb_yes?).to eq true
 
@@ -465,7 +485,6 @@ RSpec.describe "a user editing a clients 13614c form" do
       select "Yes", from: "hub_update13614c_form_page3_cv_energy_efficient_home_improv_credit_cb"
 
       select "Yes", from: "hub_update13614c_form_page3_new_vehicle_purchased"
-      fill_in "hub_update13614c_form_page3_vin_number", with: "123456"
 
       select "Yes", from: "hub_update13614c_form_page3_had_debt_forgiven"
       select "Yes", from: "hub_update13614c_form_page3_cv_1099c_cb"
@@ -552,7 +571,6 @@ RSpec.describe "a user editing a clients 13614c form" do
       expect(intake.cv_energy_efficient_home_improv_credit_cb).to eq "yes"
 
       expect(intake.new_vehicle_purchased).to eq "yes"
-      expect(intake.vin_number).to eq "123456"
 
       expect(intake.had_debt_forgiven).to eq "yes"
       expect(intake.cv_1099c_cb).to eq "yes"

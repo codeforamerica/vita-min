@@ -35,6 +35,31 @@ describe MultiTenantService do
     end
   end
 
+  describe "#qualifying_relative_income_limit" do
+    it "returns the configured limit for the current tax year, formatted as US currency" do
+      allow_any_instance_of(described_class).to receive(:current_tax_year).and_return(2026)
+      expect(described_class.gyr.qualifying_relative_income_limit).to eq "$5,300"
+    end
+
+    it "follows changes to the config setting" do
+      allow_any_instance_of(described_class).to receive(:current_tax_year).and_return(2026)
+      allow(Rails.application.config).to receive(:qualifying_relative_income_limit_by_tax_year).and_return({ 2026 => 9_999 })
+      expect(described_class.gyr.qualifying_relative_income_limit).to eq "$9,999"
+    end
+
+    it "uses US formatting even when the locale is Spanish" do
+      allow_any_instance_of(described_class).to receive(:current_tax_year).and_return(2026)
+      I18n.with_locale(:es) do
+        expect(described_class.gyr.qualifying_relative_income_limit).to eq "$5,300"
+      end
+    end
+
+    it "has a limit configured for every GYR filing season" do
+      missing = Rails.configuration.tax_year_filing_seasons.keys - Rails.configuration.qualifying_relative_income_limit_by_tax_year.keys
+      expect(missing).to be_empty, "Add qualifying_relative_income_limit_by_tax_year entries for: #{missing.join(', ')}"
+    end
+  end
+
   describe "#filing_years" do
     before do
       allow(Rails.application.config).to receive(:ctc_current_tax_year).and_return(2023)
@@ -161,9 +186,9 @@ describe MultiTenantService do
     it "looks up credentials using upcased, service-specific env var names" do
       service_types = { gyr: "GYR", ctc: "CTC", statefile: "STATEFILE" }
       service_types.each do |service_type, upcased|
-        expect(EnvironmentCredentials).to receive(:[]).with("TWILIO_#{upcased}_ACCOUNT_SID").and_return("sid")
-        expect(EnvironmentCredentials).to receive(:[]).with("TWILIO_#{upcased}_AUTH_TOKEN").and_return("token")
-        expect(EnvironmentCredentials).to receive(:[]).with("TWILIO_#{upcased}_MESSAGING_SERVICE_SID").and_return("messaging_sid")
+        expect(ENV).to receive(:[]).with("TWILIO_#{upcased}_ACCOUNT_SID").and_return("sid")
+        expect(ENV).to receive(:[]).with("TWILIO_#{upcased}_AUTH_TOKEN").and_return("token")
+        expect(ENV).to receive(:[]).with("TWILIO_#{upcased}_MESSAGING_SERVICE_SID").and_return("messaging_sid")
 
         creds = described_class.new(service_type).twilio_creds
         expect(creds).to eq(account_sid: "sid", auth_token: "token", messaging_service_sid: "messaging_sid")
