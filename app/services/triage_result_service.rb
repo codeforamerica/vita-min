@@ -14,13 +14,13 @@ class TriageResultService
   def after_income_levels_triaged_route
     if intake.triage_income_level_zero? && intake.service_preference_diy?
       route_to_diy
-    elsif income_level_from_1_to_69000? || intake.triage_income_level_69001_to_89000?
+    elsif vita_income_level? || intake.triage_income_level_70245_to_95000?
       if intake.triage_vita_income_ineligible_yes? || intake.service_preference_diy?
         route_to_diy
       else
         route_to_gyr
       end
-    elsif intake.triage_income_level_over_89000? && intake.triage_vita_income_ineligible_yes?
+    elsif intake.triage_income_level_over_95000? && intake.triage_vita_income_ineligible_yes?
       route_to_offboarding
     else
       route_to_gyr
@@ -101,15 +101,14 @@ class TriageResultService
     intake.triage_income_level_zero? || intake.triage_vita_income_ineligible_no? || intake.have_income_tax_documents_no?
   end
 
-  def income_level_from_1_to_69000?
+  def vita_income_level?
     intake.triage_income_level.in?(
       %w[
         1_to_10000
         10001_to_15000
         15001_to_20000
         20001_to_26000
-        26001_to_69000
-        1_to_69000
+        26001_to_70244
       ]
     )
   end

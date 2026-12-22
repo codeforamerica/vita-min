@@ -1,8 +1,8 @@
-<p>
+<div class="flow-explorer-reference">
   <% if flow_params.reference_object %>
-    Showing pages reachable by reference object: <strong><%= flow_params.pretty_reference_object %></strong>.
+    <p>Showing pages reachable by reference object: <strong><%= flow_params.pretty_reference_object %></strong>.</p>
     <% if flow_params.reference_object.respond_to?(:client_id) %>
-      <div>
+      <div class="flow-explorer-reference-actions">
         <%= link_to 'View client in hub',
                     url_for(host: MultiTenantService.new(:gyr).host,
                             controller: "/hub/clients", action: 'show',
@@ -10,35 +10,49 @@
                     target: "_blank",
                     class: "button button--small"
         %>
-      </div>
-      <div class="spacing-below-15">
         <%= link_to "View client portal", new_portal_client_login_path, class: "flow-explorer-link button button--small button--primary" %>
       </div>
     <% end %>
   <% else %>
-    <strong>Showing all pages.</strong>
+    <p><strong>Showing all pages.</strong></p>
   <% end %>
-</p>
+</div>
 
-<ul>
-  <% flow_params.controllers.controller_actions.each do |decorated_controller_action| %>
-    <li>
-      <div class="flow-explorer-line spacing-below-10">
+<% controller_actions = flow_params.controllers.controller_actions %>
+
+<nav class="flow-explorer-index" aria-labelledby="flow-explorer-index-heading">
+  <h2 id="flow-explorer-index-heading" class="h3">Controllers (<%= controller_actions.length %>)</h2>
+  <ol>
+    <% controller_actions.each do |decorated_controller_action| %>
+      <li>
+        <a href="#<%= decorated_controller_action.anchor_id %>"><%= decorated_controller_action.pretty_name %></a>
+      </li>
+    <% end %>
+  </ol>
+</nav>
+
+<ol class="flow-explorer-sections">
+  <% controller_actions.each_with_index do |decorated_controller_action, index| %>
+    <% unreachable = flow_params.reference_object && decorated_controller_action.unreachable?(controller) %>
+    <li id="<%= decorated_controller_action.anchor_id %>" class="flow-explorer-section<%= ' flow-explorer-section--unreachable' if unreachable %>">
+      <div class="flow-explorer-section-header">
+        <span class="flow-explorer-section-number"><%= index + 1 %></span>
+        <code class="flow-explorer-section-name"><%= decorated_controller_action.pretty_name %></code>
+        <a href="#flow-explorer-index-heading" class="flow-explorer-back-to-index text--small">Back to index</a>
+      </div>
+      <div class="flow-explorer-line">
         <div class="flow-explorer-screenshot">
           <%=
             image_tag(
               decorated_controller_action.screenshot_path,
-              onerror: "this.onerror = null; this.style.display = 'none'"
+              alt: "Screenshot of #{decorated_controller_action.pretty_name}",
+              loading: "lazy",
+              onerror: "this.onerror = null; this.parentNode.classList.add('flow-explorer-screenshot--missing'); this.remove();"
             )
           %>
         </div>
-        <div style="padding-left: 20px;">
-          <%=
-            link_to(
-              decorated_controller_action.controller_url,
-              class: 'flow-explorer-link',
-              style: flow_params.reference_object && decorated_controller_action.unreachable?(controller) ? 'font-style: italic; color: #aaa;' : ''
-            ) do %>
+        <div class="flow-explorer-details">
+          <%= link_to(decorated_controller_action.controller_url, class: 'flow-explorer-link') do %>
             <% page_title = decorated_controller_action.page_title(flow_params.title_i18n_params) %>
             <% if page_title.is_a?(Hash) %>
               <ul>
@@ -50,19 +64,16 @@
               <%= page_title %>
             <% end %>
           <% end %>
-          <div>
-            <%= decorated_controller_action.pretty_name %>
-            <% if decorated_controller_action.methods(false).include?(:show?) %>
-              <div class="reveal">
-                <span class="text--small"><button class="reveal__button"><%= 'Show Conditions' %></button></span>
-                <div class="reveal__content">
-                  <pre><%= decorated_controller_action.__getobj__.method(:show?).source %></pre>
-                </div>
+          <% if decorated_controller_action.methods(false).include?(:show?) %>
+            <div class="reveal">
+              <span class="text--small"><button class="reveal__button"><%= 'Show Conditions' %></button></span>
+              <div class="reveal__content">
+                <pre><%= decorated_controller_action.__getobj__.method(:show?).source %></pre>
               </div>
-            <% end %>
-          </div>
+            </div>
+          <% end %>
         </div>
       </div>
     </li>
   <% end %>
-</ul>
+</ol>

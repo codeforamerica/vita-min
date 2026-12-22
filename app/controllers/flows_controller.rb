@@ -13,7 +13,7 @@ class FlowsController < ApplicationController
 
   def index
     @page_title = 'GetYourRefund Flows'
-    @flow_configs = FLOW_CONFIGS
+    @flow_configs = FLOW_CONFIGS.reject { |_, flow_config| flow_config[:host] == :statefile }
   end
 
   def generate
@@ -59,10 +59,27 @@ class FlowsController < ApplicationController
 
     @sample_types = SAMPLE_GENERATOR_TYPES[type]
     @flow_params = FlowParams.for(type, self)
+    @season_open = season_open?(type)
+    @season_start = season_start(type)
+    @flipper_url = "#{Rails.configuration.gyr_url}/hub/flipper"
     respond_to do |format|
       format.html { render layout: 'flow_explorer' }
       format.js
     end
+  end
+
+  def jump_to_season_start
+    type = params[:id].to_sym
+    raise ActionController::RoutingError.new('Not Found') unless FLOW_CONFIGS.key?(type)
+
+    app_time_toggle = SessionToggle.new(session, 'app_time')
+    app_time_toggle.value = season_start(type).iso8601
+    app_time_toggle.save
+    end_of_intake_toggle = SessionToggle.new(session, 'end_of_intake')
+    end_of_intake_toggle.clear if end_of_intake_toggle.value.present? && end_of_intake_toggle.value <= season_start(type)
+
+    flash[:notice] = "App time set to the start of the season: #{season_start(type).strftime('%b %-d, %Y %-I:%M %p %Z')}"
+    redirect_to flow_path(id: type)
   end
 
   def current_intake
@@ -74,6 +91,22 @@ class FlowsController < ApplicationController
   end
 
   private
+
+  def season_open?(type)
+    case type
+    when :gyr then open_for_gyr_intake?
+    when :diy then app_time.between?(season_start(type), Rails.configuration.end_of_in_progress_intake)
+    else open_for_state_file_intake?
+    end
+  end
+
+  def season_start(type)
+    if FLOW_CONFIGS[type][:host] == :statefile
+      Rails.configuration.state_file_start_of_open_intake
+    else
+      Rails.configuration.start_of_open_intake
+    end
+  end
 
   class FlowParams
     attr_reader :reference_object
@@ -177,6 +210,10 @@ class FlowsController < ApplicationController
         else
           "#{@controller_class}##{@controller_action}"
         end
+      end
+
+      def anchor_id
+        "flow-#{pretty_name.parameterize}"
       end
 
       def screenshot_path

@@ -128,8 +128,13 @@ Rails.application.routes.draw do
                 via: :put
         end
       end
-      get "/diy", to: redirect { Diy::QualificationsController.to_path_helper }
-      get "/diy/email", to: redirect { Diy::QualificationsController.to_path_helper }
+      
+      diy_entry_redirect = redirect(status: 302) do |path_params, request|
+        path = Diy::QualificationsController.to_path_helper(path_params.slice(:locale))
+        request.query_string.present? ? "#{path}?#{request.query_string}" : path
+      end
+      get "/diy", to: diy_entry_redirect
+      get "/diy/email", to: diy_entry_redirect
       get "/diy/click_fsa_link", to: "diy/continue_to_fsa#click_fsa_link", as: :click_fsa_link
 
       unless Rails.env.production?
@@ -159,6 +164,7 @@ Rails.application.routes.draw do
       get "/gyr-outreach", to: "redirects#gyr_outreach"
       get "/fyst-outreach", to: "redirects#fyst_outreach"
       get "/diy-survey", to: "redirects#diy_survey"
+      get "/simplefile-nj-refund", to: "redirects#simplefile_nj_refund"
 
       post "/subscribe_to_emails", to: "notifications_settings#subscribe_to_emails", as: :subscribe_to_emails
       post "/subscribe_to_campaign_emails", to: "notifications_settings#subscribe_to_campaign_emails", as: :subscribe_to_campaign_emails
@@ -410,6 +416,7 @@ Rails.application.routes.draw do
       unless Rails.env.production?
         resources :flows, only: [:index, :show] do
           post :generate, on: :collection
+          post :jump_to_season_start, on: :member
         end
         resources :icons, only: [:index]
       end
@@ -527,6 +534,7 @@ Rails.application.routes.draw do
       unless Rails.env.production?
         resources :flows, only: [:index, :show] do
           post :generate, on: :collection
+          post :jump_to_season_start, on: :member
         end
       end
     end

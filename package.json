@@ -85,7 +85,10 @@
     "brace-expansion": "1.1.21",
     "follow-redirects": "1.15.11",
     "cross-spawn": "^7.1.2",
-    "jsdom@npm:^26.1.0": "patch:jsdom@npm%3A26.1.0#~/yarnpatches/jsdom-npm-26.1.0-3857255f02.patch"
+    "jsdom@npm:^26.1.0": "patch:jsdom@npm%3A26.1.0#~/patches/jsdom-npm-26.1.0-3857255f02.patch",
+    "minimatch": "^11.0.12",
+    "glob": "^14.0.6",
+    "css-what": "^8.1.0"
   },
-  "packageManager": "yarn@4.14.1"
+  "packageManager": "yarn@4.19.0"
 }

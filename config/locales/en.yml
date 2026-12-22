@@ -201,7 +201,7 @@ en:
           p1: US citizen or resident
           p2: Non-resident international students
           p3: Must have ID numbers and income tax information to submit
-          p4: Household income under $89,000
+          p4: Household income under $95,000
         subtitle: This service helps you file your federal and state tax return and maximize your refund.
         title: Use File Myself to file your Federal and State taxes—confirm you qualify to get started
   documents:
@@ -880,7 +880,7 @@ en:
       edit_13614c_form_page1:
         fields:
           apt: Apt.
-          below_qualifying_relative_income_requirement: Did this person have less than $5,050 of income?
+          below_qualifying_relative_income_requirement: Did this person have less than %{income_limit} of income?
           blind: Legally blind
           can_be_claimed_by_other: Is this person a qualifying child/relative of any other person?
           claimed_by_another: Can anyone else claim the taxpayer or spouse on their tax return?
@@ -896,7 +896,7 @@ en:
           issued_ippin: Issued IPPIN
           job_title: Job Title
           last_name: Last Name
-          lived_or_worked_in_two_or_more_states: Did you live or work in two or more states in 2024?
+          lived_in_two_or_more_states: Did you live in two or more states in %{current_tax_year}?
           lived_without_spouse: Did you and your spouse live apart all of the last 6 months of the year
           middle_initial: M.I.
           months_in_home: "# of mos. lived in home last year:"
@@ -920,7 +920,7 @@ en:
           spouse_us_citizen: Spouse U.S. citizen?
           us_citizen: US citizen
           was_full_time_student: Full Time Student
-          was_married: Single or Married as of 12/31/2024
+          was_married: Single or Married as of 12/31/%{current_tax_year}
           was_student: Full-time Student last year
         last_year_was_your_spouse: 'Last year, was your spouse:'
         last_year_were_you: 'Last year, were you:'
@@ -1110,7 +1110,7 @@ en:
           no_team_assignments: No Team Assignments to display at the moment
           pager: Displaying %{start_range} - %{end_range} of %{total}
           role: Role
-          title: Team Assignment
+          title: Active Team Assignments
         title: Dashboard
         total_number_of_returns: Total number of returns
         total_returns_in_html: Total Returns in [<strong>%{stage}</strong>]
@@ -2319,7 +2319,7 @@ en:
     triage_do_not_qualify:
       edit:
         faq_link_text: If you have additional questions, visit our FAQ page.
-        help_text: Our free service is available to households earning less than $89,000 a year.
+        help_text: Our free service is available to households earning less than $95,000 a year.
         title: Unfortunately, it looks like you do not qualify for our free service.
     triage_gyr_ids:
       edit:
@@ -2343,7 +2343,7 @@ en:
     new:
       header: We'd love to work with you next year to help you file your taxes for free!
       opt_in_message:
-        01_intro_html: By clicking continue, you agree to receive tax return updates, service information, and occasional surveys. We will not share your information with any outside parties. See our <a href="%{terms_url}">SMS Terms and Conditions</a> and <a href="%{privacy_url}">Privacy Policy</a>.
+        01_intro_html: By clicking sign up, you agree to receive tax return updates, service information, and occasional surveys. We will not share your information with any outside parties. See our <a href="%{terms_url}">SMS Terms and Conditions</a> and <a href="%{privacy_url}">Privacy Policy</a>.
         03_message_freq: Message frequency will vary. Standard message rates apply. Text HELP to 11111 for help. Text STOP to 11111 to cancel. Carriers (e.g. AT&T, Verizon, etc.) are not responsible or liable for undelivered or delayed messages.
         04_detail_links_html: See our <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Privacy Policy.</a>
       subheader: Please sign up here to receive a notification when we open in January.
@@ -5137,7 +5137,7 @@ en:
           <strong>I authorize the VITA site:</strong>
           Global Carry Forward of data allows TaxSlayer LLC, the provider of the VITA/TCE tax software to make your tax return information available to ANY volunteer site participating in the IRS's VITA/TCE program that you select to prepare a tax return in the next filing season. This means you will be able to visit any volunteer site using TaxSlayer next year and have your tax return populate with your current year data, regardless of where you filed your tax return this year.
 
-          <strong>This consent is valid through November 30, %{year}</strong>
+          <strong>This consent is valid through October 30, %{year}</strong>
 
           The tax return information that will be disclosed includes, but is not limited to, demographic, financial and other personally identifiable information, about you, your tax return and your sources of income, which was input into the tax preparation software for the purpose of preparing your tax return.
 
@@ -5145,7 +5145,7 @@ en:
 
           You do not need to provide consent for the VITA/TCE partner preparing your tax return this year Carry Forward will assist you only if you visit a different VITA or TCE partner next year.
 
-          <i>Limitation on the Duration of Consent</i>: I/we, the taxpayer, do not wish to limit the duration of the consent of the disclosure of tax return information to a date earlier than presented above (November 30, 2026). If I/we wish to limit the duration of the consent of the disclosure to an earlier date, I/we will deny consent.
+          <i>Limitation on the Duration of Consent</i>: I/we, the taxpayer, do not wish to limit the duration of the consent of the disclosure of tax return information to a date earlier than presented above (October 30, %{year}). If I/we wish to limit the duration of the consent of the disclosure to an earlier date, I/we will deny consent.
 
           <i>Limitation on the Scope of Disclosure</i>: I/we, the taxpayer, do not wish to limit the scope of the disclosure of tax return information further than presented above. If I/we wish to limit the scope of the disclosure of tax return information further than presented above, I/we will deny consent.
 
@@ -5289,7 +5289,7 @@ en:
           quote:
             courtney: "“I'm excited to extend our free services to those who can't come into one of our physical locations.I know taxes can be intimidating, which is why we are here to help!”"
             denise: "“Being part of an organization that works to bridge the gap between where people are and where they want (or need) to be is both fulfilling and always exciting.”"
-          subheader: We've formed a national coalition of community partners and dedicated volunteers to help us provide free tax filing assistance to families earning less than $89,000 a year.
+          subheader: We've formed a national coalition of community partners and dedicated volunteers to help us provide free tax filing assistance to families earning less than $95,000 a year.
         title: About Us
       error:
         body: It looks like there was a server error. We've been notified of the issue and will work to fix it!
@@ -5905,7 +5905,7 @@ en:
           header: "✓ Qualifications"
           p1: US citizen or resident
           p2: Must have digital copies of your IDs and documents to submit
-          p3: Suggested household income under $69,000
+          p3: Suggested household income under $70,244
         subtitle: This service helps you file your federal and state tax return and maximize your refund.
         title: Use File with Help to file your Federal and State taxes—confirm you qualify to get started
       received_alimony:
@@ -6120,7 +6120,7 @@ en:
         reveal_b2: Puerto Rico
         reveal_b3: Non-residents
         reveal_b4: Disponible en español
-        reveal_body_1: Income must be under $89,000
+        reveal_body_1: Income must be under $95,000
         reveal_body_2: Official tax documents (W2’s, 1099’s, etc.) are required to file
         reveal_body_3: 'Available to residents of:'
         reveal_body_4: 'Other features:'
@@ -6151,7 +6151,7 @@ en:
         reveal_b4: Disponible en español
         reveal_b5: File for multiple tax years
         reveal_b6_html: <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">ITIN application</a> assistance
-        reveal_body_1: Suggested Income under $69,000
+        reveal_body_1: Suggested Income under $70,244
         reveal_body_2: Official tax documents (W2’s, 1099’s, etc.) are required to file
         reveal_body_3: 'Available to residents of:'
         reveal_body_4: 'Other features:'
@@ -6201,7 +6201,7 @@ en:
         reveal_b5: File for multiple tax years
         reveal_b6_html: <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">ITIN application</a> assistance [limited]
         reveal_b7: Mobile friendly
-        reveal_body_1: Suggested Income under $69,000
+        reveal_body_1: Suggested Income under $70,244
         reveal_body_2: Official tax documents (W2’s, 1099’s, etc.) are required to file
         reveal_body_3: 'Available to residents of:'
         reveal_body_4: 'Other features:'
