@@ -35,25 +35,25 @@ RSpec.describe Diy::QualificationsController do
 
     it "permanently redirects from /diy to /filemyself" do
       get "/en/diy"
-      expect(response).to have_http_status(301)
+      expect(response).to have_http_status(:moved_permanently)
       expect(response).to redirect_to "/en/filemyself"
     end
 
     it "permanently redirects from /diy/email to /filemyself" do
       get "/en/diy/email"
-      expect(response).to have_http_status(301)
+      expect(response).to have_http_status(:moved_permanently)
       expect(response).to redirect_to "/en/filemyself"
     end
 
     it "permanently redirects from /diy/qualifications to /filemyself/qualifications" do
       get "/en/diy/qualifications"
-      expect(response).to have_http_status(301)
+      expect(response).to have_http_status(:moved_permanently)
       expect(response).to redirect_to "/en/filemyself/qualifications"
     end
 
     it "preserves query strings on redirects" do
       get "/en/diy/qualifications?source=email"
-      expect(response).to have_http_status(301)
+      expect(response).to have_http_status(:moved_permanently)
       expect(response).to redirect_to "/en/filemyself/qualifications?source=email"
     end
   end

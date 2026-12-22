@@ -151,7 +151,7 @@ Rails.application.routes.draw do
       get "/filemyself/click-fsa-link", to: "diy/continue_to_fsa#click_fsa_link", as: :click_fsa_link
 
       # 301 redirects from old /diy/* URLs
-      diy_permanent_redirect = ->(new_subpath) {
+      diy_permanent_redirect = lambda { |new_subpath|
         redirect(status: 301) do |params, req|
           locale = params[:locale]
           path = locale ? "/#{locale}/#{new_subpath}" : "/#{new_subpath}"
