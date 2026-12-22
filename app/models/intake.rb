@@ -96,6 +96,8 @@
 #  cv_p2_notes_comments                                 :string
 #  cv_paid_alimony_w_spouse_ssn_amt                     :decimal(12, 2)
 #  cv_paid_alimony_w_spouse_ssn_cb                      :integer          default(0), not null
+#  cv_qualified_overtime_cb                             :integer          default(0), not null
+#  cv_qualified_overtime_count                          :integer
 #  cv_rental_expense_amt                                :decimal(12, 2)
 #  cv_rental_expense_cb                                 :integer          default(0), not null
 #  cv_rental_income_cb                                  :integer          default(0), not null

@@ -12,7 +12,7 @@ module Questions
     end
 
     def next_path
-      if current_intake.triage_income_level_over_89000? && current_intake.triage_vita_income_ineligible_yes?
+      if current_intake.triage_income_level_over_95000? && current_intake.triage_vita_income_ineligible_yes?
         Questions::TriageOffboardingController.to_path_helper
       else
         super

@@ -528,6 +528,9 @@ class Intake::GyrIntake < Intake
     "26001_to_69000" => 9,
     "69001_to_89000" => 3,
     "over_89000" => 4,
+    "26001_to_70244" => 10,
+    "70245_to_95000" => 11,
+    "over_95000" => 12,
   }, prefix: :triage_income_level
   enum :triage_filing_status, { unfilled: 0, single: 1, jointly: 2 }, prefix: :triage_filing_status
   enum :triage_filing_frequency, { unfilled: 0, every_year: 1, some_years: 2, not_filed: 3 }, prefix: :triage_filing_frequency
@@ -573,6 +576,7 @@ class Intake::GyrIntake < Intake
 
   # 14c p2 volunteer fields for ty2024
   enum :cv_w2s_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_w2s_cb
+  enum :cv_qualified_overtime_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_qualified_overtime_cb
 
   enum :cv_had_tips_cb, { unfilled: 0, yes: 1, no: 2 }, prefix: :cv_had_tips_cb
 

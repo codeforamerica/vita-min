@@ -200,7 +200,7 @@ es:
           p1: Ciudadano o residente de los Estados Unidos
           p2: Estudiantes internacionales no residentes
           p3: Debe tener números de identificación e información de ingresos para poder presentar la declaración
-          p4: Menos de $89,000 de ingresos en el hogar
+          p4: Menos de $95,000 de ingresos en el hogar
         subtitle: Este servicio le ayuda a presentar sus declaraciones de impuestos federales y estatales y a maximizar su reembolso.
         title: Use "Declarar por mi cuenta"" para presentar sus impuestos federales y estatales - Para comenzar aseurese de que califica
   documents:
@@ -887,7 +887,7 @@ es:
       edit_13614c_form_page1:
         fields:
           apt: Apt.
-          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de $5,050 de ingresos?"
+          below_qualifying_relative_income_requirement: "¿Tenía esta persona menos de %{income_limit} de ingresos?"
           blind: Legalmente invidente/ciego
           can_be_claimed_by_other: "¿Es esta persona que califica como hijo o familiar de otra persona?"
           claimed_by_another: Can anyone else claim the taxpayer or spouse on their tax return?
@@ -903,7 +903,7 @@ es:
           issued_ippin: Issued IPPIN
           job_title: Título de puesto
           last_name: Apellido
-          lived_or_worked_in_two_or_more_states: Did you live or work in two or more states in 2024?
+          lived_in_two_or_more_states: Did you live in two or more states in %{current_tax_year}?
           lived_without_spouse: Did you and your spouse live apart all of the last 6 months of the year
           middle_initial: Inicial de su segundo nombre
           months_in_home: "# o número de meses que vivió en su casa el año pasado:"
@@ -927,7 +927,7 @@ es:
           spouse_us_citizen: "¿El cónyuge es ciudadano de EE.UU.?"
           us_citizen: Ciudadano de los Estados Unidos
           was_full_time_student: Estudiante a tiempo completo
-          was_married: Single or Married as of 12/31/2024
+          was_married: Single or Married as of 12/31/%{current_tax_year}
           was_student: Estudiante a tiempo completo el año pasado
         last_year_was_your_spouse: 'El año pasado, ¿fue su cónyuge:'
         last_year_were_you: 'El año pasado, ¿fue su usted:'
@@ -1117,7 +1117,7 @@ es:
           no_team_assignments: No hay asignaciones de equipo para mostrar en este momento
           pager: Mostrando %{start_range} - %{end_range} de %{total}
           role: Role
-          title: Asignación de equipo
+          title: Asignaciónes de equipo activo
         title: Panel
         total_number_of_returns: Número total de devoluciones
         total_returns_in_html: Rentabilidad total en [<strong>%{stage}</strong>]
@@ -2303,7 +2303,7 @@ es:
     triage_do_not_qualify:
       edit:
         faq_link_text: Si tiene preguntas adicionales, visite nuestra página de preguntas frecuentes.
-        help_text: Nuestro servicio sin costo está disponible para hogares con ingresos inferiores a $89,000 al año.
+        help_text: Nuestro servicio sin costo está disponible para hogares con ingresos inferiores a $95,000 al año.
         title: Desafortunadamente, parece que no califica para nuestro servicio gratuito.
     triage_gyr_ids:
       edit:
@@ -2325,12 +2325,12 @@ es:
   signups:
     flash_notice: "¡Gracias! Recibirás una notificación cuando abramos."
     new:
-      header: "¡Nos daría mucho gusto trabajar con usted y ayudarle gratuitamente a declarar sus impuestos!"
+      header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
-        01_intro_html: Al hacer clic en Continuar, usted acepta recibir actualizaciones sobre su declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos su información con terceros. Consulte nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de Privacidad</a>.
-        03_message_freq: La frecuencia de los mensajes varía. Se aplican las tarifas estándar de los mensajes. Envíe HELP al 11111 para obtener ayuda. Envíe STOP al 11111 para cancelarlo. Los operadores (por ejemplo, AT&T, Verizon, etc.) no son responsables de los mensajes no entregados o retrasados.
-        04_detail_links_html: Favor de consultar nuestras <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Condiciones generales</a> y <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad.</a>
-      subheader: Regístrese aquí para recibir una notificación cuando abramos en enero.
+        01_intro_html: Al registrarte, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de privacidad</a>.
+        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
+        04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
+      subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
   state_file:
     archived_intakes:
       email_address:
@@ -5122,7 +5122,7 @@ es:
           <strong>Autorizo al sitio VITA:</strong>
           Global Carry Forward de datos permite a TaxSlayer LLC, el proveedor del software de impuestos VITA/TCE, poner la información de su declaración de impuestos a disposición de CUALQUIER sitio voluntario que participe en el programa VITA/TCE del IRS que usted seleccione para preparar una declaración de impuestos en la próxima temporada de presentación. Esto significa que podrá visitar cualquier sitio voluntario que utilice TaxSlayer el próximo año y que su declaración de impuestos se complete con sus datos del año en curso, independientemente de dónde haya presentado su declaración de impuestos este año.
 
-          <strong>Este consentimiento es válido hasta el 30 de noviembre de %{year}</strong>
+          <strong>Este consentimiento es válido hasta el 30 de octubre de %{year}</strong>
 
           La información de la declaración de impuestos que se divulgará incluye, pero no se limita a, información demográfica, financiera y otra información de identificación personal, sobre usted, su declaración de impuestos y sus fuentes de ingresos, que se introdujo en el software de preparación de impuestos con el fin de preparar su declaración de impuestos.
 
@@ -5130,7 +5130,7 @@ es:
 
           No es necesario que dé su consentimiento para que el colaborador de VITA/TCE que le prepare la declaración de impuestos este año. Carry Forward le ayudará sólo si el año que viene acude a otro colaborador de VITA o TCE.
 
-          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de noviembre de 2026). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
+          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de octubre de %{year}). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
 
           <i>Limitación del alcance de la divulgación</i>: Yo/nosotros, el contribuyente, no deseamos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente. Si deseo/queremos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente, negaré/rechazamos el consentimiento.
 
@@ -5277,7 +5277,7 @@ es:
           quote:
             courtney: '"Me alegra mucho poder extender nuestros servicios gratuitos a aquellos que no están cerca de nuestras oficinas. Sé que preparar una declaración de impuestos puede asustar a algunas personas, ¡pero estamos aquí para ayudarlas!"'
             denise: '"Formar parte de una organización que hace todo lo posible por disminuir la distancia entre el lugar donde están las personas y el lugar en el que quieren (o necesitan) estar, es muy gratificante y siempre emocionante".'
-          subheader: Hemos formado una coalición nacional de socios comunitarios y voluntarios dedicados a ayudarnos a proporcionarles asistencia gratuita para la declaración de impuestos a las familias que ganan menos de $89,000 dólares al año.
+          subheader: Hemos formado una coalición nacional de socios comunitarios y voluntarios dedicados a ayudarnos a proporcionarles asistencia gratuita para la declaración de impuestos a las familias que ganan menos de $95,000 dólares al año.
         title: Quiénes somos
       error:
         body: Parece que hubo un error en el servidor. Nos han informado del problema y haremos lo posible para solucionarlo.
@@ -5932,7 +5932,7 @@ es:
           header: "✓ Requisitos"
           p1: Ciudadano o residente de los Estados Unidos
           p2: Debe tener copias digitales de sus identificaciones y documentos para poder presentar la declaración
-          p3: Menos de $69,000 de ingresos en el hogar (sugerido)
+          p3: Menos de $70,244 de ingresos en el hogar (sugerido)
         subtitle: Este servicio le ayuda a presentar sus declaraciones de impuestos federales y estatales y a maximizar su reembolso.
         title: Use "Declarar con ayuda" para presentar sus impuestos federales y estatales - Para comenzar aseurese de que califica
       received_alimony:
@@ -6162,7 +6162,7 @@ es:
         reveal_b2: Puerto Rico
         reveal_b3: No residentes
         reveal_b4: Disponible en español
-        reveal_body_1: El ingreso debe ser menor a $89,000
+        reveal_body_1: El ingreso debe ser menor a $95,000
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'
@@ -6193,7 +6193,7 @@ es:
         reveal_b4: Disponible en español
         reveal_b5: Presente declaraciones de varios años fiscales
         reveal_b6_html: Asistencia para <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">solicitar un ITIN</a>
-        reveal_body_1: 'Ingreso sugerido: menos de $69,000'
+        reveal_body_1: 'Ingreso sugerido: menos de $70,244'
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'
@@ -6243,7 +6243,7 @@ es:
         reveal_b5: Presente declaraciones de varios años fiscales
         reveal_b6_html: Asistencia para <a href="https://www.irs.gov/tin/itin/how-to-apply-for-an-itin" target='_blank' rel="noopener nofollow">solicitar un ITIN</a> (limitada)
         reveal_b7: Compatible con dispositivos móviles
-        reveal_body_1: 'Ingreso sugerido: menos de $69,000'
+        reveal_body_1: 'Ingreso sugerido: menos de $70,244'
         reveal_body_2: Se requieren documentos oficiales de impuestos (formularios W-2, 1099, etc.) para presentar la declaración.
         reveal_body_3: 'Disponible para residentes de:'
         reveal_body_4: 'Otras características:'
