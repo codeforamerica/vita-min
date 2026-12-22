@@ -309,7 +309,7 @@ question_groups:
       answer_html: |
         <p>Aunque tenga pocos ingresos y no esté obligado a presentar la declaración de impuestos, podría calificar para recibir pagos del IRS. Es especialmente probable que tenga derecho a créditos fiscales si tiene hijos. Para declararlos, tiene que presentar una declaración de impuestos.</p>
         <p>La declaración de impuestos también puede servir como documentación útil a la hora de solicitar otras prestaciones, como ayudas económicas para la universidad o un préstamo hipotecario.</p>
-        <p>Puede presentar una declaración de impuestos completa y solicitar todas las ventajas tributarias pertinentes con la ayuda de un preparador de impuestos utilizando <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. Para presentar una declaración de impuestos completa por Internet usted mismo, puede elegir nuestra opción <a href="https://www.getyourrefund.org/en/diy/file_yourself" target="_blank" rel="noopener">File Myself</a>, en español: Declarar por Cuenta Propia.</p>
+        <p>Puede presentar una declaración de impuestos completa y solicitar todas las ventajas tributarias pertinentes con la ayuda de un preparador de impuestos utilizando <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. Para presentar una declaración de impuestos completa por Internet usted mismo, puede elegir nuestra opción <a href="https://www.getyourrefund.org/en/filemyself/file-yourself" target="_blank" rel="noopener">File Myself</a>, en español: Declarar por Cuenta Propia.</p>
       question: "¿Cuáles son las posibles ventajas de presentar una declaración de impuestos?"
   state_returns:
     can_i_get_tax_credits_from_california:

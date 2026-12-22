@@ -116,26 +116,57 @@ Rails.application.routes.draw do
         get "/confirmation", to: "signups#confirmation", on: :collection
       end
 
+      filemyself_paths = {
+        'diy/qualifications' => 'filemyself/qualifications',
+        'diy/file_yourself' => 'filemyself/file-yourself',
+        'diy/diy_initial_info' => 'filemyself/initial-info',
+        'diy/diy_notification_preference' => 'filemyself/notification-preference',
+        'diy/diy_email_address' => 'filemyself/email-address',
+        'diy/continue_to_fsa' => 'filemyself/continue-to-fsa',
+      }
+
       Navigation::DiyNavigation.controllers.uniq.each do |controller_class|
-        match "/#{controller_class.controller_path}",
+        ctrl_path = controller_class.controller_path
+        url_path = filemyself_paths.fetch(ctrl_path)
+        route_name = ctrl_path.tr('/', '_')
+
+        match "/#{url_path}",
               action: :edit,
-              controller: controller_class.controller_path,
+              controller: ctrl_path,
+              as: route_name,
               via: :get
         if controller_class.method_defined?(:update)
-          match "/#{controller_class.controller_path}",
+          match "/#{url_path}",
                 action: :update,
-                controller: controller_class.controller_path,
+                controller: ctrl_path,
                 via: :put
         end
       end
-      
-      diy_entry_redirect = redirect(status: 302) do |path_params, request|
+
+      filemyself_entry_redirect = redirect(status: 302) do |path_params, request|
         path = Diy::QualificationsController.to_path_helper(path_params.slice(:locale))
         request.query_string.present? ? "#{path}?#{request.query_string}" : path
       end
-      get "/diy", to: diy_entry_redirect
-      get "/diy/email", to: diy_entry_redirect
-      get "/diy/click_fsa_link", to: "diy/continue_to_fsa#click_fsa_link", as: :click_fsa_link
+      get "/filemyself", to: filemyself_entry_redirect, as: :diy
+      get "/filemyself/click-fsa-link", to: "diy/continue_to_fsa#click_fsa_link", as: :click_fsa_link
+
+      # 301 redirects from old /diy/* URLs
+      diy_permanent_redirect = ->(new_subpath) {
+        redirect(status: 301) do |params, req|
+          locale = params[:locale]
+          path = locale ? "/#{locale}/#{new_subpath}" : "/#{new_subpath}"
+          req.query_string.present? ? "#{path}?#{req.query_string}" : path
+        end
+      }
+      get "/diy", to: diy_permanent_redirect.call("filemyself"), as: nil
+      get "/diy/email", to: diy_permanent_redirect.call("filemyself"), as: nil
+      get "/diy/qualifications", to: diy_permanent_redirect.call("filemyself/qualifications"), as: nil
+      get "/diy/file_yourself", to: diy_permanent_redirect.call("filemyself/file-yourself"), as: nil
+      get "/diy/diy_initial_info", to: diy_permanent_redirect.call("filemyself/initial-info"), as: nil
+      get "/diy/diy_notification_preference", to: diy_permanent_redirect.call("filemyself/notification-preference"), as: nil
+      get "/diy/diy_email_address", to: diy_permanent_redirect.call("filemyself/email-address"), as: nil
+      get "/diy/continue_to_fsa", to: diy_permanent_redirect.call("filemyself/continue-to-fsa"), as: nil
+      get "/diy/click_fsa_link", to: diy_permanent_redirect.call("filemyself/click-fsa-link"), as: nil
 
       unless Rails.env.production?
         get "/pending", to: "public_pages#pending"
