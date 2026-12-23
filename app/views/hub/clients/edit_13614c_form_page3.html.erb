@@ -244,7 +244,10 @@ windows, furnace, insulation, etc.)", yes_no_options_for_select) %>
         <!-- VEHICLE PURCHASED INFO HERE -->
         <div class="grid">
           <div class="grid__item width-one-half" style="display: flex; align-items: flex-start; justify-content: space-between;">
-            <%= f.cfa_select(:new_vehicle_purchased, "(A) Other (example: purchased a new vehicle, etc.)", yes_no_options_for_select) %>
+            <%= f.cfa_select(:new_vehicle_purchased, "(A) Purchased a new vehicle", yes_no_options_for_select) %>
+          </div>
+          <div class="grid__item width-one-half" style="background-color:#e5e5e5; padding: 10px; display: flex; align-items: flex-start; justify-content: space-between;">
+            <%= f.cfa_select(:cv_1098vli_cb, "(A) 1098-VLI", yes_no_options_for_select) %>
           </div>
         </div>
         <hr style="margin: 5px;"/>
