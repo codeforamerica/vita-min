@@ -309,7 +309,7 @@ question_groups:
       answer_html: |
         <p>Even if you make little income and are not required to file a tax return, you could qualify for payments from the IRS. You are especially likely to qualify for tax credits if you have children. In order to claim this money, you need to file a tax return.</p>
         <p>Filing a tax return may also serve as useful documentation when applying for other benefits, like financial aid for college, or a home loan.</p>
-        <p>You can file a full tax return and claim all relevant tax benefits with the help of a tax preparer using <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. To file a full tax return online yourself, try our <a href="https://www.getyourrefund.org/en/diy/file_yourself" target="_blank" rel="noopener">File Myself</a> option.</p>
+        <p>You can file a full tax return and claim all relevant tax benefits with the help of a tax preparer using <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. To file a full tax return online yourself, try our <a href="https://www.getyourrefund.org/en/filemyself/file-yourself" target="_blank" rel="noopener">File Myself</a> option.</p>
       question: What are the potential benefits of filing a tax return?
   state_returns:
     can_i_get_tax_credits_from_california:
