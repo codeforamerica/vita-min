@@ -84,13 +84,13 @@ gem 'delayed_job'
 gem 'lograge'
 gem 'valid_email2', '~> 8.1.0'
 gem 'auto_strip_attributes'
-gem 'datadog', '~> 2.49.0', require: 'datadog/auto_instrument'
+gem 'datadog', '~> 2.50.0', require: 'datadog/auto_instrument'
 gem 'dogapi'
 gem 'http_accept_language'
 gem 'rails-i18n'
 gem 'thor'
 gem 'websocket-extensions', '>= 0.1.5'
-gem "twilio-ruby", "7.14.0"
+gem "twilio-ruby", "7.14.1"
 gem 'mailgun-ruby'
 gem 'devise_invitable'
 gem 'cancancan'
@@ -204,8 +204,8 @@ gem "pundit", "~> 2.5"
 
 gem "openssl", ">= 3.3.1"
 
-gem "aws-sdk-core", "3.275.0"
+gem "aws-sdk-core", "3.277.0"
 
-gem "aws-sdk-bedrockruntime", "~> 1.99"
+gem "aws-sdk-bedrockruntime", "~> 1.101"
 
 gem 'oauth2', '>= 2.0.22'
