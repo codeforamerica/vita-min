@@ -2123,7 +2123,6 @@ RSpec.describe Hub::ClientsController do
           id: client.id,
           commit: I18n.t('general.save'),
           hub_update13614c_form_page3: {
-            bought_energy_efficient_items: "unfilled",
             tax_credit_disallowed_year: "2001"
           }
         }
@@ -2151,7 +2150,7 @@ RSpec.describe Hub::ClientsController do
           system_note = SystemNote::ClientChange.last
           expect(system_note.client).to eq(client)
           expect(system_note.user).to eq(user)
-          expect(system_note.data['changes']).to match({"bought_energy_efficient_items"=>[nil, "unfilled"], "tax_credit_disallowed_year"=>[nil, 2001]})
+          expect(system_note.data['changes']).to match({"tax_credit_disallowed_year"=>[nil, 2001]})
           expect(client.last_13614c_update_at).to be_within(1.second).of(DateTime.now)
         end
 

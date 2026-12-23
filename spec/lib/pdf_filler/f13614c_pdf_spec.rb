@@ -1115,6 +1115,39 @@ RSpec.describe PdfFiller::F13614cPdf do
             end
           end
 
+          context "when the client bought energy efficient items for a year before 2026" do
+            before do
+              intake.update(bought_energy_efficient_items: "yes", primary_first_name: "Gary", primary_last_name: "Gnome", filing_joint: "no")
+              create :tax_return, client: intake.client, year: 2025
+            end
+
+            it "adds a note about the purchase" do
+              expect(intake_pdf.hash_for_pdf[additional_comments_key]).to eq("if there is another gnome living in my garden but only i have an income, does that make me head of household?\nGary Gnome purchased energy efficient home items in 2025\n\n")
+            end
+
+            context "when filing jointly" do
+              before do
+                intake.update(filing_joint: "yes", spouse_first_name: "Greta", spouse_last_name: "Gnome")
+              end
+
+              it "names both filers" do
+                expect(intake_pdf.hash_for_pdf[additional_comments_key]).to include("Gary Gnome and Greta Gnome purchased energy efficient home items in 2025")
+              end
+            end
+          end
+
+          context "when the client bought energy efficient items but is only filing for 2026" do
+            before do
+              intake.update(bought_energy_efficient_items: "yes")
+              intake.client.tax_returns.destroy_all
+              create :tax_return, client: intake.client, year: 2026
+            end
+
+            it "does not add a note about the purchase" do
+              expect(intake_pdf.hash_for_pdf[additional_comments_key]).not_to include("energy efficient")
+            end
+          end
+
           context "when there is nothing to put in the notes field" do
               before do
                 intake.update(additional_notes_comments: nil)
