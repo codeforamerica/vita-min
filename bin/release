@@ -21,6 +21,16 @@ if ! which gh > /dev/null; then
   exit 1
 fi
 
+# check for deploy freeze
+if [ -f ".deploy-freeze" ]; then
+  echo "🚫 Deploy freeze is active. Production deploys are blocked."
+  echo ""
+  cat .deploy-freeze
+  echo ""
+  echo "Remove .deploy-freeze from the repo to lift the freeze."
+  exit 1
+fi
+
 # capture origin's given name
 origin_git_remote="$(git remote -v | grep 'codeforamerica/vita-min' | head -n1 | awk '{ print $1 }')"
 
