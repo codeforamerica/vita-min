@@ -10,7 +10,7 @@ module Hub
         @approaching_sla_clients ||= @clients.select("clients.vita_partner_id, COUNT(DISTINCT clients.id) AS number_of_clients")
                                              .sla_tracked
                                              .where(vita_partner_id: @selected_orgs_and_sites.map(&:id))
-                                             .where(last_outgoing_communication_at: 6.business_days.ago..4.business_days.ago)
+                                             .where(last_outgoing_communication_at: SLABusinessDays.approaching_range)
                                              .group("clients.vita_partner_id")
       end
 
@@ -26,7 +26,7 @@ module Hub
         @breached_sla_clients ||= @clients.select("clients.vita_partner_id, COUNT(DISTINCT clients.id) AS number_of_clients")
                                              .sla_tracked
                                              .where(vita_partner_id: @selected_orgs_and_sites.map(&:id))
-                                             .where("last_outgoing_communication_at < ?", 6.business_days.ago)
+                                             .where("last_outgoing_communication_at < ?", SLABusinessDays.breach_threshold)
                                              .group("clients.vita_partner_id")
       end
 

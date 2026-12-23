@@ -389,15 +389,15 @@ RSpec.describe "searching, sorting, and filtering clients" do
       before do
         create(:client_with_intake_and_return, last_outgoing_communication_at: 0.days.ago)
         5.times do
-          create(:client_with_intake_and_return, last_outgoing_communication_at: 2.business_days.ago)
+          create(:client_with_intake_and_return, last_outgoing_communication_at: SLABusinessDays.before(2))
         end
         3.times do
-          create(:client_with_intake_and_return, last_outgoing_communication_at: 4.business_days.ago - 2.hours)
+          create(:client_with_intake_and_return, last_outgoing_communication_at: SLABusinessDays.before(4) - 2.hours)
         end
         2.times do
-          create(:client_with_intake_and_return, last_outgoing_communication_at: 8.business_days.ago)
+          create(:client_with_intake_and_return, last_outgoing_communication_at: SLABusinessDays.before(8))
         end
-        create(:client_with_intake_and_return, last_outgoing_communication_at: 8.business_days.ago, tax_return_state: 'file_mailed')
+        create(:client_with_intake_and_return, last_outgoing_communication_at: SLABusinessDays.before(8), tax_return_state: 'file_mailed')
       end
 
       scenario "using the quick filters to identify clients approaching and in breach of SLA", js: true do

@@ -452,7 +452,7 @@ class Seeder
       body: "Hello there!"
     )
 
-    travel_to 4.business_days.ago do
+    travel_to SLABusinessDays.before(4) do
       approaching_sla_intake = find_or_create_intake_and_client(
         Intake::GyrIntake,
         primary_first_name: "NotSoRecentlyContacted",
@@ -469,7 +469,7 @@ class Seeder
       )
     end
 
-    travel_to 10.business_days.ago do
+    travel_to SLABusinessDays.before(10) do
       breached_sla_intake = find_or_create_intake_and_client(
         Intake::GyrIntake,
         primary_first_name: "LongAgoContacted",

@@ -150,19 +150,19 @@ RSpec.describe Hub::DashboardController do
       let(:vita_partner) { create(:site) }
       let!(:first_breached_client) {
         create :client, flagged_at: time, vita_partner: vita_partner,
-                        last_outgoing_communication_at: 7.business_days.before(time),
+                        last_outgoing_communication_at: SLABusinessDays.before(7, time),
                         tax_returns: [build(:gyr_tax_return, :review_reviewing, assigned_user: user, year: Rails.configuration.product_year)],
                         intake: build(:intake, preferred_name: "Joanna", product_year: Rails.configuration.product_year)
       }
       let!(:second_client) {
         create :client, flagged_at: time, vita_partner: vita_partner,
-                        last_outgoing_communication_at: 2.business_days.before(time),
+                        last_outgoing_communication_at: SLABusinessDays.before(2, time),
                         tax_returns: [build(:gyr_tax_return, :review_reviewing, assigned_user: user, year: Rails.configuration.product_year)],
                         intake: build(:intake, preferred_name: "Kinsley")
       }
       let!(:unflagged_approaching_sla_client) {
         create :client, flagged_at: nil, vita_partner: vita_partner,
-                        last_outgoing_communication_at: 5.business_days.before(time),
+                        last_outgoing_communication_at: SLABusinessDays.before(5, time),
                         tax_returns: [build(:gyr_tax_return, :review_reviewing, assigned_user: user, year: Rails.configuration.product_year)],
                         intake: build(:intake, preferred_name: "Lava")
       }

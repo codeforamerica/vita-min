@@ -30,6 +30,18 @@ describe TimeHelper do
       test_date = Time.new(2021, 5, 4, 8, 0, 0)
       expect(helper.business_days_ago(test_date)).to eq(0)
     end
+
+    context "when a holiday falls in between" do
+      before do
+        # Tuesday after Presidents' Day (Mon Feb 16, 2026)
+        allow(DateTime).to receive(:now).and_return DateTime.new(2026, 2, 17, 11, 0, 0)
+      end
+
+      it "does not count the holiday" do
+        test_date = Time.utc(2026, 2, 13, 11, 0, 0)
+        expect(helper.business_days_ago(test_date)).to eq(1)
+      end
+    end
   end
 
   describe "#displayed_timezone" do
