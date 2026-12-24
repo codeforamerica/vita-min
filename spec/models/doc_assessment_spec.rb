@@ -121,6 +121,16 @@ RSpec.describe DocAssessment, type: :model do
       expect(build(:doc_assessment, :failed, document: document).smart_scan_label).to eq(:needs_review)
     end
 
+    it "is :needs_review when the document is still an attachment, even if Smart Scan agrees" do
+      attachment = create(:document, document_type: DocumentTypes::EmailAttachment.key)
+      expect(build(:doc_assessment, :pass, document: attachment).smart_scan_label).to eq(:needs_review)
+    end
+
+    it "is :pass when a volunteer confirmed an attachment" do
+      attachment = create(:document, document_type: DocumentTypes::TextMessageAttachment.key)
+      expect(build(:doc_assessment, :pass, confirmed: true, document: attachment).smart_scan_label).to eq(:pass)
+    end
+
     it "is nil while the scan is pending" do
       expect(build(:doc_assessment, document: document).smart_scan_label).to be_nil
     end

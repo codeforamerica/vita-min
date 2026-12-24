@@ -170,6 +170,135 @@ RSpec.describe DocScreenerJob, type: :job do
     end
   end
 
+  describe "relabeling email and text message attachments" do
+    include ActiveJob::TestHelper
+
+    let(:show_smartscan_ui) { true }
+    let(:site) { create(:site, show_smartscan_ui: show_smartscan_ui) }
+    let(:client) { create(:client, vita_partner: site) }
+    let(:document_type) { DocumentTypes::EmailAttachment.key }
+    let(:document) { create(:document, client: client, document_type: document_type) }
+    let(:suggested_document_type) { DocumentTypes::Form1099Int.key }
+    let(:confidence) { 0.95 }
+    let(:result_json) do
+      {
+        "matches_doc_type_verdict" => "fail",
+        "suggested_document_type" => suggested_document_type,
+        "document_quality_issues" => [],
+        "explanation" => "This is a 1099-INT.",
+        "confidence" => confidence
+      }
+    end
+
+    before { clear_enqueued_jobs }
+
+    it "changes the document type to the suggested type and rescreens it" do
+      expect { described_class.perform_now(document_id) }.to have_enqueued_job(described_class).with(document_id)
+
+      expect(document.reload.document_type).to eq(DocumentTypes::Form1099Int.key)
+    end
+
+    context "with a text message attachment" do
+      let(:document_type) { DocumentTypes::TextMessageAttachment.key }
+
+      it "changes the document type to the suggested type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::Form1099Int.key)
+      end
+    end
+
+    context "when Smart Scan is not confident" do
+      let(:confidence) { 0.5 }
+
+      it "keeps the attachment type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+
+    context "when Smart Scan does not suggest a type" do
+      let(:suggested_document_type) { nil }
+
+      it "keeps the attachment type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+
+    context "when Smart Scan suggests an attachment type" do
+      let(:suggested_document_type) { DocumentTypes::TextMessageAttachment.key }
+
+      it "keeps the original attachment type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+
+    context "when the suggested type is not valid for the document" do
+      let(:suggested_document_type) { DocumentTypes::UnsignedForm8879.key }
+
+      it "keeps the attachment type and completes the assessment" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+        expect(DocAssessment.last.status).to eq("complete")
+      end
+    end
+
+    context "when Smart Scan is off for the client's site" do
+      let(:show_smartscan_ui) { false }
+
+      it "keeps the attachment type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+
+    context "when the document is not an attachment" do
+      let(:document_type) { DocumentTypes::Employment.key }
+
+      it "does not change the document type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::Employment.key)
+      end
+    end
+
+    context "when the document was already scanned" do
+      before do
+        create(
+          :doc_assessment,
+          document: document,
+          status: "complete",
+          result_json: result_json
+        )
+      end
+
+      it "does not overwrite a type a Hub user set" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+
+    context "when the screener fails" do
+      before do
+        allow(BedrockDocScreener).to receive(:screen_document!).and_raise(BedrockDocScreener::UnsupportedMediaTypeError.new("nope"))
+      end
+
+      it "keeps the attachment type" do
+        described_class.perform_now(document_id)
+
+        expect(document.reload.document_type).to eq(DocumentTypes::EmailAttachment.key)
+      end
+    end
+  end
+
   context "when Bedrock returns a response that can't be parsed" do
     let(:bedrock_response) { { "content" => [{ "type" => "text", "text" => "oops" }], "stop_reason" => "max_tokens" } }
 
