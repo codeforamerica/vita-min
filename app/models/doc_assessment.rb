@@ -34,7 +34,9 @@ class DocAssessment < ApplicationRecord
   def smart_scan_status
     verdict = matches_doc_type_verdict
 
-    return "pass" if (verdict == "pass" || confirmed?)
+    return "pass" if confirmed?
+    return "attention" if document&.attachment?
+    return "pass" if verdict == "pass"
     return "fail" if verdict.present?
 
     "attention"

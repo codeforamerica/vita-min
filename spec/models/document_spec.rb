@@ -320,6 +320,43 @@ describe Document do
     end
   end
 
+  describe "screening attachments on create" do
+    include ActiveJob::TestHelper
+
+    let(:show_smartscan_ui) { true }
+    let(:client) { create(:client, vita_partner: create(:site, show_smartscan_ui: show_smartscan_ui)) }
+
+    before { clear_enqueued_jobs }
+
+    [DocumentTypes::EmailAttachment, DocumentTypes::TextMessageAttachment].each do |attachment_type|
+      context "with a #{attachment_type.key}" do
+        it "enqueues the screener job" do
+          expect {
+            create(:document, client: client, document_type: attachment_type.key, uploaded_by: nil)
+          }.to have_enqueued_job(DocScreenerJob)
+        end
+      end
+    end
+
+    context "when Smart Scan is off for the client's site" do
+      let(:show_smartscan_ui) { false }
+
+      it "does not enqueue the screener job" do
+        expect {
+          create(:document, client: client, document_type: DocumentTypes::EmailAttachment.key, uploaded_by: nil)
+        }.not_to have_enqueued_job(DocScreenerJob)
+      end
+    end
+
+    context "when the document is not an attachment" do
+      it "does not enqueue the screener job" do
+        expect {
+          create(:document, client: client, document_type: DocumentTypes::Employment.key, uploaded_by: nil)
+        }.not_to have_enqueued_job(DocScreenerJob)
+      end
+    end
+  end
+
   describe "creating a document" do
     let(:document) { build :document }
     let(:object) { document }

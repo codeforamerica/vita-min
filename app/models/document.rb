@@ -40,6 +40,7 @@ class Document < ApplicationRecord
   attr_accessor :skip_screener_rerun
   ACCEPTED_FILE_TYPES = [:browser_native_image, :document]
   MAX_FILENAME_LENGTH = 255
+  ATTACHMENT_TYPES = [DocumentTypes::EmailAttachment.key, DocumentTypes::TextMessageAttachment.key].freeze
   has_paper_trail on: [:destroy]
   belongs_to :intake, optional: true
   belongs_to :client, touch: true
@@ -83,6 +84,7 @@ class Document < ApplicationRecord
       DocScreenerJob.perform_later(id)
     else
       InteractionTrackingService.record_internal_interaction(client)
+      DocScreenerJob.perform_later(id) if attachment? && smart_scan_enabled_for_client?
     end
   end
   after_save_commit { SearchIndexer.refresh_filterable_properties([client_id]) }
@@ -133,6 +135,14 @@ class Document < ApplicationRecord
 
   def document_type_class
     DocumentTypes::ALL_TYPES.find { |doc_type_class| doc_type_class.key == document_type }
+  end
+
+  def attachment?
+    ATTACHMENT_TYPES.include?(document_type)
+  end
+
+  def smart_scan_enabled_for_client?
+    client&.vita_partner&.show_smartscan_ui == true
   end
 
   def document_type_label
