@@ -81,11 +81,31 @@ RSpec.describe Users::InvitationsController do
         context "does not create an invitation and when no organization is selected" do
           let(:org_params) { '' }
 
-          it "redirects to invitations page" do
+          it "does not create an invitation and redirects to invitations page" do
             expect do
               post :create, params: params
             end.to not_change(User, :count).and not_change(OrganizationLeadRole, :count)
             expect(response).to redirect_to invitations_path
+          end
+        end
+
+        context "when name and email are both missing" do
+          let(:params) do
+            {
+              user: {
+                name: "",
+                email: "",
+                role: OrganizationLeadRole::TYPE,
+              },
+              organization: org_params
+            }
+          end
+
+          it "creates an invitation with the default devise validation messaging" do
+            expect do
+              post :create, params: params
+            end.to not_change(User, :count).and not_change(OrganizationLeadRole, :count)
+            expect(response).to render_template(:new)
           end
         end
 
@@ -323,6 +343,112 @@ RSpec.describe Users::InvitationsController do
               post :create, params: params
             end.to not_change(User, :count).and not_change(SiteCoordinatorRole, :count)
             expect(response).to redirect_to invitations_path
+          end
+        end
+      end
+    end
+
+    context "with an authenticated organization lead user" do
+      let!(:user) { create :organization_lead_user, organization: vita_partner }
+      let!(:site) { create :site, parent_organization: vita_partner }
+      before { sign_in user }
+
+      context "inviting an org lead user" do
+        let(:org_params) { '' }
+        let(:params) do
+          {
+            user: {
+              name: "Cher Cherimoya",
+              email: "cherry@example.com",
+              role: OrganizationLeadRole::TYPE,
+            },
+            organization: org_params
+          }
+        end
+
+        context "when no organization is selected" do
+          render_views
+
+          it "re-renders the form with a field-level error instead of redirecting" do
+            expect do
+              post :create, params: params
+            end.to not_change(User, :count).and not_change(OrganizationLeadRole, :count)
+            expect(response).to render_template(:new)
+            expect(response.body).to have_text "Please select an organization to continue"
+          end
+        end
+
+        context "when name and email are both missing" do
+          render_views
+          let(:org_params) { JSON.generate([{ id: vita_partner.id, name: vita_partner.name, value: vita_partner.id }]) }
+          let(:params) do
+            {
+              user: {
+                name: "",
+                email: "",
+                role: OrganizationLeadRole::TYPE,
+              },
+              organization: org_params
+            }
+          end
+
+          it "re-renders the form with field-level errors for both" do
+            expect do
+              post :create, params: params
+            end.to not_change(User, :count).and not_change(OrganizationLeadRole, :count)
+            expect(response).to render_template(:new)
+            expect(response.body).to have_text "Please enter a name to continue"
+            expect(response.body).to have_text "Please enter an email to continue"
+          end
+        end
+      end
+
+      context "inviting a site coordinator user" do
+        render_views
+        let(:site_params) { '' }
+        let(:params) do
+          {
+            user: {
+              name: "Cher Cherimoya",
+              email: "cherry@example.com",
+              role: SiteCoordinatorRole::TYPE,
+            },
+            sites: site_params
+          }
+        end
+
+        context "when no site is selected" do
+          it "re-renders the form with a field-level error instead of redirecting" do
+            expect do
+              post :create, params: params
+            end.to not_change(User, :count).and not_change(SiteCoordinatorRole, :count)
+            expect(response).to render_template(:new)
+            expect(response.body).to have_text "Please select a site to continue"
+          end
+        end
+      end
+
+      context "inviting a team member user" do
+        render_views
+        let(:site_params) { '' }
+        let(:params) do
+          {
+            user: {
+              name: "Cher Cherimoya",
+              email: "cherry@example.com",
+              role: TeamMemberRole::TYPE,
+            },
+            sites: site_params
+          }
+        end
+
+        context "when no site is selected" do
+          it "re-renders the form with a field-level error instead of redirecting" do
+            expect do
+              post :create, params: params
+            end.to not_change(User, :count).and not_change(TeamMemberRole, :count)
+            expect(response).to render_template(:new)
+            expect(response.body).to have_text "Please select a site to continue"
           end
         end
       end
