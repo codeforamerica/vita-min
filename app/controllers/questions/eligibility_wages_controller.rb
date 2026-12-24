@@ -7,6 +7,15 @@ module Questions
       true
     end
 
+    # Reached before a product (Assist/FileMyself) is chosen, so it keeps the platform
+    # header rather than Questions::QuestionsController's "assist" default. Note:
+    # PersonalInfoController itself (this class's parent) is also used later in the
+    # flow as the main "contact info" step, after a product has been chosen, so
+    # added override here instead of on the shared parent class.
+    def header_variation
+      "platform"
+    end
+
     def redirect_if_matching_source_param
       redirect_to_intake_after_triage if SourceParameter.source_skips_triage(session[:source])
     end

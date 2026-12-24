@@ -10,6 +10,10 @@ module Diy
       end
     end
 
+    def header_variation
+      "file_myself"
+    end
+
     private
 
     def after_update_success; end
