@@ -13,7 +13,7 @@ GIT
 GEM
   remote: https://rubygems.org/
   specs:
-    Ascii85 (2.0.1)
+    Ascii85 (3.0.0)
     action_text-trix (2.1.20)
       railties
     actioncable (8.1.4.1)
@@ -115,11 +115,11 @@ GEM
       execjs (~> 2)
     awesome_print (1.9.2)
     aws-eventstream (1.4.1)
-    aws-partitions (1.1320.0)
-    aws-sdk-bedrockruntime (1.99.0)
-      aws-sdk-core (~> 3, >= 3.274.0)
+    aws-partitions (1.1324.0)
+    aws-sdk-bedrockruntime (1.101.0)
+      aws-sdk-core (~> 3, >= 3.277.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-core (3.275.0)
+    aws-sdk-core (3.277.0)
       aws-eventstream (~> 1, >= 1.4.1)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
@@ -128,14 +128,14 @@ GEM
       jmespath (~> 1, >= 1.6.1)
       logger
       rexml (~> 3.4, >= 3.4.2)
-    aws-sdk-kms (1.145.0)
-      aws-sdk-core (~> 3, >= 3.270.0)
+    aws-sdk-kms (1.146.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-route53 (1.154.0)
-      aws-sdk-core (~> 3, >= 3.270.0)
+    aws-sdk-route53 (1.155.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-s3 (1.246.1)
-      aws-sdk-core (~> 3, >= 3.269.0)
+    aws-sdk-s3 (1.247.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sdk-kms (~> 1)
       aws-sigv4 (~> 1.5)
     aws-sigv4 (1.12.1)
@@ -149,9 +149,9 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.22)
     benchmark (0.5.0)
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindex (0.8.1)
-    bootsnap (1.26.2)
+    bootsnap (1.27.0)
       msgpack (~> 1.5)
     bourbon (7.3.0)
       thor (~> 1.0)
@@ -195,7 +195,7 @@ GEM
       bigdecimal
       rexml
     crass (1.0.9)
-    csv (3.3.7)
+    csv (3.3.8)
     data_migrate (11.3.1)
       activerecord (>= 6.1)
       railties (>= 6.1)
@@ -205,15 +205,15 @@ GEM
       activerecord (>= 5.a)
       database_cleaner-core (~> 2.0)
     database_cleaner-core (2.0.1)
-    datadog (2.49.0)
+    datadog (2.50.0)
       cgi
-      datadog-ruby_core_source (~> 3.5, >= 3.5.6)
-      libdatadog (~> 48.0.0.1.1)
-      libddwaf (~> 1.30.0.1.0)
+      datadog-ruby_core_source (~> 3.5, >= 3.5.8)
+      libdatadog (~> 52.0.0.0.0)
+      libddwaf (~> 2.0.1.1.0)
       logger
       msgpack
-    datadog-ruby_core_source (3.5.6)
-    date (3.6.0)
+    datadog-ruby_core_source (3.5.8)
+    date (3.7.1)
     delayed_job (4.2.0)
       activesupport (>= 3.0, < 9.0)
       benchmark
@@ -305,7 +305,7 @@ GEM
       guard-compat (~> 1.1)
       rspec (>= 2.99.0, < 4.0)
     hashdiff (1.2.1)
-    hashery (2.1.2)
+    hashery (2.2.2)
     hashie (5.2.0)
       logger
     heroics (0.1.4)
@@ -349,7 +349,7 @@ GEM
       thor (>= 0.14, < 2.0)
     json (2.21.2)
     json-logic-rb (0.4.0)
-    jwt (3.4.0)
+    jwt (3.5.0)
       base64
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
@@ -358,8 +358,8 @@ GEM
       logger (~> 1.6)
     letter_opener (1.10.0)
       launchy (>= 2.2, < 4)
-    libdatadog (48.0.0.1.1)
-    libddwaf (1.30.0.1.0)
+    libdatadog (52.0.0.0.0)
+    libddwaf (2.0.1.1.0)
       ffi (~> 1.0)
     lint_roller (1.1.0)
     listen (3.10.1)
@@ -404,7 +404,7 @@ GEM
       json-logic-rb (~> 0.3)
       mutex_m
     moneta (1.0.0)
-    msgpack (1.8.7)
+    msgpack (1.8.8)
     multi_json (1.15.0)
     multi_xml (0.9.1)
       bigdecimal (>= 3.1, < 5)
@@ -413,12 +413,12 @@ GEM
       ruby2_keywords (~> 0.0.1)
     mutex_m (0.3.0)
     nenv (0.3.0)
-    net-http (0.10.0)
+    net-http (0.11.1)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
     net-http-persistent (4.0.8)
       connection_pool (>= 2.2.4, < 4)
-    net-imap (0.6.9)
+    net-imap (0.7.0)
       date
       net-protocol
     net-pop (0.1.2)
@@ -445,7 +445,7 @@ GEM
       snaky_hash (~> 2.0, >= 2.0.9)
       version_gem (~> 1.1, >= 1.1.17)
     observer (0.1.2)
-    omniauth (2.4.2)
+    omniauth (2.4.3)
       hashie (>= 3.5.2)
       logger
       rack (>= 2.2.8)
@@ -461,7 +461,7 @@ GEM
     omniauth-rails_csrf_protection (2.0.1)
       actionpack (>= 4.2)
       omniauth (~> 2.0)
-    openssl (4.0.2)
+    openssl (4.1.0)
     openssl-oaep (0.1.0)
     ordinalize_full (4.0.0)
       i18n (~> 1.8)
@@ -481,8 +481,8 @@ GEM
       cliver (~> 0.3.2)
       rexml (~> 3.2, >= 3.2.6)
       safe_shell (>= 1.0.3, < 2.0)
-    pdf-reader (2.16.0)
-      Ascii85 (>= 1.0, < 3.0, != 2.0.0)
+    pdf-reader (2.17.0)
+      Ascii85 (>= 1.0, < 4.0, != 2.0.0)
       afm (>= 0.2.1, < 2)
       hashery (~> 2.0)
       ttfunk
@@ -490,7 +490,7 @@ GEM
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
-    phony (3.0.9)
+    phony (3.1.0)
     platform-api (3.9.1)
       heroics (~> 0.1.1)
       moneta (~> 1.0.0)
@@ -600,7 +600,7 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    rexml (3.4.7)
+    rexml (3.5.0)
     rgeo (3.1.0)
     rgeo-activerecord (8.1.0)
       activerecord (>= 8.1, < 8.2)
@@ -664,7 +664,7 @@ GEM
     ruby-progressbar (1.13.0)
     ruby-rc4 (0.1.5)
     ruby2_keywords (0.0.5)
-    rubyzip (3.7.1)
+    rubyzip (3.8.0)
     safe_shell (1.1.1)
     sanitize (7.0.4)
       crass (~> 1.0.9)
@@ -758,7 +758,7 @@ GEM
     turbo_tests (2.2.5)
       parallel_tests (>= 3.3.0, < 5)
       rspec (>= 3.10)
-    twilio-ruby (7.14.0)
+    twilio-ruby (7.14.1)
       faraday (>= 2.0, < 3.0)
       jwt (>= 1.5, < 4.0)
       nokogiri (>= 1.6, < 2.0)
@@ -767,7 +767,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    uri (1.1.3)
+    uri (1.1.4)
     useragent (0.16.11)
     valid_email2 (8.1.0)
       activemodel (>= 6.0)
@@ -805,8 +805,8 @@ DEPENDENCIES
   annotaterb (= 4.26.0)
   auto_strip_attributes
   awesome_print
-  aws-sdk-bedrockruntime (~> 1.99)
-  aws-sdk-core (= 3.275.0)
+  aws-sdk-bedrockruntime (~> 1.101)
+  aws-sdk-core (= 3.277.0)
   aws-sdk-route53
   aws-sdk-s3
   axe-core-capybara
@@ -824,7 +824,7 @@ DEPENDENCIES
   csv (~> 3.3)
   data_migrate (>= 10.0)
   database_cleaner
-  datadog (~> 2.49.0)
+  datadog (~> 2.50.0)
   delayed_job
   delayed_job_active_record
   delayed_job_web
@@ -873,7 +873,7 @@ DEPENDENCIES
   paper_trail (~> 17.0)
   parallel_tests
   pdf-forms (~> 1.5.2)
-  pdf-reader (~> 2.16.0)
+  pdf-reader (~> 2.17.0)
   pg
   pg_search
   phony
@@ -899,7 +899,7 @@ DEPENDENCIES
   rubocop-performance (~> 1.27.0)
   rubocop-rspec (~> 3.11.0)
   rubocop-rspec_rails (~> 2.33.0)
-  rubyzip (= 3.7.1)
+  rubyzip (= 3.8.0)
   sass-rails (~> 6.0)
   selenium-webdriver (= 4.55.0)
   sentry-delayed_job
@@ -917,7 +917,7 @@ DEPENDENCIES
   thor
   timecop
   turbo_tests
-  twilio-ruby (= 7.14.0)
+  twilio-ruby (= 7.14.1)
   tzinfo-data
   useragent
   valid_email2 (~> 8.1.0)
