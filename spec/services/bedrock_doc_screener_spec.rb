@@ -283,6 +283,7 @@ describe BedrockDocScreener do
 
   describe ".prepare_image" do
     let(:png_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "test-pattern.png")) }
+    let(:bmp_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "lion.bmp")) }
 
     it "passes through images Bedrock supports, using the type detected from the bytes" do
       result = described_class.prepare_image(png_data)
@@ -298,6 +299,11 @@ describe BedrockDocScreener do
 
       expect(result[:media_type]).to eq("image/jpeg")
       expect(Marcel::MimeType.for(StringIO.new(Base64.decode64(result[:base64_data])))).to eq("image/jpeg")
+    end
+
+    it 'works with BMPs (converts to jpeg)' do
+      result = described_class.prepare_image(bmp_data)
+      expect(result[:media_type]).to eq("image/jpeg")
     end
 
     it "shrinks images over the size limit" do
