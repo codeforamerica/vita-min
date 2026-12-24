@@ -75,11 +75,11 @@ class ClientSorter
 
     case @filters[:last_contact]
     when "recently_contacted"
-      clients = clients.where("last_outgoing_communication_at > ?", 1.business_days.ago)
+      clients = clients.where("last_outgoing_communication_at > ?", SLABusinessDays.recently_contacted_threshold)
     when "approaching_sla"
-      clients = clients.where(last_outgoing_communication_at: 6.business_days.ago..4.business_days.ago)
+      clients = clients.where(last_outgoing_communication_at: SLABusinessDays.approaching_range)
     when "breached_sla"
-      clients = clients.where("last_outgoing_communication_at < ?", 6.business_days.ago)
+      clients = clients.where("last_outgoing_communication_at < ?", SLABusinessDays.breach_threshold)
     end
 
     if @filters[:vita_partners].present?

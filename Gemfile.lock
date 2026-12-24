@@ -251,7 +251,7 @@ GEM
       thread_safe
     erb (6.0.7)
     erubi (1.13.1)
-    excon (1.11.0)
+    excon (1.15.0)
     execjs (2.10.0)
     factory_bot (6.6.0)
       activesupport (>= 6.1.0)
@@ -316,7 +316,7 @@ GEM
       webrick
     highline (3.1.2)
       reline
-    holidays (8.8.0)
+    holidays (11.9.1)
     htmlentities (4.4.2)
     http_accept_language (2.1.1)
     i18n (1.15.2)

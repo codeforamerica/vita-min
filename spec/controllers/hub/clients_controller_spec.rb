@@ -772,8 +772,8 @@ RSpec.describe Hub::ClientsController do
         end
 
         context "last contact filter" do
-          let!(:approaching_sla_client) { create :client_with_intake_and_return, preferred_name: "Approachy", vita_partner: organization, last_outgoing_communication_at: 4.business_days.ago - 2.hours }
-          let!(:breached_sla_client) { create :client_with_intake_and_return, preferred_name: "Breachy", vita_partner: organization, last_outgoing_communication_at: 6.business_days.ago }
+          let!(:approaching_sla_client) { create :client_with_intake_and_return, preferred_name: "Approachy", vita_partner: organization, last_outgoing_communication_at: SLABusinessDays.before(4) - 2.hours }
+          let!(:breached_sla_client) { create :client_with_intake_and_return, preferred_name: "Breachy", vita_partner: organization, last_outgoing_communication_at: SLABusinessDays.before(6) }
           let!(:recently_contacted_client) { create :client_with_intake_and_return, preferred_name: "Recenty", vita_partner: organization, last_outgoing_communication_at: 2.hours.ago }
 
           around do |example|
@@ -876,9 +876,9 @@ RSpec.describe Hub::ClientsController do
 
         context "last contact" do
           let!(:client_less_than_one_business_day) { create :client, :with_gyr_return, last_outgoing_communication_at: 1.hour.ago, vita_partner: organization, intake: build(:intake, :filled_out) }
-          let!(:client_one_business_day) { create :client, :with_gyr_return, last_outgoing_communication_at: 1.business_days.ago, vita_partner: organization, intake: build(:intake, :filled_out) }
-          let!(:client_three_business_days) { create :client, :with_gyr_return, last_outgoing_communication_at: 3.business_days.ago, vita_partner: organization, intake: build(:intake, :filled_out) }
-          let!(:client_four_business_days) { create :client, :with_gyr_return, last_outgoing_communication_at: 4.business_days.ago, vita_partner: organization, intake: build(:intake, :filled_out) }
+          let!(:client_one_business_day) { create :client, :with_gyr_return, last_outgoing_communication_at: SLABusinessDays.before(1), vita_partner: organization, intake: build(:intake, :filled_out) }
+          let!(:client_three_business_days) { create :client, :with_gyr_return, last_outgoing_communication_at: SLABusinessDays.before(3), vita_partner: organization, intake: build(:intake, :filled_out) }
+          let!(:client_four_business_days) { create :client, :with_gyr_return, last_outgoing_communication_at: SLABusinessDays.before(4), vita_partner: organization, intake: build(:intake, :filled_out) }
 
           it "shows the number of business days since a client was contacted" do
             get :index

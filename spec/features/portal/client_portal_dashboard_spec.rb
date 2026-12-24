@@ -377,7 +377,10 @@ RSpec.feature "a client on their portal" do
       within "#id-docs" do
         expect(page).not_to have_css('.button') # no 'add' buttons here
       end
-      expect(page).not_to have_css('#other-docs')
+      within "#other-docs" do
+        expect(page).to have_link("picture_id.jpg") # the Form W-7
+        expect(page).not_to have_css('.button')
+      end
     end
   end
 end
