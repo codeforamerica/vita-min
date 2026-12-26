@@ -97,9 +97,9 @@ question_groups:
     title: How does GetYourRefund Work?
     what_is_file_myself_and_how_does_it_work:
       answer_html: |
-        <p>File Myself connects you with free online tax filing software. You can continue to communicate with GetYourRefund tax experts as you use the website.</p>
-        <p>File Myself is a great option if you have only 2022 taxes to file, do not have a lot of concerns about your tax situation and feel confident using websites on your own. It is also a great option for anyone who does not have a paper copy of their Social Security card (which is required to use GetYourRefund Full Service). You will need access to your tax documents like W2s or 1099s. Most filers can complete the File Myself process in 45 minutes or less and you can claim all of your state and federal tax benefits.</p>
-      question: What is File Myself and how does it work?
+        <p>FileMyself connects you with free online tax filing software. You can continue to communicate with GetYourRefund tax experts as you use the website.</p>
+        <p>FileMyself is a great option if you have only 2022 taxes to file, do not have a lot of concerns about your tax situation and feel confident using websites on your own. It is also a great option for anyone who does not have a paper copy of their Social Security card (which is required to use GetYourRefund Full Service). You will need access to your tax documents like W2s or 1099s. Most filers can complete the FileMyself process in 45 minutes or less and you can claim all of your state and federal tax benefits.</p>
+      question: What is FileMyself and how does it work?
     what_is_getyourrefund_deluxe_and_how_does_it_work:
       answer_html: |
         <p>GetYourRefund Full Service/Virtual VITA service connects you with an IRS certified tax preparer from the IRS' VITA program for free. You should consider GetYourRefund if you have several years of taxes to file, have not filed taxes before, or have a lot of questions about your tax return and want personal support. This process typically takes 2-3 weeks, and you can claim all of your state and federal tax benefits. Below are the steps to get your taxes prepared for free if you choose GetYourRefund Full Service/Virtual VITA:</p>
@@ -251,7 +251,7 @@ question_groups:
         <p>If you already filed a tax return and are waiting for your refund you can log into your <a href="https://www.irs.gov/payments/your-online-account" target="_blank" rel="noopener">IRS Online Account</a> for status updates.</p>
         <p>If you already filed a tax return and need to update your information then you need to file an amended tax return (<a href="https://www.irs.gov/forms-pubs/about-form-1040x" target="_blank" rel="noopener">Form 1040X</a>). To file an amended tax return, it is usually easiest to use the same software or preparer that filed your original tax return.</p>
         <ul class="list--bulleted">
-        <li>If you used the File Myself option on GetYourRefund, use <a href="https://www.taxslayer.com/tax-tools/tax-amendments" target="_blank" rel="noopener">this help article</a> to file an amended tax return through TaxSlayer.</li>
+        <li>If you used the FileMyself option on GetYourRefund, use <a href="https://www.taxslayer.com/tax-tools/tax-amendments" target="_blank" rel="noopener">this help article</a> to file an amended tax return through TaxSlayer.</li>
         <li>If you use GetYourRefund and you need to file an amended tax return you should get back in touch with your tax team. You can chat with our Tax Experts or email <a href="mailto:support@getyourrefund.org" target="_blank" rel="noopener">support@getyourrefund.org</a> to request help with an amended tax return. You will be asked to provide tax documents or information related to the change you would like to make. For example, if you received a new Form W-2 after you completed your tax return, you will need to provide that form to the tax team. The tax team will prepare Form 1040X and, if applicable, an amended state return. In most cases, the amended returns can be e-filed once you provide an electronic signature.</li>
         </ul>
         <p>If you are unable to utilize that same software/service again, you can file an amendment with <a href="http://getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. Your tax preparer will help you to submit your amendment. Most amendments can be e-filed but some (like change of filing status and change in dependents claimed) must be mailed to the IRS. Find the correct mailing address <a href="https://www.irs.gov/filing/where-to-file-addresses-for-taxpayers-and-tax-professionals-filing-form-1040x" target="_blank" rel="noopener">here</a>.</p>
@@ -309,7 +309,7 @@ question_groups:
       answer_html: |
         <p>Even if you make little income and are not required to file a tax return, you could qualify for payments from the IRS. You are especially likely to qualify for tax credits if you have children. In order to claim this money, you need to file a tax return.</p>
         <p>Filing a tax return may also serve as useful documentation when applying for other benefits, like financial aid for college, or a home loan.</p>
-        <p>You can file a full tax return and claim all relevant tax benefits with the help of a tax preparer using <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. To file a full tax return online yourself, try our <a href="https://www.getyourrefund.org/en/filemyself/file-yourself" target="_blank" rel="noopener">File Myself</a> option.</p>
+        <p>You can file a full tax return and claim all relevant tax benefits with the help of a tax preparer using <a href="https://www.getyourrefund.org" target="_blank" rel="noopener">GetYourRefund</a>. To file a full tax return online yourself, try our <a href="https://www.getyourrefund.org/en/filemyself/file-yourself" target="_blank" rel="noopener">FileMyself</a> option.</p>
       question: What are the potential benefits of filing a tax return?
   state_returns:
     can_i_get_tax_credits_from_california:
