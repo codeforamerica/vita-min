@@ -270,6 +270,16 @@ en:
         invalid_format: Only letters, numbers, hyphen, and apostrophe are accepted, and first name must be less than 16 characters.
       hoh_qualifying_person_name:
         blank: Please double check your answers regarding how many months you lived with these dependents. Based on your federal return, you lived in a home with one of these dependents for at least half the year.
+      hub:
+        invitations:
+          email:
+            blank: Please enter an email to continue
+          name:
+            blank: Please enter a name to continue
+          organization:
+            blank: Please select an organization to continue
+          site:
+            blank: Please select a site to continue
       intake_site:
         inclusion: Please select an intake site.
       job_count:
@@ -569,6 +579,10 @@ en:
     greetable: Greetable
     greeter: Greeter
     gyr: GetYourRefund
+    header_variations:
+      assist: Assist
+      file_myself: FileMyself
+      platform: GetYourRefund
     here: here
     hidden: Hidden
     home: Home
@@ -2344,7 +2358,7 @@ en:
       header: We'd love to work with you next year to help you file your taxes for free!
       opt_in_message:
         01_intro_html: By clicking sign up, you agree to receive tax return updates, service information, and occasional surveys. We will not share your information with any outside parties. See our <a href="%{terms_url}">SMS Terms and Conditions</a> and <a href="%{privacy_url}">Privacy Policy</a>.
-        03_message_freq: Message frequency will vary. Standard message rates apply. Text HELP to 11111 for help. Text STOP to 11111 to cancel. Carriers (e.g. AT&T, Verizon, etc.) are not responsible or liable for undelivered or delayed messages.
+        03_message_freq: Message frequency will vary. Standard message rates apply. Text HELP to 58750 for help. Text STOP to 58750 to cancel. Carriers (e.g. AT&T, Verizon, etc.) are not responsible or liable for undelivered or delayed messages.
         04_detail_links_html: See our <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Privacy Policy.</a>
       subheader: Please sign up here to receive a notification when we open in January.
   state_file:
@@ -5137,7 +5151,7 @@ en:
           <strong>I authorize the VITA site:</strong>
           Global Carry Forward of data allows TaxSlayer LLC, the provider of the VITA/TCE tax software to make your tax return information available to ANY volunteer site participating in the IRS's VITA/TCE program that you select to prepare a tax return in the next filing season. This means you will be able to visit any volunteer site using TaxSlayer next year and have your tax return populate with your current year data, regardless of where you filed your tax return this year.
 
-          <strong>This consent is valid through November 30, %{year}</strong>
+          <strong>This consent is valid through October 30, %{year}</strong>
 
           The tax return information that will be disclosed includes, but is not limited to, demographic, financial and other personally identifiable information, about you, your tax return and your sources of income, which was input into the tax preparation software for the purpose of preparing your tax return.
 
@@ -5145,7 +5159,7 @@ en:
 
           You do not need to provide consent for the VITA/TCE partner preparing your tax return this year Carry Forward will assist you only if you visit a different VITA or TCE partner next year.
 
-          <i>Limitation on the Duration of Consent</i>: I/we, the taxpayer, do not wish to limit the duration of the consent of the disclosure of tax return information to a date earlier than presented above (November 30, 2026). If I/we wish to limit the duration of the consent of the disclosure to an earlier date, I/we will deny consent.
+          <i>Limitation on the Duration of Consent</i>: I/we, the taxpayer, do not wish to limit the duration of the consent of the disclosure of tax return information to a date earlier than presented above (October 30, %{year}). If I/we wish to limit the duration of the consent of the disclosure to an earlier date, I/we will deny consent.
 
           <i>Limitation on the Scope of Disclosure</i>: I/we, the taxpayer, do not wish to limit the scope of the disclosure of tax return information further than presented above. If I/we wish to limit the scope of the disclosure of tax return information further than presented above, I/we will deny consent.
 
@@ -6128,7 +6142,7 @@ en:
         subtitle: File on your own and get help when you need it
         title: FileMyself
       document_deadline_warning:
-        body_html: The tax filing deadline for all 2025 returns is %{tax_deadline}. Use the <a href='https://www.getyourrefund.org/en/diy/qualifications' target='_blank' rel='noopener noreferrer'>tool File Myself</a> to file on your own before the deadline. If you don't owe, you can submit your taxes after that date without penalty. <a href='https://intercom.help/getyourrefundorg/en/articles/11048561-filing-an-extension' target='_blank' rel='noopener noreferrer'>Learn more in our FAQ.</a>
+        body_html: The tax filing deadline for all 2025 returns is %{tax_deadline}. Use the <a href='https://www.getyourrefund.org/en/filemyself/qualifications' target='_blank' rel='noopener noreferrer'>tool File Myself</a> to file on your own before the deadline. If you don't owe, you can submit your taxes after that date without penalty. <a href='https://intercom.help/getyourrefundorg/en/articles/11048561-filing-an-extension' target='_blank' rel='noopener noreferrer'>Learn more in our FAQ.</a>
       environment_warning:
         banner: This site is for example purposes only. If you want help with your taxes, go to
         off_season_filing: We are unable to accept new clients after %{end_of_intake_date}. If your return is in progress, log in and submit your documents by %{end_of_docs_date} in order to file by the deadline.

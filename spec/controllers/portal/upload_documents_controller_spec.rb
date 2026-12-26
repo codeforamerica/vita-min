@@ -17,6 +17,47 @@ describe Portal::UploadDocumentsController do
         get :index
         expect(assigns[:documents]).to match_array([active_document])
       end
+
+      context "Other Docs section" do
+        render_views
+
+        let(:intake) { build :intake, bought_marketplace_health_insurance: bought_marketplace_health_insurance }
+        let(:client) { create :client, intake: intake, current_sign_in_at: Time.now }
+        let(:bought_marketplace_health_insurance) { "no" }
+        let!(:other_doc) { create :document, client: client, intake: intake, document_type: DocumentTypes::Other.key }
+        let!(:form_1099_b) { create :document, client: client, intake: intake, document_type: DocumentTypes::Form1099B.key }
+        let!(:email_attachment) { create :document, client: client, intake: intake, document_type: DocumentTypes::EmailAttachment.key }
+        let!(:form_w7) { create :document, client: client, intake: intake, document_type: DocumentTypes::FormW7.key }
+        let!(:form_1095_a) { create :document, client: client, intake: intake, document_type: DocumentTypes::Form1095A.key }
+        let!(:personal_ledger) { create :document, client: client, intake: intake, document_type: DocumentTypes::PersonalLedger.key }
+        let!(:archived_1099_b) { create :document, client: client, intake: intake, document_type: DocumentTypes::Form1099B.key, archived: true }
+
+        def other_docs_section
+          Nokogiri::HTML.parse(response.body).at_css("#other-docs")
+        end
+
+        it "lists documents of every Other Docs type, excluding archived and non-client-facing types" do
+          get :index
+
+          [other_doc, form_1099_b, email_attachment, form_w7, form_1095_a].each do |document|
+            expect(other_docs_section.at_css("a[href='#{portal_document_path(id: document.id)}']")).to be_present
+          end
+          [personal_ledger, archived_1099_b].each do |document|
+            expect(response.body).not_to include(portal_document_path(id: document.id))
+          end
+        end
+
+        context "when the client has a separate 1095-A section" do
+          let(:bought_marketplace_health_insurance) { "yes" }
+
+          it "shows the 1095-A only in its own section" do
+            get :index
+
+            expect(other_docs_section.at_css("a[href='#{portal_document_path(id: form_1095_a.id)}']")).to be_nil
+            expect(Nokogiri::HTML.parse(response.body).at_css("[id='1095_a-docs'] a[href='#{portal_document_path(id: form_1095_a.id)}']")).to be_present
+          end
+        end
+      end
     end
   end
 
@@ -55,6 +96,26 @@ describe Portal::UploadDocumentsController do
           get :edit
           expect(assigns(:form)).to eq requested_docs_double
           expect(Portal::DocumentUploadForm).to have_received(:new).with(client.intake)
+        end
+      end
+
+      context "when the document type is Other" do
+        let!(:other_doc) { create :document, client: client, intake: client.intake, document_type: DocumentTypes::Other.key }
+        let!(:form_1099_b) { create :document, client: client, intake: client.intake, document_type: DocumentTypes::Form1099B.key }
+        let!(:personal_ledger) { create :document, client: client, intake: client.intake, document_type: DocumentTypes::PersonalLedger.key }
+
+        it "assigns active documents of every Other Docs type" do
+          get :edit, params: { document_type: DocumentTypes::Other.key }
+
+          expect(assigns(:document_type)).to eq DocumentTypes::Other
+          expect(assigns(:documents)).to match_array([other_doc, form_1099_b])
+        end
+
+        it "returns to the Other Docs page after deleting a document of another type" do
+          get :edit, params: { document_type: DocumentTypes::Other.key }
+
+          expect(controller.send(:destroy_document_path, form_1099_b))
+            .to eq portal_upload_document_path(id: form_1099_b.id, document_type: DocumentTypes::Other.key)
         end
       end
     end

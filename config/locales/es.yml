@@ -269,6 +269,16 @@ es:
         invalid_format: Solo se aceptan letras, números, guiones y apóstrofos, y el nombre debe tener menos de 16 caracteres.
       hoh_qualifying_person_name:
         blank: Por favor, revisa tus respuestas sobre cuántos meses viviste con estos dependientes. Según tu declaración federal, viviste en un hogar con al menos uno de estos dependientes durante al menos la mitad del año.
+      hub:
+        invitations:
+          email:
+            blank: Por favor, ingrese un correo electrónico para continuar
+          name:
+            blank: Por favor, ingrese un nombre para continuar
+          organization:
+            blank: Por favor, seleccione una organización para continuar
+          site:
+            blank: Por favor, seleccione un sitio para continuar
       intake_site:
         inclusion: Por favor, seleccione un sitio de admisión.
       job_count:
@@ -569,6 +579,10 @@ es:
     greetable: Pueden ser saludados
     greeter: Saludador
     gyr: GetYourRefund
+    header_variations:
+      assist: Assist
+      file_myself: FileMyself
+      platform: GetYourRefund
     here: aquí
     hidden: Encubierto
     home: Inicio
@@ -2328,7 +2342,7 @@ es:
       header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
         01_intro_html: Al registrarte, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de privacidad</a>.
-        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
+        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 58750 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 58750. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
         04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
       subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
   state_file:
@@ -5122,7 +5136,7 @@ es:
           <strong>Autorizo al sitio VITA:</strong>
           Global Carry Forward de datos permite a TaxSlayer LLC, el proveedor del software de impuestos VITA/TCE, poner la información de su declaración de impuestos a disposición de CUALQUIER sitio voluntario que participe en el programa VITA/TCE del IRS que usted seleccione para preparar una declaración de impuestos en la próxima temporada de presentación. Esto significa que podrá visitar cualquier sitio voluntario que utilice TaxSlayer el próximo año y que su declaración de impuestos se complete con sus datos del año en curso, independientemente de dónde haya presentado su declaración de impuestos este año.
 
-          <strong>Este consentimiento es válido hasta el 30 de noviembre de %{year}</strong>
+          <strong>Este consentimiento es válido hasta el 30 de octubre de %{year}</strong>
 
           La información de la declaración de impuestos que se divulgará incluye, pero no se limita a, información demográfica, financiera y otra información de identificación personal, sobre usted, su declaración de impuestos y sus fuentes de ingresos, que se introdujo en el software de preparación de impuestos con el fin de preparar su declaración de impuestos.
 
@@ -5130,7 +5144,7 @@ es:
 
           No es necesario que dé su consentimiento para que el colaborador de VITA/TCE que le prepare la declaración de impuestos este año. Carry Forward le ayudará sólo si el año que viene acude a otro colaborador de VITA o TCE.
 
-          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de noviembre de 2026). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
+          <i>Limitación de la duración del consentimiento</i>: Yo/nosotros, el contribuyente, no deseamos limitar la duración del consentimiento de la divulgación de la información de la declaración de impuestos a una fecha anterior a la presentada anteriormente (30 de octubre de %{year}). Si deseo/queremos limitar la duración del consentimiento de la divulgación a una fecha anterior, negaré el consentimiento.
 
           <i>Limitación del alcance de la divulgación</i>: Yo/nosotros, el contribuyente, no deseamos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente. Si deseo/queremos limitar el alcance de la divulgación de la información de la declaración de impuestos más allá de lo presentado anteriormente, negaré/rechazamos el consentimiento.
 
@@ -6170,7 +6184,7 @@ es:
         subtitle: Prepara tus propias declaraciones de impuestos y recibe ayuda si necesitas
         title: FileMyself
       document_deadline_warning:
-        body_html: La fecha límite para declarar sus impuestos de 2025 es el %{tax_deadline}. Use <a href='https://www.getyourrefund.org/es/diy/qualifications' target='_blank' rel='noopener noreferrer'>la herramienta File Myself</a> para declarar por su cuenta antes de la fecha límite. Si no debe impuestos, puede presentar su declaración después de esa fecha sin penalización. <a href='https://intercom.help/getyourrefundorg/es/articles/11048561-obtener-mas-tiempo-para-declarar'  target='_blank' rel='noopener noreferrer'>Conozca más en nuestras preguntas frecuentes.</a>
+        body_html: La fecha límite para declarar sus impuestos de 2025 es el %{tax_deadline}. Use <a href='https://www.getyourrefund.org/es/filemyself/qualifications' target='_blank' rel='noopener noreferrer'>la herramienta File Myself</a> para declarar por su cuenta antes de la fecha límite. Si no debe impuestos, puede presentar su declaración después de esa fecha sin penalización. <a href='https://intercom.help/getyourrefundorg/es/articles/11048561-obtener-mas-tiempo-para-declarar'  target='_blank' rel='noopener noreferrer'>Conozca más en nuestras preguntas frecuentes.</a>
       environment_warning:
         banner: Este sitio es sólo para pruebas. Si necesitas ayuda con tus impuestos, visita
         off_season_filing: No podemos aceptar nuevos clientes después de %{end_of_intake_date}. Si su declaración está en progreso, inicie sesión y envíe sus documentos antes de %{end_of_docs_date} para presentarla antes de la fecha límite.

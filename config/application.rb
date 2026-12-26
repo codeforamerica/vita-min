@@ -92,23 +92,22 @@ module VitaMin
 
     config.ctc_current_tax_year = 2021
     config.statefile_current_tax_year = 2024
-    config.product_year = 2026
+    config.product_year = 2027
 
     pt = Time.find_zone('America/Los_Angeles')
     et = Time.find_zone('America/New_York')
 
     # These defaults can be overridden per-environment if needed
     # GetYourRefund
-    config.start_of_unique_links_only_intake = pt.parse('2026-01-20 09:59:59')
-    config.start_of_open_intake = pt.parse('2026-01-27 09:59:59')
-    config.tax_deadline = et.parse('2026-04-15 23:59:59')
-    config.end_of_intake = et.parse('2026-10-01 23:59:59')
-    config.end_of_docs = et.parse('2026-10-08 23:59:59')
-    # Per GYR1-994 changing doc_submission_deadline frm 2026-04-01 to 2026-04-06
-    config.doc_submission_deadline = et.parse('2026-04-06 23:59:59')
-    config.end_of_closing = et.parse('2026-10-15 23:59:59')
-    config.end_of_in_progress_intake = et.parse('2026-10-15 23:59:59')
-    config.end_of_login = et.parse('2026-10-23 23:59:00')
+    config.start_of_unique_links_only_intake = pt.parse('2027-01-19 09:59:59')
+    config.start_of_open_intake = pt.parse('2027-01-26 09:59:59')
+    config.tax_deadline = et.parse('2027-04-15 23:59:59')
+    config.end_of_intake = et.parse('2027-10-04 23:59:59')
+    config.end_of_docs = et.parse('2027-10-08 23:59:59')
+    config.doc_submission_deadline = et.parse('2027-04-06 23:59:59')
+    config.end_of_closing = et.parse('2027-10-15 23:59:59')
+    config.end_of_in_progress_intake = et.parse('2027-10-15 23:59:59')
+    config.end_of_login = et.parse('2027-10-27 23:59:00')
 
     config.tax_year_filing_seasons = {
       2025 => [et.parse("2026-01-29 00:00:00"), et.parse("2026-04-15 23:59:59")],

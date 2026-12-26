@@ -298,6 +298,11 @@ RSpec.feature "Web Intake Single Filer", :flow_explorer_screenshot, active_job: 
     end
 
     page_change_block do
+      expect(page).to have_css("h1", text: "In #{current_tax_year}, did you make any charitable contributions?")
+      click_on "Yes"
+    end
+
+    page_change_block do
       expect(page).to have_css("h1", text: "In #{current_tax_year}, did you pay any state, local, real estate, sales, or other taxes?")
       click_on "Yes"
     end
