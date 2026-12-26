@@ -41,7 +41,7 @@ en:
 
           <strong>Still working on your return?</strong>
           <ul>
-            <li>You can return to the <a href="https://www.taxslayer.com/v.aspx?rdr=/vitafsa&source=TSUSATY2025&sidn=01011934" target="_blank" rel="noopener nofollow">File Myself tool by clicking this link</a></li>
+            <li>You can return to the <a href="https://www.taxslayer.com/v.aspx?rdr=/vitafsa&source=TSUSATY2025&sidn=01011934" target="_blank" rel="noopener nofollow">FileMyself tool by clicking this link</a></li>
 
             <li>You can take a look at our guides here (<a href="http://codeforamerica.org/diyclientguide" target="_blank" rel="noopener nofollow">PDF for Computer</a> | <a href="http://codeforamerica.org/diyclientguidemobile" target="_blank" rel="noopener nofollow">PDF for Mobile</a>).</li>
 
@@ -203,7 +203,7 @@ en:
           p3: Must have ID numbers and income tax information to submit
           p4: Household income under $95,000
         subtitle: This service helps you file your federal and state tax return and maximize your refund.
-        title: Use File Myself to file your Federal and State taxes—confirm you qualify to get started
+        title: Use FileMyself to file your Federal and State taxes—confirm you qualify to get started
   documents:
     documents_help:
       show:
@@ -779,8 +779,8 @@ en:
     02_this_is_gyr: This is GetYourRefund. Thank you for choosing our free %{diy_link} option! Need help while completing your return? See our %{guide_link} for step-by-step instructions, tips, and best practices.
     03_if_you_get_stuck: If you get stuck or have a question, chat with us %{chat_with_us_link} or email us at %{email_us_link}.
     04_we_re_here_to_help: We’re here to help,
-    file_myself_guide_and_video_tutorials: File Myself Guide and Video Tutorials
-    subject: We’re here to help you file your taxes with File Myself!
+    file_myself_guide_and_video_tutorials: FileMyself Guide and Video Tutorials
+    subject: We’re here to help you file your taxes with FileMyself!
   hub:
     archived_client_warning: This is a ticket from product year %{year}. This information is archived and should only be used for reference.
     assigned_clients:
@@ -2338,8 +2338,8 @@ en:
     triage_gyr_ids:
       edit:
         help_text_1: We will ask you to upload a copy of your ID card (driver's license or state issued ID) and social security card or ITIN paperwork.
-        help_text_2: If you cannot get these documents but know your SSN or ITIN number, we recommend filing with our File Myself option.
-        no_diy: No, I will proceed with File Myself
+        help_text_2: If you cannot get these documents but know your SSN or ITIN number, we recommend filing with our FileMyself option.
+        no_diy: No, I will proceed with FileMyself
         title: Before we proceed, do you have a physical copy of your photo ID and Social Security card or ITIN paperwork?
         yes_i_have_id: Yes, I have my ID card
     triage_offboarding:
@@ -5921,7 +5921,7 @@ en:
           p2: Must have digital copies of your IDs and documents to submit
           p3: Suggested household income under $70,244
         subtitle: This service helps you file your federal and state tax return and maximize your refund.
-        title: Use File with Help to file your Federal and State taxes—confirm you qualify to get started
+        title: Use Assist to file your Federal and State taxes—confirm you qualify to get started
       received_alimony:
         help_text: Answer "Yes" even if you did not receive an official IRS document about the alimony. Do not include child support you received.
         title:
@@ -6142,7 +6142,7 @@ en:
         subtitle: File on your own and get help when you need it
         title: FileMyself
       document_deadline_warning:
-        body_html: The tax filing deadline for all 2025 returns is %{tax_deadline}. Use the <a href='https://www.getyourrefund.org/en/filemyself/qualifications' target='_blank' rel='noopener noreferrer'>tool File Myself</a> to file on your own before the deadline. If you don't owe, you can submit your taxes after that date without penalty. <a href='https://intercom.help/getyourrefundorg/en/articles/11048561-filing-an-extension' target='_blank' rel='noopener noreferrer'>Learn more in our FAQ.</a>
+        body_html: The tax filing deadline for all 2025 returns is %{tax_deadline}. Use the <a href='https://www.getyourrefund.org/en/filemyself/qualifications' target='_blank' rel='noopener noreferrer'>FileMyself tool</a> to file on your own before the deadline. If you don't owe, you can submit your taxes after that date without penalty. <a href='https://intercom.help/getyourrefundorg/en/articles/11048561-filing-an-extension' target='_blank' rel='noopener noreferrer'>Learn more in our FAQ.</a>
       environment_warning:
         banner: This site is for example purposes only. If you want help with your taxes, go to
         off_season_filing: We are unable to accept new clients after %{end_of_intake_date}. If your return is in progress, log in and submit your documents by %{end_of_docs_date} in order to file by the deadline.
