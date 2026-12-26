@@ -384,7 +384,7 @@ RSpec.describe "searching, sorting, and filtering clients" do
     end
 
     context "SLA quick filters" do
-      let(:user) { create :admin_user }
+      let(:user) { create :admin_user, timezone: timezone }
 
       before do
         create(:client_with_intake_and_return, last_outgoing_communication_at: 0.days.ago)
