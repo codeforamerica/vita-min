@@ -149,10 +149,26 @@ body {
       background-size: 100% auto;
     }
 
+    .main-header__logo--assist:before {
+      background-image: image-url("assist-mark.svg");
+    }
+
+    .main-header__logo--file_myself:before {
+      background-image: image-url("file-myself-mark.svg");
+    }
+
     @media only screen and (min-resolution: 1.3dppx), only screen and (min-resolution: 125dpi) {
       .main-header__logo:before {
         background-image: image-url("getyourrefund-mark.svg");
         background-size: 100% auto;
+      }
+
+      .main-header__logo--assist:before {
+        background-image: image-url("assist-mark.svg");
+      }
+
+      .main-header__logo--file_myself:before {
+        background-image: image-url("file-myself-mark.svg");
       }
     }
 

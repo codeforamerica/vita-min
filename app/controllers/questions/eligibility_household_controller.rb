@@ -4,6 +4,12 @@ module Questions
 
     layout "intake"
 
+    # Reached before a product (Assist/FileMyself) is chosen, so it keeps the platform
+    # header rather than Questions::QuestionsController's "assist" default.
+    def header_variation
+      "platform"
+    end
+
     def next_path
       TriageResultService.new(current_intake).after_household_triaged_route || super
     end

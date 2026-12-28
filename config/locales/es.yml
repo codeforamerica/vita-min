@@ -269,6 +269,16 @@ es:
         invalid_format: Solo se aceptan letras, números, guiones y apóstrofos, y el nombre debe tener menos de 16 caracteres.
       hoh_qualifying_person_name:
         blank: Por favor, revisa tus respuestas sobre cuántos meses viviste con estos dependientes. Según tu declaración federal, viviste en un hogar con al menos uno de estos dependientes durante al menos la mitad del año.
+      hub:
+        invitations:
+          email:
+            blank: Por favor, ingrese un correo electrónico para continuar
+          name:
+            blank: Por favor, ingrese un nombre para continuar
+          organization:
+            blank: Por favor, seleccione una organización para continuar
+          site:
+            blank: Por favor, seleccione un sitio para continuar
       intake_site:
         inclusion: Por favor, seleccione un sitio de admisión.
       job_count:
@@ -569,6 +579,10 @@ es:
     greetable: Pueden ser saludados
     greeter: Saludador
     gyr: GetYourRefund
+    header_variations:
+      assist: Assist
+      file_myself: FileMyself
+      platform: GetYourRefund
     here: aquí
     hidden: Encubierto
     home: Inicio
@@ -2328,7 +2342,7 @@ es:
       header: "¡Nos encantaría ayudarte a declarar tus impuestos gratis el próximo año!"
       opt_in_message:
         01_intro_html: Al registrarte, aceptas recibir actualizaciones sobre tu declaración de impuestos, información sobre nuestros servicios y encuestas ocasionales. No compartiremos tu información con terceros. Consulta nuestros <a href="%{terms_url}">Términos y Condiciones</a> y <a href="%{privacy_url}">Política de privacidad</a>.
-        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 11111 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 11111. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
+        03_message_freq: La frecuencia de los mensajes puede variar. Se aplican las tarifas estándar de mensajes de texto. Envía HELP al 58750 si necesitas ayuda. Para dejar de recibir mensajes, envía STOP al 58750. Las compañías de telefonía móvil, como AT&T y Verizon, no se hacen responsables de mensajes que lleguen tarde o no lleguen.
         04_detail_links_html: Consulta nuestros <a href="%{terms_link}" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="%{privacy_link}" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
       subheader: Regístrate aquí y te avisaremos cuando nuestro servicio vuelva a estar disponible en enero.
   state_file:
@@ -6170,7 +6184,7 @@ es:
         subtitle: Prepara tus propias declaraciones de impuestos y recibe ayuda si necesitas
         title: FileMyself
       document_deadline_warning:
-        body_html: La fecha límite para declarar sus impuestos de 2025 es el %{tax_deadline}. Use <a href='https://www.getyourrefund.org/es/diy/qualifications' target='_blank' rel='noopener noreferrer'>la herramienta File Myself</a> para declarar por su cuenta antes de la fecha límite. Si no debe impuestos, puede presentar su declaración después de esa fecha sin penalización. <a href='https://intercom.help/getyourrefundorg/es/articles/11048561-obtener-mas-tiempo-para-declarar'  target='_blank' rel='noopener noreferrer'>Conozca más en nuestras preguntas frecuentes.</a>
+        body_html: La fecha límite para declarar sus impuestos de 2025 es el %{tax_deadline}. Use <a href='https://www.getyourrefund.org/es/filemyself/qualifications' target='_blank' rel='noopener noreferrer'>la herramienta File Myself</a> para declarar por su cuenta antes de la fecha límite. Si no debe impuestos, puede presentar su declaración después de esa fecha sin penalización. <a href='https://intercom.help/getyourrefundorg/es/articles/11048561-obtener-mas-tiempo-para-declarar'  target='_blank' rel='noopener noreferrer'>Conozca más en nuestras preguntas frecuentes.</a>
       environment_warning:
         banner: Este sitio es sólo para pruebas. Si necesitas ayuda con tus impuestos, visita
         off_season_filing: No podemos aceptar nuevos clientes después de %{end_of_intake_date}. Si su declaración está en progreso, inicie sesión y envíe sus documentos antes de %{end_of_docs_date} para presentarla antes de la fecha límite.

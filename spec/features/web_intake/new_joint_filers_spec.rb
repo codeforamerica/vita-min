@@ -441,17 +441,17 @@ RSpec.feature "Web Intake Joint Filers", :flow_explorer_screenshot do
     end
 
     page_change_block do
-      expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse make any charitable contributions?")
-      click_on "Yes"
-    end
-
-    page_change_block do
       expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse have any income from gambling winnings, including the lottery?")
       click_on "Yes"
     end
 
     page_change_block do
       expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse pay for any eligible school supplies as a teacher, teacher's aide, or other educator?")
+      click_on "Yes"
+    end
+
+    page_change_block do
+      expect(page).to have_selector("h1", text: "In #{current_tax_year}, did you or your spouse make any charitable contributions?")
       click_on "Yes"
     end
 

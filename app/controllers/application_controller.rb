@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  helper_method :include_analytics?, :current_intake, :show_progress?, :canonical_url, :hreflang_url, :hub?, :state_file?, :wrapping_layout
+  helper_method :include_analytics?, :current_intake, :show_progress?, :canonical_url, :hreflang_url, :hub?, :state_file?, :wrapping_layout, :header_variation
   # This needs to be a class method for the devise controller to have access to it
   # See: http://stackoverflow.com/questions/12550564/how-to-pass-locale-parameter-to-devise
   def self.default_url_options
@@ -569,6 +569,13 @@ class ApplicationController < ActionController::Base
 
   def wrapping_layout
     "application"
+  end
+
+  # Which product header to show: "platform" (default, for the homepage,
+  # triage/eligibility screens, FAQ, sign-in, etc.), "assist" (Questions::* virtual intake),
+  # or "file_myself" (Diy::* flow, see Diy::BaseController).
+  def header_variation
+    "platform"
   end
 
   def set_no_cache_headers

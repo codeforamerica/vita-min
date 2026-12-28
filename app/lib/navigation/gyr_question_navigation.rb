@@ -124,9 +124,9 @@ module Navigation
       # Itemizing
       Questions::ItemizingController,
       Questions::MedicalExpensesController,
-      Questions::CharitableContributionsController,
       Questions::GamblingIncomeController,
       Questions::SchoolSuppliesController,
+      Questions::CharitableContributionsController,
       Questions::LocalTaxController,
       Questions::LocalTaxRefundController,
 

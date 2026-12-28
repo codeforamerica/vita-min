@@ -4,10 +4,35 @@
   <div class="slab slab--not-padded">
     <%= form_for(resource, as: resource_name, url: invitation_path(resource_name, role: params[:role]), local: true, builder: VitaMinFormBuilder, html: { method: :post }) do |f| %>
       <h1><%= @main_heading %></h1>
-      <% errors = resource.errors.full_messages + (resource.role&.errors&.full_messages || []) %>
-      <% if errors.present? %>
+      <%
+        organization_blank_error = org_lead_invite_with_custom_field_errors? && resource.role.is_a?(OrganizationLeadRole) && resource.role.errors[:organization].any? && resource.role.organization.blank?
+        sites_blank_error = org_lead_invite_with_custom_field_errors? && (resource.role.is_a?(SiteCoordinatorRole) || resource.role.is_a?(TeamMemberRole))
+        sites_blank_error &&= resource.role.errors[:sites].any? && resource.role.sites.blank?
+        # Swap the default "can't be blank" message for our own copy, so that
+        # cfa_input_field's existing error display/styling picks it up unchanged.
+        # Scoped to org leads inviting the role types they can invite.
+        # Other inviters keep devise_invitable's standard messaging as-is.
+        if org_lead_invite_with_custom_field_errors?
+          if resource.errors.delete(:name, :blank).present?
+            resource.errors.add(:name, t("errors.attributes.hub.invitations.name.blank"))
+          end
+          if resource.errors.delete(:email, :blank).present?
+            resource.errors.add(:email, t("errors.attributes.hub.invitations.email.blank"))
+          end
+        end
+
+        # Other errors still show here or under their field via cfa_input_field.
+        # The blank-selection cases above get their own message
+        # under the relevant field instead, so we don't show them twice.
+        role_errors_shown_generically = (resource.role&.errors || []).reject do |error|
+          (organization_blank_error && error.attribute == :organization) ||
+            (sites_blank_error && error.attribute == :sites)
+        end.map(&:full_message)
+        other_errors = resource.errors.reject { |error| [:name, :email, :password, :password_confirmation].include?(error.attribute) }.map(&:full_message) + role_errors_shown_generically
+      %>
+      <% if other_errors.present? %>
         <ul>
-          <% errors.each do |error_message| %>
+          <% other_errors.each do |error_message| %>
             <li><%= error_message %></li>
           <% end %>
         </ul>
@@ -20,11 +45,16 @@
       </div>
 
       <% if params[:role] == OrganizationLeadRole::TYPE %>
-        <div class="form-group">
+        <div class="form-group<%= ' form-group--error' if organization_blank_error %>">
           <%= label_tag(:organization, t(".organization_label"), class: "form-question") %>
           <div class="form-width--long">
-            <%= hidden_field_tag(:organization, [], class: "select-vita-partner select__element") %>
+            <% organization = resource.role.is_a?(OrganizationLeadRole) ? resource.role.organization : nil %>
+            <% organization_value = taggable_format(organization ? [{ value: organization.id, name: organization.name }] : []) %>
+            <%= hidden_field_tag(:organization, organization_value, class: "select-vita-partner select__element") %>
           </div>
+          <% if organization_blank_error %>
+            <span class="text--error"><i class="icon-warning"></i> <%= t("errors.attributes.hub.invitations.organization.blank") %></span>
+          <% end %>
         </div>
       <% end %>
 
@@ -38,13 +68,16 @@
       <% end %>
 
       <% if (params[:role] == SiteCoordinatorRole::TYPE) || (params[:role] == TeamMemberRole::TYPE) %>
-        <div class="form-group tagify-clickable-dropdown-wrapper">
+        <div class="form-group tagify-clickable-dropdown-wrapper<%= ' form-group--error' if sites_blank_error %>">
           <%= label_tag(:sites, t(".site_label"), class: "form-question") %>
 
           <div class="select form-width--long">
             <% site_value = taggable_format((resource.role&.sites || []).map { |site| { value: site.id, name: site.name } }) %>
             <%= hidden_field_tag(:sites, site_value, class: "multi-select-vita-partner") %>
           </div>
+          <% if sites_blank_error %>
+            <span class="text--error"><i class="icon-warning"></i> <%= t("errors.attributes.hub.invitations.site.blank") %></span>
+          <% end %>
         </div>
       <% end %>
 
