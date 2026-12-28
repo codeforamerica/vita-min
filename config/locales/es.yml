@@ -781,6 +781,14 @@ es:
     04_we_re_here_to_help: Estamos aquí para ayudar,
     file_myself_guide_and_video_tutorials: Guía de File Myself y videotutoriales
     subject: "¡Estamos aquí para ayudarlo a declarar sus impuestos con File Myself!"
+  honeycrisp:
+    day: Día
+    month: Mes
+    optional: Opcional
+    range_lower: Menor cantidad
+    range_upper: Mayor cantidad
+    to: a
+    year: Año
   hub:
     archived_client_warning: Este es un boleto del año de producto %{year}. Esta información está archivada y solo debe usarse como referencia.
     assigned_clients:
