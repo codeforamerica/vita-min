@@ -7,7 +7,6 @@
 
 <script>
   const isHub = <%= isHub.to_json %>;
-  const isClient = <%= current_client.present? %>;
   // https://developers.intercom.com/installing-intercom/docs/javascript-api-attributes-objects#section-data-attributes
   let intercomSettings = {
       app_id: "<%= Rails.configuration.intercom_app_id %>",
@@ -15,12 +14,17 @@
       language_override: "<%= I18n.locale %>",
       hide_default_launcher: true
   };
-  // avoid sending an empty string for user_id
-  if (isClient) {
-      intercomSettings.user_id = "<%= current_client&.id %>"
-      intercomSettings.user_hash = "<%= IntercomService.generate_user_hash(current_client&.id) %>"
-      intercomSettings.hub_link = "<%= current_client&.id.present? ? hub_client_url(id: current_client&.id) : "" %>"
-  }
+  <%# only for logged-in clients, to avoid sending an empty string for user_id %>
+  <% if current_client.present? %>
+    <%
+      client_attributes = {
+        user_id: current_client.id.to_s,
+        user_hash: IntercomService.generate_user_hash(current_client.id),
+        hub_link: hub_client_url(id: current_client.id),
+      }.merge(IntercomService.messenger_account_attributes(current_client))
+    %>
+    Object.assign(intercomSettings, <%= json_escape(client_attributes.to_json).html_safe %>);
+  <% end %>
   const hubStyles = {
       action_color: "#757575",
       background_color: "black",

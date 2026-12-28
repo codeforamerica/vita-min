@@ -51,6 +51,25 @@ class IntercomService
     end
   end
 
+  # Extra Hub account details for the Intercom Messenger, shown to CS agents on
+  # a logged-in client's conversation. Always in English, since agents read English
+  # regardless of the client's locale. Attributes without a value are omitted.
+  # Intercom only treats a custom attribute as a date when its name ends in
+  # "_at" and its value is a Unix timestamp.
+  def self.messenger_account_attributes(client)
+    return {} if client.blank?
+
+    tax_return = client.tax_returns.order(year: :desc).first
+    status_changed_at = tax_return&.last_transition&.created_at
+
+    {
+      account_status: I18n.with_locale(:en) { TaxReturnStatusHelper.stage_and_status_translation(tax_return&.current_state) },
+      account_status_tax_year: tax_return&.year,
+      tax_team: client.vita_partner&.name,
+      last_status_change_at: status_changed_at&.to_i,
+    }.compact
+  end
+
   def self.generate_statefile_user_hash(user_id)
     cred = EnvironmentCredentials['INTERCOM_STATEFILE_SECURE_MODE_SECRET_KEY']
 

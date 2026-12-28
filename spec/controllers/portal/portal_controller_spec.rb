@@ -55,6 +55,28 @@ RSpec.describe Portal::PortalController, type: :controller do
         expect(assigns(:tax_returns).map(&:year)).to eq [MultiTenantService.new(:gyr).current_tax_year, (MultiTenantService.new(:gyr).current_tax_year - 1), (MultiTenantService.new(:gyr).current_tax_year - 2)]
         expect(assigns(:current_step)).to eq nil
       end
+
+      context "Intercom messenger settings" do
+        render_views
+
+        let(:client) { create :client, vita_partner: create(:site, name: "O'Brien & Co Site"), intake: (build :intake) }
+
+        it "sends the client's Hub account details to Intercom" do
+          get :home
+
+          settings_json = response.body[/Object\.assign\(intercomSettings, (\{.*?\})\);/, 1]
+          settings = JSON.parse(settings_json)
+          expect(settings).to include(
+            "user_id" => client.id.to_s,
+            "user_hash" => IntercomService.generate_user_hash(client.id),
+            "account_status" => "Intake/Ready for call",
+            "account_status_tax_year" => MultiTenantService.new(:gyr).current_tax_year,
+            "tax_team" => "O'Brien & Co Site",
+          )
+          expect(settings["hub_link"]).to end_with "/hub/clients/#{client.id}"
+          expect(settings["last_status_change_at"]).to be_a Integer
+        end
+      end
     end
   end
 end
