@@ -1,0 +1,7 @@
+<% content_for :form_question, t("views.documents.form1098vli.title") %>
+
+<% content_for :continue_button_class, "button--assist-green" %>
+
+<% content_for :form_help_text do %>
+  <%= t("views.documents.form1098vli.help_text_html", count: current_intake.filer_count) %>
+<% end %>

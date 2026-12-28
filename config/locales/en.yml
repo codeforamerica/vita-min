@@ -5221,6 +5221,11 @@ en:
       form1095as:
         help_text_html: "<strong>You should have this form</strong> because you said that you purchased health insurance from the marketplace. You may need to download this from the marketplace or the exchange for your state. More information on this form is available %{more_info_link}."
         title: Attach your 1095-A's
+      form1098vli:
+        help_text_html:
+          one: You said you bought a new vehicle in 2025. If you have a car loan, your lender sends this form. It shows the interest you paid.
+          other: You said you or your spouse bought a new vehicle in 2025. If you have a car loan, your lender sends this form. It shows the interest you paid.
+        title: Share your form 1098-VLI(car loan interest)
       form1099rs:
         help_text_html: "<strong>You should have this form</strong> because you said that you received income from a retirement account, pension, or annuity proceeds. This form is used to report distributions from annuities, profit-sharing plans, retirement plans, IRAs, insurance contracts, or pensions. Your retirement plan issuer would have sent this to you."
         title: Attach your 1099-R's
@@ -6016,10 +6021,10 @@ en:
           one: Have you had the Earned Income Credit, Child Tax Credit, American Opportunity Credit, or Head of Household filing status disallowed in a prior year?
           other: Have you or your spouse had the Earned Income Credit, Child Tax Credit, American Opportunity Credit, or Head of Household filing status disallowed in a prior year?
       vehicle_credit:
-        body: Bought a new car assembled in the U.S.? You may qualify for a tax deduction on your car loan interest! You will need your form 1098-VLI to qualify.
+        body: You may be able to deduct the interest on your car loan. This is for a new vehicle that was assembled in the US and is for personal use.
         title:
-          one: Did you purchase a new vehicle in %{year}?
-          other: Did you or your spouse purchase a new vehicle in %{year}?
+          one: Did you buy a new vehicle in %{year}?
+          other: Did you or your spouse buy a new vehicle in %{year}?
       verification:
         body: 'A message with your code has been sent to:'
         error_message: Incorrect verification code.

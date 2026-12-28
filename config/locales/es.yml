@@ -5207,6 +5207,11 @@ es:
       form1095as:
         help_text_html: "<strong>Debe tener este formulario</strong> porque nos ha confirmado que compró un seguro de salud en el mercado. Es posible necesite descargarlo a través del mercado o del intercambio de su estado. Más información acerca del formulario está disponible %{more_info_link}."
         title: Adjunte sus 1095-A
+      form1098vli:
+        help_text_html:
+          one: Usted indicó que compró un vehículo nuevo en 2025. Si tiene un préstamo de ese auto, la compañía prestamista le envía este formulario donde aparecen los intereses que pagó.
+          other: Indicó que usted o su esposa compraron un vehículo nuevo en 2025. Si tienen un préstamo de ese auto, la compañía prestamista les envía este formulario donde aparecen los intereses que pagaron.
+        title: Suba su formulario 1098-VLI (intereses del préstamo de auto)
       form1099rs:
         help_text_html: "<strong>Debería tener este formulario</strong> porque nos ha confirmado que recibió ingresos de una cuenta de jubilación, pensión o ingresos de anualidad. Este formulario es utilizado para informar distribuciones de anualidades, planes de participación en las ganancias, planes de jubilación, planes de pensiones - IRA, contratos de seguro o pensiones. El repartidor de su plan de jubilación debería de haberle enviado el formulario."
         title: Adjunte sus 1099-R
@@ -6053,9 +6058,9 @@ es:
           one: "¿Ha sido rechazado en el año anterior el Crédito por Ingreso del Trabajo, el Crédito Tributario por Hijos, el Crédito por Oportunidad Estadounidense o el estado civil de Jefe de Familia?"
           other: "¿Ha tenido usted o su pareja el crédito por ingreso del trabajo, el crédito tributario por hijos, el crédito por oportunidad estadounidense o el estado civil de cabeza de familia rechazado en un año anterior?"
       vehicle_credit:
-        body: Compraste un automóvil nuevo ensamblado en los Estados Unidos? ¡Podrías calificar para una deducción fiscal sobre los intereses de tu préstamo automotriz! Para optar a ella, necesitarás el formulario 1098-VLI.
+        body: Es posible que pueda deducir los intereses del préstamo de su auto. Esto aplica a un vehículo nuevo que haya sido ensamblado en Estados Unidos y sea para uso personal.
         title:
-          one: "¿Compró usted un vehículo nuevo en %{year}?"
+          one: "¿Compró un vehículo nuevo en %{year}?"
           other: "¿Usted o su cónyuge compraron un vehículo nuevo en %{year}?"
       verification:
         body: 'Se le ha enviado un mensaje con su código a:'

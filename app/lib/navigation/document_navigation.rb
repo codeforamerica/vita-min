@@ -10,6 +10,7 @@ module Navigation
       Documents::Form1095asController,
       Documents::EmploymentController,
       Documents::Form1099rsController,
+      Documents::Form1098vliController,
       Documents::AdditionalDocumentsController,
       Documents::OverviewController,
     ].freeze

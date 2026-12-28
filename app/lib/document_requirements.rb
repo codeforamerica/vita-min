@@ -21,7 +21,7 @@ class DocumentRequirements
     DocumentRequirement.new(DocumentTypes::Form1098T, required: false) do |intake|
       intake.paid_post_secondary_educational_expenses_yes?
     end,
-    DocumentRequirement.new(DocumentTypes::Form1098Vli, required: false) do |intake|
+    DocumentRequirement.new(DocumentTypes::Form1098Vli, required: true) do |intake|
       intake.new_vehicle_purchased_yes?
     end,
     DocumentRequirement.new(DocumentTypes::Form1099B, required: true, offer_doc_help: true) do |intake|
