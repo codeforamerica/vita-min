@@ -284,6 +284,8 @@ describe BedrockDocScreener do
   describe ".prepare_image" do
     let(:png_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "test-pattern.png")) }
     let(:bmp_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "lion.bmp")) }
+    let(:tiff_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "ansel-adams-unnamed-peak-kings-river-canyon-calif-1936-NARA.tif")) }
+    let(:gif_data) { File.binread(Rails.root.join("spec", "fixtures", "files", "sunflower-websafe.gif")) }
 
     it "passes through images Bedrock supports, using the type detected from the bytes" do
       result = described_class.prepare_image(png_data)
@@ -304,6 +306,16 @@ describe BedrockDocScreener do
     it 'works with BMPs (converts to jpeg)' do
       result = described_class.prepare_image(bmp_data)
       expect(result[:media_type]).to eq("image/jpeg")
+    end
+
+    it 'works with TIFFs (converts to jpeg)' do
+      result = described_class.prepare_image(tiff_data)
+      expect(result[:media_type]).to eq("image/jpeg")
+    end
+
+    it 'works with GIFs (should not convert to another format)' do
+      result = described_class.prepare_image(gif_data)
+      expect(result[:media_type]).to eq("image/gif")
     end
 
     it "shrinks images over the size limit" do
