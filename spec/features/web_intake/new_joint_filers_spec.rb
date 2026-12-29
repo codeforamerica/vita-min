@@ -504,7 +504,7 @@ RSpec.feature "Web Intake Joint Filers", :flow_explorer_screenshot do
 
     if current_tax_year >= 2025
       page_change_block do
-        expect(page).to have_selector("h1", text: "Did you or your spouse purchase a new vehicle in #{current_tax_year}?")
+        expect(page).to have_selector("h1", text: "Did you or your spouse buy a new vehicle in #{current_tax_year}?")
         click_on "Yes"
       end
     end
@@ -588,6 +588,12 @@ RSpec.feature "Web Intake Joint Filers", :flow_explorer_screenshot do
 
     page_change_block do
       expect(page).to have_selector("h1", text: "Attach your 1099-R's")
+      upload_file("document_type_upload_form[upload]", Rails.root.join("spec", "fixtures", "files", "picture_id.jpg"))
+      click_on "Continue"
+    end
+
+    page_change_block do
+      expect(page).to have_selector("h1", text: "Share your form 1098-VLI(car loan interest)")
       upload_file("document_type_upload_form[upload]", Rails.root.join("spec", "fixtures", "files", "picture_id.jpg"))
       click_on "Continue"
     end
