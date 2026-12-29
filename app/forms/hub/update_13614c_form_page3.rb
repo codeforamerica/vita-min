@@ -60,6 +60,7 @@ module Hub
                        :cv_14c_page_3_notes_part_2,
                        :cv_14c_page_3_notes_part_3,
                        :new_vehicle_purchased,
+                       :cv_1098vli_cb,
                        :vin_number
 
     attr_accessor :client

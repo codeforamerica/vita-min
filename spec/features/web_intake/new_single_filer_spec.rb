@@ -361,7 +361,7 @@ RSpec.feature "Web Intake Single Filer", :flow_explorer_screenshot, active_job: 
     end
 
     page_change_block do
-      expect(page).to have_css("h1", text: "Did you purchase a new vehicle in #{current_tax_year}?")
+      expect(page).to have_css("h1", text: "Did you buy a new vehicle in #{current_tax_year}?")
       click_on "Yes"
     end
 
@@ -481,6 +481,10 @@ RSpec.feature "Web Intake Single Filer", :flow_explorer_screenshot, active_job: 
     expect(page).to have_content("picture_id.jpg")
     click_on "Continue"
 
+    expect(page).to have_css("h1", text: "Share your form 1098-VLI(car loan interest)")
+    upload_file("document_type_upload_form_upload", Rails.root.join("spec", "fixtures", "files", "picture_id.jpg"))
+    click_on "Continue"
+
     expect(page).to have_css("h1", text: "Please share any additional documents.")
     upload_file("document_type_upload_form_upload", Rails.root.join("spec", "fixtures", "files", "test-pattern.png"))
     expect(page).to have_content("test-pattern.png")
@@ -578,6 +582,10 @@ RSpec.feature "Web Intake Single Filer", :flow_explorer_screenshot, active_job: 
     expect(page).to have_text(I18n.t('documents.documents_help.show.header'))
     click_on I18n.t('documents.documents_help.show.reminder_link')
 
+    # Share your form 1098-VLI page
+    expect(intake.reload.current_step).to end_with('/documents/form1098vli')
+    click_on I18n.t('views.layouts.document_upload.dont_have')
+
     # Additional documents page
     expect(intake.reload.current_step).to end_with('/documents/additional-documents')
     click_on I18n.t('general.continue')
@@ -654,6 +662,10 @@ RSpec.feature "Web Intake Single Filer", :flow_explorer_screenshot, active_job: 
 
       expect(page).to have_content("test-pattern.png")
       expect(page).to have_content("picture_id.jpg")
+      click_on "Continue"
+
+      expect(page).to have_css("h1", text: "Share your form 1098-VLI(car loan interest)")
+      upload_file("document_type_upload_form_upload", Rails.root.join("spec", "fixtures", "files", "picture_id.jpg"))
       click_on "Continue"
 
       expect(page).to have_css("h1", text: "Please share any additional documents.")

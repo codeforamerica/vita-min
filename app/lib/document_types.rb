@@ -33,6 +33,7 @@ module DocumentTypes
     DocumentTypes::Form1098,
     DocumentTypes::Form1098E,
     DocumentTypes::Form1098T,
+    DocumentTypes::Form1098Vli,
     DocumentTypes::Form1099A,
     DocumentTypes::Form1099B,
     DocumentTypes::Form1099C,
