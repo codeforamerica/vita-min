@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -885,6 +885,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
     t.bigint "user_id", null: false
     t.index ["doc_assessment_id"], name: "index_doc_assessment_feedbacks_on_doc_assessment_id"
     t.index ["user_id"], name: "index_doc_assessment_feedbacks_on_user_id"
+  end
+
+  create_table "doc_assessment_reviews", force: :cascade do |t|
+    t.bigint "doc_assessment_id", null: false
+    t.bigint "user_id", null: false
+    t.string "previous_document_type", null: false
+    t.string "new_document_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["doc_assessment_id"], name: "index_doc_assessment_reviews_on_doc_assessment_id", unique: true
+    t.index ["user_id"], name: "index_doc_assessment_reviews_on_user_id"
   end
 
   create_table "doc_assessments", force: :cascade do |t|
@@ -3226,6 +3237,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
   add_foreign_key "dependents", "intakes"
   add_foreign_key "doc_assessment_feedbacks", "doc_assessments"
   add_foreign_key "doc_assessment_feedbacks", "users"
+  add_foreign_key "doc_assessment_reviews", "doc_assessments"
+  add_foreign_key "doc_assessment_reviews", "users"
   add_foreign_key "doc_assessments", "documents"
   add_foreign_key "documents", "clients"
   add_foreign_key "documents", "documents_requests"
