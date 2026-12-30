@@ -526,6 +526,116 @@ RSpec.describe Hub::DocumentsController, type: :controller do
         end
       end
 
+      context "Smart Scan review when the type changes" do
+        include ActiveJob::TestHelper
+
+        # created before clear_enqueued_jobs, so the scan a client upload starts on create isn't counted
+        let!(:document) { create :document, client: client, uploaded_by: client, document_type: DocumentTypes::CareProviderStatement.key }
+        let(:type_params) { { client_id: client.id, id: document.id, document: { document_type: new_doc_type.key } } }
+
+        before { clear_enqueued_jobs }
+
+        [:fail, :attention, :failed].each do |trait|
+          context "when the document is Needs review (#{trait})" do
+            let!(:assessment) { create(:doc_assessment, trait, document: document) }
+
+            it "records the partner's review, turns the label to Pass and does not re-run Smart Scan" do
+              expect {
+                post :update, params: type_params
+              }.to change(DocAssessmentReview, :count).by(1)
+
+              expect(assessment.reload.review).to have_attributes(
+                user: user,
+                previous_document_type: DocumentTypes::CareProviderStatement.key,
+                new_document_type: new_doc_type.key
+              )
+              expect(assessment.smart_scan_label).to eq(:pass)
+              expect(DocScreenerJob).not_to have_been_enqueued
+            end
+          end
+        end
+
+        context "when the document was already reviewed" do
+          let!(:assessment) { create(:doc_assessment, :fail, document: document) }
+          let(:first_reviewer) { create :admin_user }
+          let!(:review) do
+            create(:doc_assessment_review, doc_assessment: assessment, user: first_reviewer,
+                   previous_document_type: DocumentTypes::Other.key, new_document_type: DocumentTypes::CareProviderStatement.key)
+          end
+
+          it "keeps the first review and does not re-run Smart Scan" do
+            expect {
+              post :update, params: type_params
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(review.reload).to have_attributes(user: first_reviewer, new_document_type: DocumentTypes::CareProviderStatement.key)
+            expect(assessment.reload.smart_scan_label).to eq(:pass)
+            expect(DocScreenerJob).not_to have_been_enqueued
+          end
+        end
+
+        context "when the document is Pass" do
+          let!(:assessment) { create(:doc_assessment, :pass, document: document) }
+
+          it "does not record a review or re-run Smart Scan" do
+            expect {
+              post :update, params: type_params
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(assessment.reload.smart_scan_label).to eq(:pass)
+            expect(DocScreenerJob).not_to have_been_enqueued
+          end
+        end
+
+        context "when the document was confirmed with the green check" do
+          let!(:assessment) { create(:doc_assessment, :fail, confirmed: true, document: document) }
+
+          it "does not record a review or re-run Smart Scan" do
+            expect {
+              post :update, params: type_params
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(assessment.reload.smart_scan_label).to eq(:pass)
+            expect(DocScreenerJob).not_to have_been_enqueued
+          end
+        end
+
+        context "when the document has not been scanned" do
+          it "does not record a review and still starts its first scan" do
+            expect {
+              post :update, params: type_params
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(DocScreenerJob).to have_been_enqueued.with(document.id)
+          end
+        end
+
+        context "when the type does not change" do
+          let!(:assessment) { create(:doc_assessment, :fail, document: document) }
+          let(:new_doc_type) { DocumentTypes::CareProviderStatement }
+
+          it "does not record a review" do
+            expect {
+              post :update, params: type_params.deep_merge(document: { display_name: "Renamed" })
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(assessment.reload.smart_scan_label).to eq(:needs_review)
+          end
+        end
+
+        context "when the update is invalid" do
+          let!(:assessment) { create(:doc_assessment, :fail, document: document) }
+
+          it "does not record a review" do
+            expect {
+              post :update, params: type_params.deep_merge(document: { document_type: "Nonexistent" })
+            }.not_to change(DocAssessmentReview, :count)
+
+            expect(response).to render_template :edit
+          end
+        end
+      end
+
       context "invalid params" do
         render_views
 

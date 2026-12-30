@@ -318,6 +318,34 @@ describe Document do
         }.not_to have_enqueued_job(DocScreenerJob)
       end
     end
+
+    context "when Smart Scan has already finished with the current file" do
+      {
+        "pass" => [:pass, {}],
+        "confirmed with the green check" => [:fail, { confirmed: true }],
+        "needs review (fail)" => [:fail, {}],
+        "needs review (attention)" => [:attention, {}],
+        "needs review (could not analyze)" => [:failed, {}]
+      }.each do |description, (trait, attributes)|
+        it "does not enqueue the screener job when the assessment is #{description}" do
+          create(:doc_assessment, trait, **attributes, document: document)
+
+          expect {
+            document.reload.update!(document_type: DocumentTypes::PrimaryIdentification::DriversLicense.key)
+          }.not_to have_enqueued_job(DocScreenerJob)
+        end
+      end
+    end
+
+    context "when the latest scan is still pending" do
+      it "enqueues the screener job" do
+        create(:doc_assessment, document: document)
+
+        expect {
+          document.reload.update!(document_type: DocumentTypes::PrimaryIdentification::DriversLicense.key)
+        }.to have_enqueued_job(DocScreenerJob).with(document.id)
+      end
+    end
   end
 
   describe "creating a document" do

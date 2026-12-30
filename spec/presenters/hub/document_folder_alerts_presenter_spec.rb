@@ -44,6 +44,20 @@ RSpec.describe Hub::DocumentFolderAlertsPresenter do
           expect(alert).not_to be_present
         end
       end
+
+      context "when a partner changed the type of the needs review document" do
+        let(:documents) { client.documents.includes(latest_assessment: :review).to_a }
+
+        before do
+          create :doc_assessment_review, doc_assessment: needs_review_document.latest_assessment
+        end
+
+        it "does not count it" do
+          alert = presenter.for_year(2026, documents)
+
+          expect(alert.needs_review_count).to eq 0
+        end
+      end
     end
 
     context "with missing required documents" do

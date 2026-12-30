@@ -113,6 +113,57 @@ RSpec.describe DocAssessmentFeedback do
         end
       end
 
+      context "when feedback is correct (green check)" do
+        include ActiveJob::TestHelper
+
+        let!(:doc_assessment) do
+          create(
+            :doc_assessment, :fail,
+            document: document,
+            result_json: {
+              "matches_doc_type_verdict" => "fail",
+              "suggested_document_type" => DocumentTypes::PrimaryIdentification::DriversLicense.key
+            }
+          )
+        end
+        let(:user) { create(:user) }
+
+        before { clear_enqueued_jobs }
+
+        it "confirms the assessment without recording a partner review" do
+          create(:doc_assessment_feedback, doc_assessment: doc_assessment, feedback: :correct)
+
+          expect(doc_assessment.reload.confirmed).to eq(true)
+          expect(doc_assessment.review).to be_nil
+          expect(doc_assessment.smart_scan_label).to eq(:pass)
+        end
+
+        it "does not re-run Smart Scan when the type is changed afterwards" do
+          create(:doc_assessment_feedback, doc_assessment: doc_assessment, feedback: :correct)
+
+          expect {
+            Document.find(document.id).update!(document_type: DocumentTypes::SsnItin.key)
+          }.not_to have_enqueued_job(DocScreenerJob)
+          expect(doc_assessment.reload.smart_scan_label).to eq(:pass)
+        end
+
+        context "after a partner already changed the type" do
+          let!(:review) { create(:doc_assessment_review, doc_assessment: doc_assessment, user: user) }
+
+          it "keeps the label Pass and the review unchanged, and does not re-run Smart Scan" do
+            expect {
+              create(:doc_assessment_feedback, doc_assessment: doc_assessment, feedback: :correct)
+            }.not_to have_enqueued_job(DocScreenerJob)
+
+            doc_assessment.reload
+            expect(doc_assessment.confirmed).to eq(true)
+            expect(doc_assessment.smart_scan_label).to eq(:pass)
+            expect(doc_assessment.review).to eq(review)
+            expect(review.reload.new_document_type).to eq(DocumentTypes::Employment.key)
+          end
+        end
+      end
+
       context "when feedback is incorrect" do
         let!(:doc_assessment) do
           create(
