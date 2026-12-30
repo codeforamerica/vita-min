@@ -19,7 +19,7 @@ module Hub
           include_needs_review: can?(:read, DocAssessment)
         )
         @grouped_documents = group_documents_into_folders(
-          @documents.includes(:latest_assessment),
+          @documents.includes(latest_assessment: :review),
           extra_years: [@folder_alerts.missing_documents_year].compact
         )
         @last_outgoing_message_summary = RecentMessageSummaryService.outgoing_messages([@client.id])[@client.id]
@@ -55,7 +55,7 @@ module Hub
       if params[:document][:rotation_angle].to_i % 90 != 0
         return head :bad_request
       end
-      if @document.update(document_params)
+      if update_document_and_record_review
         if params[:document][:rotation_angle].to_i > 0
           RotateImageJob.perform_later(@document, params[:document][:rotation_angle])
         end
@@ -99,6 +99,24 @@ module Hub
     end
 
     private
+
+    # Changing the type of a Needs review document records the partner's review, which turns it to Pass
+    def update_document_and_record_review
+      previous_document_type = @document.document_type
+
+      Document.transaction do
+        next false unless @document.update(document_params)
+
+        if @document.saved_change_to_document_type?
+          @document.latest_assessment&.record_type_review!(
+            user: current_user,
+            previous_document_type: previous_document_type,
+            new_document_type: @document.document_type
+          )
+        end
+        true
+      end
+    end
 
     def load_document_type_options
       @document_type_options = [DocumentTypes::Identity, DocumentTypes::SsnItin] + (DocumentTypes::ALL_TYPES - DocumentTypes::IDENTITY_TYPES - DocumentTypes::SECONDARY_IDENTITY_TYPES)

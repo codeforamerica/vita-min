@@ -87,8 +87,11 @@ class Document < ApplicationRecord
   end
   after_save_commit { SearchIndexer.refresh_filterable_properties([client_id]) }
   after_destroy_commit { SearchIndexer.refresh_filterable_properties([client_id]) }
+  # Once Smart Scan has finished with the current file, a type change must not start a new run:
+  # it would replace a Pass label (agreed, confirmed with the green check, or reviewed by a partner).
+  # Documents that haven't been scanned yet still get scanned when their type changes.
   after_update_commit :rerun_screener_if_document_type_changed,
-                      if: -> { saved_change_to_document_type? && !skip_screener_rerun }
+                      if: -> { saved_change_to_document_type? && !skip_screener_rerun && !latest_assessment&.scanned? }
 
   # has_one_attached needs to be called after defining any callbacks that access attachments, like
   # conversion to another filetype; see https://github.com/rails/rails/issues/37304

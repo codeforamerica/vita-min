@@ -26,6 +26,7 @@
 class DocAssessment < ApplicationRecord
   belongs_to :document
   has_many :feedbacks, class_name: "DocAssessmentFeedback", dependent: :destroy
+  has_one :review, class_name: "DocAssessmentReview", dependent: :destroy
 
   def matches_doc_type_verdict
     result_json&.dig("matches_doc_type_verdict")
@@ -48,15 +49,28 @@ class DocAssessment < ApplicationRecord
     SCANNED_STATUSES.include?(status)
   end
 
+  # A Hub user changed the type of this document while it was Needs review
+  def reviewed?
+    review.present?
+  end
+
   # Status of documents list(based on new figma design):
-  #   :pass         - Smart Scan agrees with the client, or a volunteer confirmed it
+  #   :pass         - Smart Scan agrees with the client, a volunteer confirmed it, or a volunteer changed its type
   #   :needs_review - Smart Scan disagrees ("fail") or could not analyze the doc ("attention")
   #   nil           - not scanned yet, so no label
   def smart_scan_label
-    return :pass if smart_scan_status == "pass"
+    return :pass if smart_scan_status == "pass" || reviewed?
     return nil unless scanned?
 
     :needs_review
+  end
+
+  # Records a Hub user's type change on a Needs review document, which turns its label to Pass.
+  # Only the first change is recorded; Pass and unscanned documents are left alone.
+  def record_type_review!(user:, previous_document_type:, new_document_type:)
+    return unless smart_scan_label == :needs_review
+
+    create_review!(user: user, previous_document_type: previous_document_type, new_document_type: new_document_type)
   end
 
   def explanation
